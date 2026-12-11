@@ -1,0 +1,113 @@
+name: Render Appu 4K60 Documentary (17 Parallel Runners)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render_chunks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk_id:
+          - chunk_00_hook_mosaic
+          - chunk_01_roots_a
+          - chunk_02_roots_b
+          - chunk_03_powerstar_a
+          - chunk_04_powerstar_b
+          - chunk_05_service_a
+          - chunk_06_service_b
+          - chunk_07_music_prk_a
+          - chunk_08_music_prk_b
+          - chunk_09_oct29_a
+          - chunk_10_oct29_b
+          - chunk_11_eye_a
+          - chunk_12_eye_b
+          - chunk_13_live_tributes
+          - chunk_14_legacy_a
+          - chunk_15_legacy_b
+          - chunk_16_outro
+
+    steps:
+      - name: Checkout render repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg, Pango/HarfBuzz & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg pango1.0-tools fontconfig libass9 libharfbuzz0b fonts-noto-core
+          pip install -q pillow numpy
+
+      - name: Download clean 4K assets from Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v1-assets -p "appu_4k60_assets.tar.gz"
+          tar -xzf appu_4k60_assets.tar.gz
+          sudo mkdir -p /usr/local/share/fonts/kannada
+          sudo cp assets/fonts/*.ttf /usr/local/share/fonts/kannada/
+          sudo fc-cache -f
+
+      - name: Render 4K 60fps chunk (${{ matrix.chunk_id }})
+        run: python3 render_4k60.py --chunk "${{ matrix.chunk_id }}"
+
+      - name: Upload rendered 4K 60fps chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk_id }}
+          path: chunks_out/
+          retention-days: 3
+
+  stitch_and_master:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout render repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy
+
+      - name: Download clean 4K assets from Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v1-assets -p "appu_4k60_assets.tar.gz"
+          tar -xzf appu_4k60_assets.tar.gz
+
+      - name: Download all 17 rendered 4K 60fps chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks_out
+          merge-multiple: true
+
+      - name: Stitch 4K 60fps Master & Master Audio (-14.0 LUFS / -1.5 dBTP)
+        run: python3 render_4k60.py --stitch
+
+      - name: Publish 4K 60fps Master & QC Grid to Release (v1-master)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1-master -y || true
+          gh release create v1-master \
+            final_out/Dr_Puneeth_Rajkumar_4K60_Full_16m_Master.mp4 \
+            final_out/qc_4k60_full_16m_grid.png \
+            final_out/qc_report_4k60_full_16m.json \
+            --title "Dr. Puneeth Rajkumar 4K60 Full Master" \
+            --notes "True 4K (3840x2160) @ 60fps, -14.0 LUFS / -1.5 dBTP, HarfBuzz Kannada subtitles"
+
+      - name: Upload final 4K 60fps Master artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: appu-4k60-master
+          path: final_out/
+          retention-days: 7
