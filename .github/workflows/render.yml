@@ -1,0 +1,54 @@
+name: Render Analog Night 3D Film (20-Runner Parallel)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  render_chunks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Node deps (use system Chrome)
+        run: PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-audit --no-fund
+      - name: Render 1-second chunk (30 frames @ n=8)
+        run: |
+          PAD=$(printf "%02d" ${{ matrix.chunk }})
+          FROM=${{ matrix.chunk }}
+          TO=$(( ${{ matrix.chunk }} + 1 ))
+          node render.mjs --from=$FROM --to=$TO --fps=30 --n=8 --out=out/chunk_${PAD}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_*.mp4
+
+  merge_and_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: chunks
+          merge-multiple: true
+      - name: Stitch 20 chunks + mux -14 LUFS audio
+        run: |
+          ls -la chunks/
+          for i in $(seq -w 0 19); do
+            echo "file '$(pwd)/chunks/chunk_${i}.mp4'" >> concat.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i concat.txt -i sound/mix.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest \
+            -movflags +faststart analog_night_side_a_1080p30.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,nb_frames,r_frame_rate -of default=noprint_wrappers=1 analog_night_side_a_1080p30.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: analog_night_side_a_1080p30.mp4
