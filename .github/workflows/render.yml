@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Node deps (use system Chrome)
-        run: PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-audit --no-fund
+      - name: Install ffmpeg & Node deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-audit --no-fund
       - name: Render 1-second chunk (30 frames @ n=8)
         run: |
           PAD=$(printf "%02d" ${{ matrix.chunk }})
@@ -34,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with:
           path: chunks
