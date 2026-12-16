@@ -1,0 +1,194 @@
+name: Render BPL Documentary 2K 60fps (20-Runner Parallel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "Output resolution (2K = 2560x1440)"
+        required: false
+        default: "2560x1440"
+      fps:
+        description: "Constant Frame Rate"
+        required: false
+        default: "60"
+      crf:
+        description: "H.264 CRF quality (16-18 for 2K master)"
+        required: false
+        default: "17"
+
+concurrency:
+  group: bpl-doc-2k60-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prep_assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg & yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg curl python3-pip
+          pip install -q yt-dlp
+
+      - name: Fetch verified original Karnataka news clips + live HD stock cinema B-roll for all 10 slots
+        run: |
+          mkdir -p assets/originals assets/veo_broll
+          yt-dlp --no-warnings -f "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" \
+            --merge-output-format mp4 -o "assets/originals/%(id)s.%(ext)s" \
+            "https://www.youtube.com/watch?v=SqCtN1DWxv4" \
+            "https://www.youtube.com/watch?v=cqYtTmb5VI0" \
+            "https://www.youtube.com/watch?v=IrsFx2n0WQQ" \
+            "https://www.youtube.com/watch?v=Qd1XlsJRC28" || true
+
+          python3 - << 'PYEOF'
+          import os, re, urllib.request
+
+          UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+          slots = [
+              ("assets/veo_broll/01_ration_shop_ekyc.mp4", "https://mixkit.co/free-stock-video/store/?orientation=horizontal", 0),
+              ("assets/veo_broll/02_family_mobile_ekyc.mp4", "https://mixkit.co/free-stock-video/smartphone/?orientation=horizontal", 0),
+              ("assets/veo_broll/03_bengaluru_market_inflation.mp4", "https://mixkit.co/free-stock-video/food/?orientation=horizontal", 0),
+              ("assets/veo_broll/04_karnataka_tractor_taxi_car.mp4", "https://mixkit.co/free-stock-video/car/?orientation=horizontal", 0),
+              ("assets/veo_broll/05_ration_depot_rice_weighing.mp4", "https://mixkit.co/free-stock-video/food/?orientation=horizontal", 1),
+              ("assets/veo_broll/06_vidhana_soudha_cabinet.mp4", "https://mixkit.co/free-stock-video/city/?orientation=horizontal", 0),
+              ("assets/veo_broll/07_grama_one_csc_queue.mp4", "https://mixkit.co/free-stock-video/office/?orientation=horizontal", 0),
+              ("assets/veo_broll/08_whatsapp_scam_alert_phone.mp4", "https://mixkit.co/free-stock-video/smartphone/?orientation=horizontal", 1),
+              ("assets/veo_broll/09_doorstep_field_inspection.mp4", "https://mixkit.co/free-stock-video/family/?orientation=horizontal", 0),
+              ("assets/veo_broll/10_middle_class_budget_bills.mp4", "https://mixkit.co/free-stock-video/finance/?orientation=horizontal", 0),
+          ]
+          cache = {}
+          for target, page_url, idx in slots:
+              if os.path.exists(target) and os.path.getsize(target) > 100000:
+                  print(f"Using repo Veo clip: {target}")
+                  continue
+              try:
+                  if page_url not in cache:
+                      html = urllib.request.urlopen(urllib.request.Request(page_url, headers={"User-Agent": UA}), timeout=15).read().decode("utf-8", errors="ignore")
+                      cache[page_url] = list(dict.fromkeys(re.findall(r'https://assets\.mixkit\.co/videos/[^"\'\s<>]+?\.mp4', html)))
+                  mp4s = cache[page_url]
+                  if mp4s:
+                      pick = mp4s[min(idx, len(mp4s) - 1)]
+                      data = urllib.request.urlopen(urllib.request.Request(pick, headers={"User-Agent": UA}), timeout=25).read()
+                      with open(target, "wb") as f:
+                          f.write(data)
+                      print(f"Fetched HD live stock cinema clip -> {target} ({len(data)//1024} KB)")
+              except Exception as e:
+                  print(f"Skip {target}: {e}")
+          PYEOF
+
+      - name: Upload prepared media bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: bpl-2k60-media
+          path: |
+            assets/originals/*.mp4
+            assets/veo_broll/*.mp4
+          if-no-files-found: ignore
+          retention-days: 1
+
+  render_chunks:
+    needs: prep_assets
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk_id: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download prepared media bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: bpl-2k60-media
+          path: assets/
+        continue-on-error: true
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Chromium, FFmpeg, Kannada Fonts & Python Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg chromium-browser fonts-noto-core curl
+          mkdir -p ~/.local/share/fonts
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/anekkannada/AnekKannada%5Bwdth%2Cwght%5D.ttf" -o ~/.local/share/fonts/AnekKannada.ttf || true
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/balootamma2/BalooTamma2%5Bwght%5D.ttf" -o ~/.local/share/fonts/BalooTamma2.ttf || true
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o ~/.local/share/fonts/Montserrat.ttf || true
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf" -o ~/.local/share/fonts/JetBrainsMono.ttf || true
+          fc-cache -f
+          pip install -q playwright pillow numpy opencv-python-headless rembg onnxruntime
+          playwright install chromium
+
+      - name: Render 2K (2560x1440) 60fps Chunk ${{ matrix.chunk_id }} of 20
+        run: |
+          python3 scripts/render_chunk_2k60.py \
+            --manifest bpl_beats_manifest.json \
+            --chunk-id ${{ matrix.chunk_id }} \
+            --total-chunks 20 \
+            --width 2560 \
+            --height 1440 \
+            --fps ${{ inputs.fps || '60' }} \
+            --crf ${{ inputs.crf || '17' }} \
+            --out "out/chunk_${{ matrix.chunk_id }}.mp4"
+
+      - name: Upload 2K60 Chunk ${{ matrix.chunk_id }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk_id }}
+          path: out/chunk_${{ matrix.chunk_id }}.mp4
+          retention-days: 1
+
+  merge_and_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all 20 rendered 2K60 chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks/
+          merge-multiple: true
+
+      - name: Install FFmpeg & Audio Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-scipy
+
+      - name: Stitch 2K 60fps Master + Mix 48kHz Audio (-14.0 LUFS) + Automated QC
+        run: |
+          python3 scripts/merge_and_master_2k60.py \
+            --chunks-dir chunks \
+            --total-chunks 20 \
+            --manifest bpl_beats_manifest.json \
+            --vo-wav assets/vo/bpl_master_vo_48k_dna.flac \
+            --sfx-dir assets/sfx \
+            --out output/bpl_ration_card_2k60_master.mp4
+
+      - name: Upload Final 2K 60fps Master + QC Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bpl-ration-card-2k60-master
+          path: |
+            output/bpl_ration_card_2k60_master.mp4
+            output/qc_report.json
+          retention-days: 14
+
+      - name: Optional Direct Google Drive Upload (rclone)
+        if: env.HAS_RCLONE == 'true'
+        env:
+          HAS_RCLONE: ${{ secrets.GDRIVE_RCLONE_CONF != '' }}
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          curl -s https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          rclone copy output/bpl_ration_card_2k60_master.mp4 gdrive:Devan_2K60_Renders/ --progress
