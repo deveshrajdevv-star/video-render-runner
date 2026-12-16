@@ -158,10 +158,10 @@ def build_live_html(beat: dict, width: int, height: int, host_dir: str) -> str:
         js = """
         const p = Math.min(1, t / 0.35), e = 1 - Math.pow(1 - p, 3);
         const fl = Math.sin(t * 2.5) * 8;
-        document.getElementById('cL').style.transform = `translateX(${(1-e)*-140}px) translateY(${fl}px) rotateY(11deg) rotateZ(-1.5deg)`;
-        document.getElementById('cR').style.transform = `translateX(${(1-e)*140}px) translateY(${-fl}px) rotateY(-11deg) rotateZ(1.5deg)`;
+        if(document.getElementById('cL'))document.getElementById('cL').style.transform = `translateX(${(1-e)*-140}px) translateY(${fl}px) rotateY(11deg) rotateZ(-1.5deg)`;
+        if(document.getElementById('cR'))document.getElementById('cR').style.transform = `translateX(${(1-e)*140}px) translateY(${-fl}px) rotateY(-11deg) rotateZ(1.5deg)`;
         const s = 0.6 + 0.4 * e + Math.sin(t * 5) * 0.04;
-        document.getElementById('vsBadge').style.transform = `translate(-50%, -50%) scale(${s})`;
+        if(document.getElementById('vsBadge'))document.getElementById('vsBadge').style.transform = `translate(-50%, -50%) scale(${s})`;
         """
         return base_shell(width, height, accent, chapter, sub_kn, body, js)
 
@@ -185,9 +185,9 @@ def build_live_html(beat: dict, width: int, height: int, host_dir: str) -> str:
         """
         js = """
         const p = Math.min(1, t / 0.55), e = 1 - Math.pow(1 - p, 3);
-        document.getElementById('ringArc').setAttribute('stroke-dashoffset', String(515 * (1 - 0.78 * e)));
-        document.getElementById('dL').style.transform = `translateY(${(1-e)*60}px)`;
-        document.getElementById('dR').style.transform = `translateY(${(1-e)*90}px)`;
+        if(document.getElementById('ringArc'))document.getElementById('ringArc').setAttribute('stroke-dashoffset', String(515 * (1 - 0.78 * e)));
+        if(document.getElementById('dL'))document.getElementById('dL').style.transform = `translateY(${(1-e)*60}px)`;
+        if(document.getElementById('dR'))document.getElementById('dR').style.transform = `translateY(${(1-e)*90}px)`;
         """
         return base_shell(width, height, accent, chapter, sub_kn, body, js)
 
@@ -208,11 +208,11 @@ def build_live_html(beat: dict, width: int, height: int, host_dir: str) -> str:
         js = """
         const p = Math.min(1, t / 0.40), e = 1 - Math.pow(1 - p, 3);
         const hlp = Math.min(1, Math.max(0, (t - 0.12) / 0.45));
-        document.getElementById('paperCard').style.transform = `translateY(${(1-e)*120}px) rotateX(4deg) rotateZ(-1.2deg)`;
-        document.getElementById('hlSweep').style.width = `${hlp * 100}%`;
+        if(document.getElementById('paperCard'))document.getElementById('paperCard').style.transform = `translateY(${(1-e)*120}px) rotateX(4deg) rotateZ(-1.2deg)`;
+        if(document.getElementById('hlSweep'))document.getElementById('hlSweep').style.width = `${hlp * 100}%`;
         const sp = Math.min(1, Math.max(0, (t - 0.25) / 0.2));
-        document.getElementById('stamp').style.transform = `rotate(-6deg) scale(${1.6 - 0.6 * sp})`;
-        document.getElementById('stamp').style.opacity = String(sp);
+        if(document.getElementById('stamp'))document.getElementById('stamp').style.transform = `rotate(-6deg) scale(${1.6 - 0.6 * sp})`;
+        if(document.getElementById('stamp'))document.getElementById('stamp').style.opacity = String(sp);
         """
         return base_shell(width, height, accent, chapter, sub_kn, body, js)
 
@@ -235,9 +235,9 @@ def build_live_html(beat: dict, width: int, height: int, host_dir: str) -> str:
         """
         js = """
         const p = Math.min(1, t / 0.40), e = 1 - Math.pow(1 - p, 3);
-        document.getElementById('phone').style.transform = `translateY(${(1-e)*90}px) rotateY(14deg)`;
-        document.getElementById('infoBox').style.transform = `translateX(${(1-e)*80}px)`;
-        document.getElementById('scanBeam').style.top = `${(Math.sin(t * 4) * 0.5 + 0.5) * 92}%`;
+        if(document.getElementById('phone'))document.getElementById('phone').style.transform = `translateY(${(1-e)*90}px) rotateY(14deg)`;
+        if(document.getElementById('infoBox'))document.getElementById('infoBox').style.transform = `translateX(${(1-e)*80}px)`;
+        if(document.getElementById('scanBeam'))document.getElementById('scanBeam').style.top = `${(Math.sin(t * 4) * 0.5 + 0.5) * 92}%`;
         """
         return base_shell(width, height, accent, chapter, sub_kn, body, js)
 
@@ -261,10 +261,10 @@ def build_live_html(beat: dict, width: int, height: int, host_dir: str) -> str:
     const p = Math.min(1, t / 0.36), e = 1 - Math.pow(1 - p, 3);
     const fl = Math.sin(t * 2.4) * 7;
     const z = 1 + (t / Math.max(dur, 0.5)) * 0.035;
-    document.getElementById('hBg').style.transform = `scale(${z})`;
-    document.getElementById('hFg').style.transform = `scale(${z})`;
-    document.getElementById('sL').style.transform = `translateY(${(1-e)*120 + fl}px) rotateY(11deg) rotateZ(-1.8deg)`;
-    document.getElementById('sR').style.transform = `translateY(${(1-e)*150 - fl}px) rotateY(-11deg) rotateZ(1.8deg)`;
+    if(document.getElementById('hBg'))document.getElementById('hBg').style.transform = `scale(${z})`;
+    if(document.getElementById('hFg'))document.getElementById('hFg').style.transform = `scale(${z})`;
+    if(document.getElementById('sL'))document.getElementById('sL').style.transform = `translateY(${(1-e)*120 + fl}px) rotateY(11deg) rotateZ(-1.8deg)`;
+    if(document.getElementById('sR'))document.getElementById('sR').style.transform = `translateY(${(1-e)*150 - fl}px) rotateY(-11deg) rotateZ(1.8deg)`;
     """
     return base_shell(width, height, accent, chapter, sub_kn, body, js)
 
@@ -300,10 +300,11 @@ def render_video_broll_beat(beat: dict, out_mp4: str, width: int, height: int, f
 def render_chromium_60fps_beat(page, beat: dict, out_mp4: str, width: int, height: int, fps: int, crf: int, host_dir: str):
     dur = max(0.5, float(beat["end"]) - float(beat["start"]))
     n_frames = max(1, int(round(dur * fps)))
-    page.set_content(build_live_html(beat, width, height, host_dir), wait_until="load")
+    page.set_content(build_live_html(beat, width, height, host_dir), wait_until="domcontentloaded")
+    page.wait_for_function("typeof window.seek === 'function'")
 
     cmd = [
-        "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "png",
+        "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "mjpeg",
         "-framerate", str(fps), "-i", "-",
         "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
         "-r", str(fps), "-pix_fmt", "yuv420p", out_mp4
@@ -311,7 +312,7 @@ def render_chromium_60fps_beat(page, beat: dict, out_mp4: str, width: int, heigh
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     for fi in range(n_frames):
         page.evaluate(f"window.seek({fi / float(fps):.4f}, {dur:.4f})")
-        proc.stdin.write(page.screenshot(type="png"))
+        proc.stdin.write(page.screenshot(type="jpeg", quality=92))
     proc.stdin.close()
     proc.wait()
     if proc.returncode != 0:
