@@ -300,8 +300,7 @@ def render_video_broll_beat(beat: dict, out_mp4: str, width: int, height: int, f
 def render_chromium_60fps_beat(page, beat: dict, out_mp4: str, width: int, height: int, fps: int, crf: int, host_dir: str):
     dur = max(0.5, float(beat["end"]) - float(beat["start"]))
     n_frames = max(1, int(round(dur * fps)))
-    page.set_content(build_live_html(beat, width, height, host_dir), wait_until="domcontentloaded")
-    page.wait_for_function("typeof window.seek === 'function'")
+    page.set_content(build_live_html(beat, width, height, host_dir), wait_until="load", timeout=60000)
 
     cmd = [
         "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "mjpeg",
@@ -311,7 +310,7 @@ def render_chromium_60fps_beat(page, beat: dict, out_mp4: str, width: int, heigh
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     for fi in range(n_frames):
-        page.evaluate(f"window.seek({fi / float(fps):.4f}, {dur:.4f})")
+        page.evaluate(f"if (typeof window.seek === 'function') window.seek({fi / float(fps):.4f}, {dur:.4f})")
         proc.stdin.write(page.screenshot(type="jpeg", quality=92))
     proc.stdin.close()
     proc.wait()
