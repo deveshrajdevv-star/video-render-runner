@@ -66,10 +66,12 @@ html, body {
         </div>
         <div id="d-lbod" style="font-size:22px;font-weight:600;color:#334155;line-height:1.4;"></div>
       </div>
-      <div id="d-right" class="glass" style="position:absolute;right:64px;top:170px;width:470px;padding:30px 32px;border-right:7px solid #f59e0b;">
-        <div id="d-rsub" style="font-size:16px;font-weight:800;letter-spacing:4px;color:#fbbf24;margin-bottom:10px;">VERIFIED RECORD</div>
-        <div id="d-rstamp" style="font-size:40px;font-weight:900;color:#ffffff;margin-bottom:12px;"></div>
-        <div id="d-rbod" style="font-size:22px;color:#cbd5e1;line-height:1.45;"></div>
+      <div id="d-right" class="glass" style="position:absolute;right:56px;top:138px;width:490px;padding:18px 20px 22px 20px;border-right:7px solid #f59e0b;box-shadow:0 26px 60px rgba(0,0,0,0.75);">
+        <div id="d-rsub" style="font-size:14px;font-weight:900;letter-spacing:3.5px;color:#fbbf24;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;"><span>VERIFIED EVIDENCE</span><span id="d-rstamp" style="color:#fff;background:#dc2626;padding:3px 10px;border-radius:4px;font-size:12px;letter-spacing:2px;">RECORD</span></div>
+        <div style="width:100%;height:252px;overflow:hidden;border-radius:8px;border:1.5px solid rgba(255,255,255,0.22);margin-bottom:12px;background:#0a0c12;">
+          <img id="d-rimg" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div id="d-rbod" style="font-size:19px;font-weight:600;color:#e2e8f0;line-height:1.35;"></div>
       </div>
     </div>
     <img id="d-fg" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;z-index:3;">
@@ -385,8 +387,14 @@ window.seekFrame = async function(f) {
       document.getElementById('d-lsub').textContent = b.subhead;
       document.getElementById('d-ltit').textContent = b.headline;
       document.getElementById('d-lbod').textContent = b.body;
-      document.getElementById('d-rstamp').textContent = b.stamp;
-      document.getElementById('d-rbod').textContent = b.body;
+      document.getElementById('d-rstamp').textContent = b.stamp || 'VERIFIED';
+      document.getElementById('d-rbod').textContent = b.subhead || b.body;
+      const rimg = document.getElementById('d-rimg');
+      if (b.photo) {
+        rimg.src = 'assets/' + b.photo;
+      } else {
+        rimg.src = 'assets/p02_forensic_desk.jpg';
+      }
     } else if (arch === 'VOX_JUDGMENT_STAMP') {
       document.getElementById('v-sub').textContent = b.subhead;
       document.getElementById('v-tit').textContent = b.headline;
