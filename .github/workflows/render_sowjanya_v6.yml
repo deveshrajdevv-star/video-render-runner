@@ -1,0 +1,61 @@
+name: Render Sowjanya Documentary V6 Full HD 60fps (Zero Watermark Locked)
+on:
+  workflow_dispatch:
+
+jobs:
+  render_chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg, Playwright & Kannada fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra libraqm0 libfribidi0 libharfbuzz0b
+          pip install -q playwright opencv-python-headless pillow
+          python3 -m playwright install chromium
+      - name: Render 1080p60 Chromium chunk ${{ matrix.chunk }}
+        run: |
+          python3 sowjanya_v6/render_chunk_v6.py \
+            --root sowjanya_v6 \
+            --chunk ${{ matrix.chunk }} \
+            --total-chunks 20 \
+            --out chunk_$(printf "%02d" ${{ matrix.chunk }}).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sowjanya-v6-chunk-${{ matrix.chunk }}
+          path: chunk_*.mp4
+          retention-days: 3
+
+  merge_and_master:
+    needs: render_chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download all 20 chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks_dl
+          merge-multiple: true
+      - name: Stitch 20 chunks + lossless -14.0 LUFS master audio
+        run: |
+          for i in $(seq -w 0 19); do
+            echo "file '$(pwd)/chunks_dl/chunk_${i}.mp4'" >> concat.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffmpeg -y -i sowjanya_v6/audio/master_audio_v6.m4a -ar 48000 -ac 2 -c:a pcm_s16le master_audio_v6.wav
+          ffmpeg -y -i video_only.mp4 -i master_audio_v6.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -ac 2 \
+            -movflags +faststart -shortest \
+            Sowjanya_Case_FactCheck_Documentary_V6_GH_1080p60.mp4
+          ls -lh Sowjanya_Case_FactCheck_Documentary_V6_GH_1080p60.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sowjanya-v6-master-1080p60
+          path: Sowjanya_Case_FactCheck_Documentary_V6_GH_1080p60.mp4
+          retention-days: 5

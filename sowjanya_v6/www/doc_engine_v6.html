@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<title>Sowjanya Documentary V6 — 60fps Chromium Cinema Engine</title>
+<style>
+@font-face {
+  font-family: 'AnekKannada';
+  src: url('assets/AnekKannada.ttf') format('truetype');
+  font-weight: 100 900;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #06080c; color: #f8fafc;
+  font-family: 'AnekKannada', 'Noto Sans Kannada', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #06080c; }
+.layer { position: absolute; inset: 0; display: none; overflow: hidden; }
+.layer.on { display: block; }
+.paper {
+  background: linear-gradient(155deg, #f8f4ea 0%, #eae1cd 100%);
+  color: #0f172a; border-radius: 8px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.22);
+}
+.glass {
+  background: linear-gradient(145deg, rgba(18,23,34,0.93), rgba(9,12,19,0.96));
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+  box-shadow: 0 28px 65px rgba(0,0,0,0.78);
+}
+.stamp {
+  border: 7px solid #dc2626; color: #dc2626; font-weight: 900;
+  letter-spacing: 4px; text-transform: uppercase; padding: 10px 26px;
+  border-radius: 8px; background: rgba(220,38,38,0.09);
+}
+#vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 90;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 56%, rgba(0,0,0,0.64) 100%);
+}
+#sub-wrap {
+  position: absolute; left: 0; right: 0; bottom: 44px;
+  display: flex; justify-content: center; z-index: 100; pointer-events: none;
+}
+#sub-pill {
+  max-width: 1580px; padding: 14px 36px 12px 36px;
+  background: rgba(8,10,15,0.85); border: 1px solid rgba(255,255,255,0.14);
+  border-top: 2.5px solid #e11d48; border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+  font-size: 38px; font-weight: 800; line-height: 1.25; color: #fff;
+  text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.88);
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- 1. DEVAN 3-LAYER (Center NAME IS DEVAN 100% clear, lamp-free solid matte!) -->
+  <div id="L_DEVAN_3LAYER" class="layer">
+    <img id="d-bg" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;z-index:1;">
+    <div style="position:absolute;inset:0;z-index:2;perspective:1400px;">
+      <div id="d-left" class="paper" style="position:absolute;left:64px;top:155px;width:500px;padding:30px 34px;border-left:7px solid #e11d48;">
+        <div id="d-lsub" style="font-size:17px;font-weight:800;letter-spacing:3px;color:#b91c1c;border-bottom:2px solid #1e293b;padding-bottom:8px;margin-bottom:14px;"></div>
+        <div style="position:relative;display:inline-block;margin-bottom:12px;">
+          <div id="d-hl" style="position:absolute;left:-6px;top:4px;bottom:4px;background:rgba(250,204,21,0.75);border-radius:4px;z-index:0;"></div>
+          <div id="d-ltit" style="position:relative;z-index:1;font-size:38px;font-weight:900;color:#0f172a;line-height:1.18;"></div>
+        </div>
+        <div id="d-lbod" style="font-size:22px;font-weight:600;color:#334155;line-height:1.4;"></div>
+      </div>
+      <div id="d-right" class="glass" style="position:absolute;right:64px;top:170px;width:470px;padding:30px 32px;border-right:7px solid #f59e0b;">
+        <div id="d-rsub" style="font-size:16px;font-weight:800;letter-spacing:4px;color:#fbbf24;margin-bottom:10px;">VERIFIED RECORD</div>
+        <div id="d-rstamp" style="font-size:40px;font-weight:900;color:#ffffff;margin-bottom:12px;"></div>
+        <div id="d-rbod" style="font-size:22px;color:#cbd5e1;line-height:1.45;"></div>
+      </div>
+    </div>
+    <img id="d-fg" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;z-index:3;">
+  </div>
+
+  <!-- 2. VOX JUDGMENT STAMP -->
+  <div id="L_VOX_JUDGMENT_STAMP" class="layer" style="background:radial-gradient(circle at 50% 45%,#1d1a16 0%,#080a0f 85%);">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1600px;">
+      <div id="v-doc" class="paper" style="width:1200px;padding:60px 74px;position:relative;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1e293b;padding-bottom:16px;margin-bottom:24px;">
+          <div>
+            <div id="v-sub" style="font-size:18px;font-weight:800;letter-spacing:4px;color:#64748b;"></div>
+            <div id="v-tit" style="font-size:44px;font-weight:900;color:#0f172a;margin-top:4px;"></div>
+          </div>
+          <div style="font-size:20px;font-weight:800;color:#991b1b;border:2px solid #991b1b;padding:8px 18px;border-radius:4px;">OFFICIAL RECORD</div>
+        </div>
+        <div style="position:relative;display:inline-block;margin:14px 0 22px 0;padding:4px 10px;">
+          <div id="v-hl" style="position:absolute;left:0;top:2px;bottom:2px;background:rgba(250,204,21,0.78);border-radius:4px;z-index:0;"></div>
+          <div id="v-bod" style="position:relative;z-index:1;font-size:32px;font-weight:800;color:#0f172a;line-height:1.45;"></div>
+        </div>
+        <div id="v-stamp" class="stamp" style="position:absolute;right:74px;bottom:64px;font-size:56px;opacity:0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FORENSIC PHOTO DOSSIER (Spotless 0%-sparkle bespoke editorial photo + 3D card) -->
+  <div id="L_FORENSIC_PHOTO_DOSSIER" class="layer">
+    <img id="fp-img" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;filter:contrast(1.06) brightness(0.76);">
+    <div id="fp-card" class="glass" style="position:absolute;top:210px;width:690px;padding:38px 42px;border-left:7px solid #e11d48;">
+      <div id="fp-sub" style="font-size:18px;font-weight:800;letter-spacing:4px;color:#fbbf24;margin-bottom:12px;"></div>
+      <div id="fp-tit" style="font-size:48px;font-weight:900;color:#ffffff;line-height:1.15;margin-bottom:16px;"></div>
+      <div id="fp-bod" style="font-size:25px;color:#e2e8f0;line-height:1.48;"></div>
+      <div style="margin-top:22px;height:5px;background:rgba(255,255,255,0.14);border-radius:4px;overflow:hidden;">
+        <div id="fp-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#e11d48,#f59e0b);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. TACTICAL 2.5D MAP (Dharmasthala - Ujire - Nethravathi - Mannasanka) -->
+  <div id="L_TACTICAL_MAP_25D" class="layer">
+    <canvas id="c-map" width="1920" height="1080" style="position:absolute;inset:0;"></canvas>
+  </div>
+
+  <!-- 5. RED STRING FORENSIC BOARD (Top-pinned yarn strictly above text!) -->
+  <div id="L_RED_STRING_BOARD" class="layer" style="background:radial-gradient(circle at 50% 42%,#1c2230 0%,#080b12 82%);">
+    <div id="rs-cam" style="position:absolute;inset:-60px;transform-origin:center center;">
+      <svg width="2040" height="1200" style="position:absolute;inset:0;z-index:5;">
+        <path id="rs-s1" d="M 455 246 Q 740 140 1020 264" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="900" stroke-dashoffset="900"/>
+        <path id="rs-s2" d="M 1020 264 Q 1300 150 1585 246" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="900" stroke-dashoffset="900"/>
+      </svg>
+      <div class="paper" style="position:absolute;left:195px;top:230px;width:520px;padding:18px 18px 26px 18px;transform:rotate(-3.5deg);z-index:3;">
+        <img id="rs-p1" style="width:100%;height:300px;object-fit:cover;border-radius:3px;">
+        <div id="rs-c1" style="margin-top:14px;font-size:23px;font-weight:900;color:#0f172a;"></div>
+      </div>
+      <div class="glass" style="position:absolute;left:800px;top:255px;width:440px;padding:28px;z-index:4;border-top:5px solid #ef4444;">
+        <div id="rs-msub" style="font-size:16px;font-weight:800;letter-spacing:3px;color:#fca5a5;">FORENSIC LINK</div>
+        <div id="rs-mtit" style="font-size:36px;font-weight:900;color:#fff;margin:10px 0;"></div>
+        <div id="rs-mbod" style="font-size:22px;color:#cbd5e1;line-height:1.42;"></div>
+      </div>
+      <div class="paper" style="position:absolute;left:1325px;top:230px;width:520px;padding:18px 18px 26px 18px;transform:rotate(3.5deg);z-index:3;">
+        <img id="rs-p2" style="width:100%;height:300px;object-fit:cover;border-radius:3px;">
+        <div id="rs-c2" style="margin-top:14px;font-size:23px;font-weight:900;color:#0f172a;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TIMELINE SHOCK RAIL -->
+  <div id="L_TIMELINE_SHOCK_RAIL" class="layer" style="background:radial-gradient(circle at 50% 35%,#141d2e 0%,#06090f 85%);">
+    <div style="position:absolute;left:120px;top:96px;">
+      <div id="tl-sub" style="font-size:20px;font-weight:800;letter-spacing:5px;color:#f59e0b;"></div>
+      <div id="tl-tit" style="font-size:54px;font-weight:900;color:#ffffff;margin-top:8px;"></div>
+    </div>
+    <div style="position:absolute;left:120px;right:120px;top:435px;height:6px;background:rgba(255,255,255,0.14);border-radius:4px;">
+      <div id="tl-rail" style="height:100%;width:0%;background:linear-gradient(90deg,#e11d48,#f59e0b,#38bdf8);"></div>
+    </div>
+    <div id="tl-c1" class="glass" style="position:absolute;left:120px;top:490px;width:515px;padding:34px;border-top:5px solid #e11d48;opacity:0;">
+      <div style="font-size:20px;font-weight:800;color:#fda4af;letter-spacing:3px;">SEPT 21, 2026</div>
+      <div style="font-size:34px;font-weight:900;color:#fff;margin:10px 0;">SC DE NOVO ORDER</div>
+      <div style="font-size:22px;color:#cbd5e1;line-height:1.42;">2026 INSC 1030 · Prior Belthangady/CID/CBI officers barred.</div>
+    </div>
+    <div id="tl-c2" class="glass" style="position:absolute;left:702px;top:490px;width:515px;padding:34px;border-top:5px solid #f59e0b;opacity:0;">
+      <div style="font-size:20px;font-weight:800;color:#fcd34d;letter-spacing:3px;">OCT 30 – DEC 17, 2026</div>
+      <div id="tl-c2t" style="font-size:34px;font-weight:900;color:#fff;margin:10px 0;"></div>
+      <div id="tl-c2b" style="font-size:22px;color:#cbd5e1;line-height:1.42;"></div>
+    </div>
+    <div id="tl-c3" class="glass" style="position:absolute;left:1285px;top:490px;width:515px;padding:34px;border-top:5px solid #38bdf8;opacity:0;">
+      <div style="font-size:20px;font-weight:800;color:#7dd3fc;letter-spacing:3px;">DEC 18 – FEB 20, 2027</div>
+      <div style="font-size:34px;font-weight:900;color:#fff;margin:10px 0;">60-DAY FINAL DEADLINE</div>
+      <div style="font-size:22px;color:#cbd5e1;line-height:1.42;">11 scientific consent notices &amp; FSL DNA report awaited.</div>
+    </div>
+  </div>
+
+  <!-- 7. TITANIUM IOS NOTICE -->
+  <div id="L_TITANIUM_IOS_NOTICE" class="layer" style="background:radial-gradient(circle at 35% 45%,#152033 0%,#06080d 85%);">
+    <div style="position:absolute;left:130px;top:210px;width:760px;">
+      <div id="ph-sub" style="font-size:21px;font-weight:800;letter-spacing:5px;color:#e11d48;"></div>
+      <div id="ph-tit" style="font-size:66px;font-weight:900;color:#ffffff;line-height:1.12;margin:18px 0;"></div>
+      <div id="ph-bod" style="font-size:27px;color:#cbd5e1;line-height:1.5;"></div>
+    </div>
+    <div style="position:absolute;right:180px;top:72px;perspective:1400px;">
+      <div id="ph-body" style="width:520px;height:840px;background:#0c0f17;border-radius:52px;border:8px solid #475569;box-shadow:0 40px 90px rgba(0,0,0,0.85);padding:24px;">
+        <div style="width:140px;height:28px;background:#000;border-radius:18px;margin:0 auto 20px auto;"></div>
+        <div style="font-size:17px;font-weight:800;letter-spacing:3px;color:#94a3b8;text-align:center;margin-bottom:20px;">JUDICIAL NOTICE FEED · 2026</div>
+        <div id="ph-m1" style="background:rgba(225,29,72,0.18);border:1px solid rgba(225,29,72,0.55);border-radius:18px;padding:18px 20px;margin-bottom:16px;opacity:0;">
+          <div id="ph-m1s" style="font-size:15px;font-weight:800;color:#fda4af;letter-spacing:2px;"></div>
+          <div id="ph-m1t" style="font-size:25px;font-weight:800;color:#fff;margin-top:6px;"></div>
+        </div>
+        <div id="ph-m2" style="background:rgba(30,41,59,0.92);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:18px 20px;opacity:0;">
+          <div style="font-size:15px;font-weight:800;color:#fbbf24;letter-spacing:2px;">VERIFIED COURT RECORD</div>
+          <div id="ph-m2b" style="font-size:22px;color:#f1f5f9;margin-top:8px;line-height:1.45;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. WITNESS 3-COLUMN RETRACTION BOARD -->
+  <div id="L_WITNESS_3COL_RETRACT" class="layer" style="background:radial-gradient(circle at 50% 35%,#1d1519 0%,#07090d 85%);">
+    <div style="position:absolute;left:110px;top:78px;right:110px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div style="font-size:20px;font-weight:800;letter-spacing:5px;color:#ef4444;">SIT INVESTIGATION · DEC 13–17, 2026</div>
+        <div style="font-size:54px;font-weight:900;color:#fff;margin-top:6px;">ಉಲ್ಟಾ ಹೊಡೆದ 3 ಪ್ರಮುಖ ಸಾಕ್ಷಿಗಳು</div>
+      </div>
+      <div style="font-size:22px;font-weight:800;color:#fbbf24;border:1px solid rgba(251,191,36,0.5);padding:10px 20px;border-radius:6px;">BRAIN MAPPING PROPOSED → U-TURN</div>
+    </div>
+    <div style="position:absolute;left:110px;right:110px;top:230px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;">
+      <div id="w-c1" class="paper" style="padding:34px;height:600px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div><div style="font-size:18px;font-weight:800;color:#991b1b;letter-spacing:3px;">WITNESS 01</div><div style="font-size:38px;font-weight:900;margin:10px 0 16px 0;">HARISH BHAT</div><div style="font-size:23px;color:#334155;line-height:1.5;">• 2 bikes &amp; Ambassador claim retracted<br>• Oct 31 ₹10 Lakh note recovered from phone<br>• Dec 17 complaint by manager Prakash Hegde</div></div>
+        <div id="w-s1" class="stamp" style="font-size:40px;text-align:center;opacity:0;">RETRACTED</div>
+      </div>
+      <div id="w-c2" class="paper" style="padding:34px;height:600px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div><div style="font-size:18px;font-weight:800;color:#991b1b;letter-spacing:3px;">WITNESS 02</div><div style="font-size:38px;font-weight:900;margin:10px 0 16px 0;">VEERAPPA GOWDA</div><div style="font-size:23px;color:#334155;line-height:1.5;">• Innova abduction sighting claim withdrawn<br>• Admitted earlier statement was tutored<br>• Retracted when SIT proposed scientific test</div></div>
+        <div id="w-s2" class="stamp" style="font-size:40px;text-align:center;opacity:0;">RETRACTED</div>
+      </div>
+      <div id="w-c3" class="paper" style="padding:34px;height:600px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div><div style="font-size:18px;font-weight:800;color:#991b1b;letter-spacing:3px;">WITNESS 03</div><div style="font-size:38px;font-weight:900;margin:10px 0 16px 0;">CHIKKAKEMPAMMA</div><div style="font-size:23px;color:#334155;line-height:1.5;">• 150m visibility gap &amp; vehicle mismatch<br>• Uncle Vithala Gowda denied knowing her<br>• Claim collapsed in physical verification</div></div>
+        <div id="w-s3" class="stamp" style="font-size:40px;text-align:center;opacity:0;">RETRACTED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. POLYGRAPH LIVE WAVEFORM -->
+  <div id="L_POLYGRAPH_LIVE" class="layer">
+    <img src="assets/p06_polygraph.jpg" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;opacity:0.42;">
+    <canvas id="c-poly" width="1920" height="1080" style="position:absolute;inset:0;"></canvas>
+    <div id="po-card" class="glass" style="position:absolute;left:110px;top:110px;width:780px;padding:34px 40px;border-left:7px solid #ef4444;">
+      <div id="po-sub" style="font-size:18px;font-weight:800;letter-spacing:4px;color:#fda4af;"></div>
+      <div id="po-tit" style="font-size:44px;font-weight:900;color:#fff;margin:10px 0;"></div>
+      <div id="po-bod" style="font-size:24px;color:#e2e8f0;line-height:1.45;"></div>
+    </div>
+  </div>
+
+  <!-- 10. SPLIT SCREEN COMPARE -->
+  <div id="L_SPLIT_SCREEN_COMPARE" class="layer" style="background:radial-gradient(circle at 50% 40%,#161c2a 0%,#06080d 85%);">
+    <div style="position:absolute;left:110px;right:110px;top:170px;display:grid;grid-template-columns:1fr 1fr;gap:54px;">
+      <div id="sp-1" class="paper" style="padding:46px;height:620px;border-top:8px solid #64748b;">
+        <div style="font-size:18px;font-weight:800;letter-spacing:4px;color:#475569;">PUBLIC NARRATIVE / 2023 CLOSURE</div>
+        <div id="sp-1t" style="font-size:42px;font-weight:900;color:#0f172a;margin:16px 0;"></div>
+        <div style="font-size:26px;color:#334155;line-height:1.55;">Viral social media rumors &amp; 2023 closure prior to the Supreme Court's September 2026 de novo scientific mandate.</div>
+      </div>
+      <div id="sp-2" class="paper" style="padding:46px;height:620px;border-top:8px solid #e11d48;position:relative;">
+        <div style="font-size:18px;font-weight:800;letter-spacing:4px;color:#b91c1c;">VERIFIED 2026 COURT RECORD</div>
+        <div id="sp-2t" style="font-size:42px;font-weight:900;color:#0f172a;margin:16px 0;"></div>
+        <div id="sp-2b" style="font-size:26px;color:#1e293b;line-height:1.55;font-weight:600;"></div>
+        <div id="sp-st" class="stamp" style="position:absolute;right:40px;bottom:40px;font-size:36px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. COURT FLYTHROUGH -->
+  <div id="L_COURT_FLYTHROUGH" class="layer" style="background:radial-gradient(circle at 60% 40%,#151d2e 0%,#06080d 85%);">
+    <div style="position:absolute;inset:0;perspective:1500px;">
+      <div id="cf-1" class="glass" style="position:absolute;left:110px;top:185px;width:520px;padding:34px;border-left:6px solid #e11d48;">
+        <div style="font-size:17px;letter-spacing:4px;color:#fda4af;font-weight:800;">01 · SUPREME COURT</div>
+        <div id="cf-1t" style="font-size:34px;font-weight:900;color:#fff;margin:12px 0;"></div>
+        <div id="cf-1s" style="font-size:22px;color:#cbd5e1;line-height:1.45;"></div>
+      </div>
+      <div id="cf-2" class="paper" style="position:absolute;left:690px;top:155px;width:540px;padding:22px;">
+        <img id="cf-img" style="width:100%;height:310px;object-fit:cover;border-radius:4px;">
+        <div id="cf-2t" style="margin-top:16px;font-size:26px;font-weight:900;color:#0f172a;"></div>
+      </div>
+      <div id="cf-3" class="glass" style="position:absolute;right:110px;top:210px;width:520px;padding:34px;border-left:6px solid #f59e0b;">
+        <div style="font-size:17px;letter-spacing:4px;color:#fcd34d;font-weight:800;">03 · FACT CHECK</div>
+        <div id="cf-3t" style="font-size:34px;font-weight:900;color:#fff;margin:12px 0;"></div>
+        <div id="cf-3b" style="font-size:22px;color:#cbd5e1;line-height:1.45;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. CHAPTER NOIR SLAM / KINETIC DATA COUNTER -->
+  <div id="L_CHAPTER_NOIR_SLAM" class="layer">
+    <canvas id="c-noir" width="1920" height="1080" style="position:absolute;inset:0;"></canvas>
+    <div id="cn-box" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px;">
+      <div id="cn-sub" style="padding:10px 26px;border:1px solid rgba(225,29,72,0.75);background:rgba(225,29,72,0.16);color:#fda4af;font-size:22px;font-weight:800;letter-spacing:5px;border-radius:4px;margin-bottom:26px;"></div>
+      <div id="cn-tit" style="font-size:88px;font-weight:900;color:#ffffff;text-shadow:0 10px 45px rgba(225,29,72,0.45);line-height:1.15;"></div>
+      <div id="cn-bar" style="height:6px;background:linear-gradient(90deg,transparent,#e11d48,#f59e0b,transparent);margin:22px 0;border-radius:4px;"></div>
+      <div id="cn-bod" style="font-size:32px;font-weight:600;color:#cbd5e1;max-width:1300px;line-height:1.45;"></div>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="sub-wrap"><div id="sub-pill"></div></div>
+</div>
+
+<script>
+const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const easeOutExpo = x => x>=1 ? 1 : 1 - Math.pow(2,-10*x);
+const easeOutBack = x => { const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+
+let BEATS = [];
+let LAST_UID = -1;
+let LAST_LAYER = null;
+
+window.loadBeats = function(arr) { BEATS = arr; };
+
+function showLayer(id) {
+  if (LAST_LAYER !== id) {
+    if (LAST_LAYER) document.getElementById(LAST_LAYER).classList.remove('on');
+    document.getElementById(id).classList.add('on');
+    LAST_LAYER = id;
+  }
+}
+
+function drawMap(lt, b) {
+  const ctx = document.getElementById('c-map').getContext('2d');
+  ctx.clearRect(0,0,1920,1080);
+  const bg = ctx.createRadialGradient(960,520,100,960,540,1200);
+  bg.addColorStop(0,'#131d2c'); bg.addColorStop(1,'#06090f');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,1920,1080);
+  const p = clamp(lt / 1.8);
+  ctx.save();
+  ctx.translate(960,540);
+  const z = 1.0 + p * 0.12;
+  ctx.scale(z, z * 0.86);
+  ctx.rotate(-0.03 + p * 0.025);
+  ctx.translate(-960 - p*35, -540 + p*18);
+  ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1.6;
+  for (const [cx,cy] of [[420,320],[1460,360],[1050,760]]) {
+    for (let r=80; r<=440; r+=65) { ctx.beginPath(); ctx.ellipse(cx,cy,r*1.35,r*0.85,0.3,0,Math.PI*2); ctx.stroke(); }
+  }
+  ctx.save(); ctx.strokeStyle='#38bdf8'; ctx.shadowColor='#0284c7'; ctx.shadowBlur=20; ctx.lineWidth=12; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(150,820); ctx.bezierCurveTo(550,740,820,610,1140,520); ctx.bezierCurveTo(1420,440,1620,480,1850,320); ctx.stroke();
+  ctx.restore();
+  const rp = easeOutExpo(clamp(lt / 1.1));
+  ctx.save(); ctx.strokeStyle='#ef4444'; ctx.shadowColor='#ef4444'; ctx.shadowBlur=14; ctx.lineWidth=6; ctx.setLineDash([16,12]);
+  ctx.beginPath(); ctx.moveTo(430,390);
+  const ex = 430 + (1340-430)*rp, ey = 390 + (465-390)*rp;
+  ctx.lineTo(ex, ey); ctx.stroke(); ctx.restore();
+  const rad = 18 + ((lt*85)%64);
+  ctx.strokeStyle='#ef4444'; ctx.globalAlpha=1-(rad-18)/64; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.arc(ex,ey,rad,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+  ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(ex,ey,11,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='rgba(8,12,20,0.88)'; ctx.fillRect(72,64,620,104);
+  ctx.fillStyle='#e11d48'; ctx.fillRect(72,64,8,104);
+  ctx.fillStyle='#fbbf24'; ctx.font='800 18px AnekKannada, sans-serif'; ctx.fillText(b.subhead, 100, 102);
+  ctx.fillStyle='#ffffff'; ctx.font='900 32px AnekKannada, sans-serif'; ctx.fillText(b.headline, 100, 144);
+}
+
+function drawPoly(lt) {
+  const ctx = document.getElementById('c-poly').getContext('2d');
+  ctx.clearRect(0,0,1920,1080);
+  const rows = [[570,'#ef4444',0.042],[680,'#fbbf24',0.031],[790,'#ef4444',0.055]];
+  for (const [y0,col,fr] of rows) {
+    ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.shadowColor = col; ctx.shadowBlur = 12;
+    ctx.beginPath();
+    for (let x=90; x<=1830; x+=10) {
+      let v = Math.sin(x*fr + lt*14)*28 + Math.sin(x*fr*2.6 - lt*21)*14;
+      if (((x + Math.floor(lt*280)) % 300) < 28) v *= 2.0;
+      if (x===90) ctx.moveTo(x, y0+v); else ctx.lineTo(x, y0+v);
+    }
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+}
+
+function drawNoir(lt) {
+  const ctx = document.getElementById('c-noir').getContext('2d');
+  ctx.clearRect(0,0,1920,1080);
+  const g = ctx.createRadialGradient(960,500,60,960,540,1100);
+  g.addColorStop(0,'#1e1018'); g.addColorStop(0.55,'#0b0e16'); g.addColorStop(1,'#040508');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1920,1080);
+  for (let i=0;i<10;i++) {
+    const z=((i/10)+lt*0.52)%1.0;
+    const sc=Math.pow(z,2.1)*2.3+0.07;
+    const w=1920*sc, h=1080*sc;
+    ctx.strokeStyle = i%2===0 ? `rgba(225,29,72,${(1-z)*0.42})` : `rgba(148,163,184,${(1-z)*0.22})`;
+    ctx.lineWidth = 2+z*3; ctx.strokeRect(960-w/2,540-h/2,w,h);
+  }
+}
+
+window.seekFrame = async function(f) {
+  let b = BEATS[BEATS.length - 1];
+  for (let i=0; i<BEATS.length; i++) {
+    if (f >= BEATS[i].start_frame && f < BEATS[i].end_frame) { b = BEATS[i]; break; }
+  }
+  const lt = (f - b.start_frame) / 60.0;
+  const dur = Math.max(0.2, (b.end_frame - b.start_frame) / 60.0);
+  const p = clamp(lt / dur);
+  const eIn = easeOutExpo(clamp(lt / 0.45));
+
+  const pill = document.getElementById('sub-pill');
+  pill.textContent = b.subtitle || "";
+  pill.style.display = b.subtitle ? 'block' : 'none';
+
+  const arch = (b.arch === 'KINETIC_DATA_COUNTER') ? 'CHAPTER_NOIR_SLAM' : b.arch;
+  showLayer('L_' + arch);
+
+  if (LAST_UID !== b.uid) {
+    LAST_UID = b.uid;
+    if (arch === 'DEVAN_3LAYER') {
+      document.getElementById('d-bg').src = 'assets/bg_' + b.host + '.jpg';
+      document.getElementById('d-fg').src = 'assets/fg_' + b.host + '.png';
+      document.getElementById('d-lsub').textContent = b.subhead;
+      document.getElementById('d-ltit').textContent = b.headline;
+      document.getElementById('d-lbod').textContent = b.body;
+      document.getElementById('d-rstamp').textContent = b.stamp;
+      document.getElementById('d-rbod').textContent = b.body;
+    } else if (arch === 'VOX_JUDGMENT_STAMP') {
+      document.getElementById('v-sub').textContent = b.subhead;
+      document.getElementById('v-tit').textContent = b.headline;
+      document.getElementById('v-bod').textContent = b.body;
+      document.getElementById('v-stamp').textContent = b.stamp;
+    } else if (arch === 'FORENSIC_PHOTO_DOSSIER') {
+      document.getElementById('fp-img').src = 'assets/' + b.photo;
+      document.getElementById('fp-sub').textContent = b.subhead;
+      document.getElementById('fp-tit').textContent = b.headline;
+      document.getElementById('fp-bod').textContent = b.body;
+      document.getElementById('fp-card').style.left = (b.cam_dir % 2 === 0) ? '88px' : '1142px';
+    } else if (arch === 'RED_STRING_BOARD') {
+      document.getElementById('rs-p1').src = 'assets/' + b.photo;
+      document.getElementById('rs-p2').src = 'assets/' + b.photo2;
+      document.getElementById('rs-c1').textContent = b.headline;
+      document.getElementById('rs-c2').textContent = b.subhead;
+      document.getElementById('rs-mtit').textContent = b.stamp;
+      document.getElementById('rs-mbod').textContent = b.body;
+    } else if (arch === 'TIMELINE_SHOCK_RAIL') {
+      document.getElementById('tl-sub').textContent = b.subhead;
+      document.getElementById('tl-tit').textContent = b.headline;
+      document.getElementById('tl-c2t').textContent = b.stamp;
+      document.getElementById('tl-c2b').textContent = b.body;
+    } else if (arch === 'TITANIUM_IOS_NOTICE') {
+      document.getElementById('ph-sub').textContent = b.subhead;
+      document.getElementById('ph-tit').textContent = b.headline;
+      document.getElementById('ph-bod').textContent = b.body;
+      document.getElementById('ph-m1s').textContent = b.stamp;
+      document.getElementById('ph-m1t').textContent = b.headline;
+      document.getElementById('ph-m2b').textContent = b.body;
+    } else if (arch === 'POLYGRAPH_LIVE') {
+      document.getElementById('po-sub').textContent = b.subhead;
+      document.getElementById('po-tit').textContent = b.headline;
+      document.getElementById('po-bod').textContent = b.body;
+    } else if (arch === 'SPLIT_SCREEN_COMPARE') {
+      document.getElementById('sp-1t').textContent = b.subhead;
+      document.getElementById('sp-2t').textContent = b.headline;
+      document.getElementById('sp-2b').textContent = b.body;
+      document.getElementById('sp-st').textContent = b.stamp;
+    } else if (arch === 'COURT_FLYTHROUGH') {
+      document.getElementById('cf-1t').textContent = b.headline;
+      document.getElementById('cf-1s').textContent = b.subhead;
+      document.getElementById('cf-img').src = 'assets/' + b.photo;
+      document.getElementById('cf-2t').textContent = b.stamp;
+      document.getElementById('cf-3t').textContent = b.stamp;
+      document.getElementById('cf-3b').textContent = b.body;
+    } else if (arch === 'CHAPTER_NOIR_SLAM') {
+      document.getElementById('cn-sub').textContent = b.subhead;
+      document.getElementById('cn-tit').textContent = b.headline;
+      document.getElementById('cn-bod').textContent = b.body;
+    }
+    // Wait for any newly swapped <img> to decode cleanly
+    const visImgs = Array.from(document.getElementById('L_' + arch).querySelectorAll('img'));
+    await Promise.all(visImgs.map(im => im.decode ? im.decode().catch(()=>{}) : Promise.resolve()));
+  }
+
+  // Per-frame 60fps animation synced strictly to frame-locked SFX!
+  if (arch === 'DEVAN_3LAYER') {
+    const sc = 1.0 + p * 0.04;
+    document.getElementById('d-bg').style.transform = `scale(${sc})`;
+    document.getElementById('d-fg').style.transform = `scale(${sc})`;
+    const flt = Math.sin(lt*2.6)*6;
+    const eR = easeOutExpo(clamp((lt-0.14)/0.45));
+    document.getElementById('d-left').style.opacity = eIn;
+    document.getElementById('d-left').style.transform = `translateY(${(1-eIn)*140+flt}px) rotateY(14deg) rotateZ(-2deg)`;
+    document.getElementById('d-right').style.opacity = eR;
+    document.getElementById('d-right').style.transform = `translateY(${(1-eR)*140-flt}px) rotateY(-14deg) rotateZ(2deg)`;
+    document.getElementById('d-hl').style.width = `${easeOutExpo(clamp((lt-0.25)/0.55))*100}%`;
+  } else if (arch === 'VOX_JUDGMENT_STAMP') {
+    // Highlighter starts at f+14 (0.23s), Stamp slams at f+36 (0.60s)!
+    const sh = (lt>=0.58 && lt<=0.82) ? Math.sin((lt-0.58)*88)*(1-(lt-0.58)/0.24)*13 : 0;
+    document.getElementById('v-doc').style.transform = `translate(${sh}px,${(1-eIn)*100+sh*0.5}px) rotateX(${10-lt*2}deg) rotateY(${-5+lt*2.5}deg)`;
+    document.getElementById('v-hl').style.width = `${easeOutExpo(clamp((lt-0.23)/0.42))*100}%`;
+    const sp = clamp((lt-0.58)/0.18);
+    const st = document.getElementById('v-stamp');
+    st.style.opacity = sp>0 ? clamp(sp*3) : 0;
+    if (sp>0) st.style.transform = `rotate(-11deg) scale(${2.0 - 1.0*Math.min(1.04,easeOutBack(sp))})`;
+  } else if (arch === 'FORENSIC_PHOTO_DOSSIER') {
+    const sc = (b.cam_dir%2===0) ? (1.03+p*0.07) : (1.10-p*0.07);
+    const tx = (p-0.5)*(b.cam_dir<3 ? 40 : -40);
+    document.getElementById('fp-img').style.transform = `translateX(${tx}px) scale(${sc})`;
+    document.getElementById('fp-card').style.opacity = eIn;
+    document.getElementById('fp-card').style.transform = `translateY(${(1-eIn)*80}px)`;
+    document.getElementById('fp-bar').style.width = `${p*100}%`;
+  } else if (arch === 'TACTICAL_MAP_25D') {
+    drawMap(lt, b);
+  } else if (arch === 'RED_STRING_BOARD') {
+    document.getElementById('rs-cam').style.transform = `translate(${25-p*55}px, ${10-p*20}px) scale(${1.02+p*0.06})`;
+    const s1 = easeOutExpo(clamp((lt-0.20)/0.65));
+    const s2 = easeOutExpo(clamp((lt-0.50)/0.65));
+    document.getElementById('rs-s1').setAttribute('stroke-dashoffset', `${900*(1-s1)}`);
+    document.getElementById('rs-s2').setAttribute('stroke-dashoffset', `${900*(1-s2)}`);
+  } else if (arch === 'TIMELINE_SHOCK_RAIL') {
+    document.getElementById('tl-rail').style.width = `${easeOutExpo(clamp(lt/1.2))*100}%`;
+    for (const [id,st] of [['tl-c1',0.08],['tl-c2',0.38],['tl-c3',0.68]]) {
+      const ep = easeOutExpo(clamp((lt-st)/0.45));
+      const el = document.getElementById(id); el.style.opacity=ep; el.style.transform=`translateY(${(1-ep)*75}px)`;
+    }
+  } else if (arch === 'TITANIUM_IOS_NOTICE') {
+    document.getElementById('ph-body').style.transform = `translateY(${(1-eIn)*120}px) rotateY(${-14+lt*3}deg) rotateX(5deg)`;
+    const e1 = easeOutExpo(clamp((lt-0.23)/0.40)), e2 = easeOutExpo(clamp((lt-0.70)/0.40));
+    document.getElementById('ph-m1').style.opacity = e1; document.getElementById('ph-m1').style.transform=`translateY(${(1-e1)*40}px)`;
+    document.getElementById('ph-m2').style.opacity = e2; document.getElementById('ph-m2').style.transform=`translateY(${(1-e2)*40}px)`;
+  } else if (arch === 'WITNESS_3COL_RETRACT') {
+    for (const [sid,st] of [['w-s1',0.30],['w-s2',0.70],['w-s3',1.10]]) {
+      const sp = clamp((lt-st)/0.18), el = document.getElementById(sid);
+      el.style.opacity = sp>0 ? clamp(sp*3) : 0;
+      if (sp>0) el.style.transform = `rotate(-8deg) scale(${1.95-0.95*Math.min(1.04,easeOutBack(sp))})`;
+    }
+  } else if (arch === 'POLYGRAPH_LIVE') {
+    drawPoly(lt);
+    document.getElementById('po-card').style.opacity = eIn;
+    document.getElementById('po-card').style.transform = `translateY(${(1-eIn)*60}px)`;
+  } else if (arch === 'SPLIT_SCREEN_COMPARE') {
+    const e2 = easeOutExpo(clamp((lt-0.24)/0.42));
+    document.getElementById('sp-1').style.opacity = eIn; document.getElementById('sp-1').style.transform=`translateX(${(1-eIn)*-70}px)`;
+    document.getElementById('sp-2').style.opacity = e2; document.getElementById('sp-2').style.transform=`translateX(${(1-e2)*70}px)`;
+  } else if (arch === 'COURT_FLYTHROUGH') {
+    const dr = lt*14;
+    const e2 = easeOutExpo(clamp((lt-0.20)/0.45)), e3 = easeOutExpo(clamp((lt-0.42)/0.45));
+    document.getElementById('cf-1').style.opacity=eIn; document.getElementById('cf-1').style.transform=`translateY(${(1-eIn)*90-dr}px) rotateY(14deg)`;
+    document.getElementById('cf-2').style.opacity=e2; document.getElementById('cf-2').style.transform=`translateY(${(1-e2)*100+dr*0.4}px)`;
+    document.getElementById('cf-3').style.opacity=e3; document.getElementById('cf-3').style.transform=`translateY(${(1-e3)*90-dr*0.7}px) rotateY(-14deg)`;
+  } else if (arch === 'CHAPTER_NOIR_SLAM') {
+    drawNoir(lt);
+    const sh = (lt>=0.29 && lt<=0.50) ? Math.sin((lt-0.29)*90)*(1-(lt-0.29)/0.21)*10 : 0;
+    document.getElementById('cn-box').style.transform = `translate(${sh}px,${sh*0.5}px) scale(${1+lt*0.025})`;
+    document.getElementById('cn-tit').style.opacity = eIn;
+    document.getElementById('cn-bar').style.width = `${easeOutExpo(clamp((lt-0.25)/0.5))*740}px`;
+  }
+};
+</script>
+</body>
+</html>
