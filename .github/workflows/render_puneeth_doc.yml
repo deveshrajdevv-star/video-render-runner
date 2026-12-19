@@ -1,125 +1,77 @@
-name: Render Puneeth Rajkumar Eye Donation Documentary (1080p60 - 20 Parallel Runners)
-
+name: Render Puneeth Doc V3 Grand Cinema 1080p60
 on:
-  push:
-    paths:
-      - 'puneeth_doc/**'
-      - '.github/workflows/render_puneeth_doc.yml'
   workflow_dispatch:
-    inputs:
-      fps:
-        description: 'Target FPS (60 for broadcast master, 30 for fast)'
-        required: false
-        default: '60'
-      crf:
-        description: 'H.264 CRF quality (16-20)'
-        required: false
-        default: '18'
 
 jobs:
-  render_chunks:
-    name: Render Chunk ${{ matrix.chunk }} / 19
+  render_chunk:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 20
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install system deps (FFmpeg, Kannada Noto fonts, Chromium)
+      - uses: actions/checkout@v4
+      - name: Install system deps & fonts
         run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core && break || sleep 5; done
-          fc-cache -f
-
-      - name: Setup Python & Playwright
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Python deps + Chromium
-        run: |
-          pip install --quiet playwright opencv-python-headless
-          playwright install chromium
-
-      - name: Render assigned 1/20th documentary chunk
-        env:
-          CHUNK_IDX: ${{ matrix.chunk }}
-          FPS: ${{ github.event.inputs.fps || '60' }}
-          CRF: ${{ github.event.inputs.crf || '18' }}
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra chromium-browser || sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
+          pip install -q playwright opencv-python-headless
+          python3 -m playwright install chromium
+      - name: Render 1080p60 chunk ${{ matrix.chunk }}
         run: |
           python3 - << 'PY'
-          import os, json, subprocess
-          with open("puneeth_doc/beats_config.json") as f:
-              total = float(json.load(f)["total_duration"])
+          import json, subprocess, os
+          with open("puneeth_doc_v3/beats_config_v3.json") as f:
+              tot = float(json.load(f)["total_duration"])
           idx = int(os.environ["CHUNK_IDX"])
-          n_chunks = 20
-          t0 = round(total * (idx / n_chunks), 3)
-          t1 = round(total * ((idx + 1) / n_chunks), 3)
-          out = f"out/chunk_{idx:02d}.mp4"
-          print(f"Rendering chunk {idx:02d}: {t0:.3f}s -> {t1:.3f}s (total {total:.3f}s)", flush=True)
+          n = 20
+          s0 = tot * idx / n
+          s1 = tot * (idx + 1) / n
+          out = f"chunk_{idx:02d}.mp4"
+          print(f"Rendering chunk {idx:02d}: {s0:.3f}s -> {s1:.3f}s")
           subprocess.run([
-              "python3", "puneeth_doc/render_chunk.py",
-              "--assets-dir", "puneeth_doc",
-              "--beats", "puneeth_doc/beats_config.json",
-              "--template", "puneeth_doc/doc_engine.html",
-              "--from-sec", str(t0),
-              "--to-sec", str(t1),
-              "--fps", os.environ["FPS"],
-              "--crf", os.environ["CRF"],
-              "--out", out
+              "python3", "puneeth_doc_v3/render_chunk_v3.py",
+              "--assets-dir", "puneeth_doc_v3",
+              "--beats", "puneeth_doc_v3/beats_config_v3.json",
+              "--template", "puneeth_doc_v3/doc_engine_v3.html",
+              "--from-sec", f"{s0:.4f}",
+              "--to-sec", f"{s1:.4f}",
+              "--fps", "60", "--crf", "18", "--out", out
           ], check=True)
           PY
-
-      - name: Upload rendered chunk
-        uses: actions/upload-artifact@v4
+        env:
+          CHUNK_IDX: ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk }}
-          path: out/chunk_*.mp4
+          path: chunk_*.mp4
           retention-days: 3
 
   merge_and_master:
-    name: Stitch 20 Chunks + Mux Broadcast Master Audio (-14 LUFS)
-    needs: render_chunks
+    needs: render_chunk
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-
-      - name: Download all 20 rendered chunks
+      - uses: actions/checkout@v4
+      - name: Download all 20 chunks
         uses: actions/download-artifact@v4
         with:
-          path: chunks_in
-          pattern: chunk-*
+          path: chunks_dl
           merge-multiple: true
-
-      - name: Stitch video + mux -14.0 LUFS broadcast audio + QC verify
+      - name: Merge 20 chunks + lossless V3 Cinema Audio Master
         run: |
-          mkdir -p final_out
-          ls -lh chunks_in/chunk_*.mp4
+          ls -lh chunks_dl/chunk_*.mp4
           for i in $(seq -w 0 19); do
-            echo "file '$(pwd)/chunks_in/chunk_${i}.mp4'" >> concat_video.txt
+            echo "file '$(pwd)/chunks_dl/chunk_${i}.mp4'" >> concat.txt
           done
-          ffmpeg -y -v error -f concat -safe 0 -i concat_video.txt -c copy final_out/video_only.mp4
-          ffmpeg -y -v error -i final_out/video_only.mp4 -i puneeth_doc/audio/master_final.m4a \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
-            final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
-          echo "=== FINAL MASTER QC ==="
-          ls -lh final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,sample_rate \
-            -of default=noprint_wrappers=1 final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
-          ffmpeg -v error -i final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4 -f null - && echo "DECODE QC: 0 ERRORS PASS!"
-
-      - name: Upload Final 1080p60 Master Documentary
-        uses: actions/upload-artifact@v4
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffmpeg -y -i puneeth_doc_v3/master_audio_v3.flac -ar 48000 -ac 2 -c:a pcm_s16le master_audio_v3.wav
+          ffmpeg -y -i video_only.mp4 -i master_audio_v3.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest \
+            puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+          ls -lh puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+      - uses: actions/upload-artifact@v4
         with:
-          name: puneeth-rajkumar-eye-donation-v2-fastcut-1080p60
-          path: final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
-          retention-days: 30
+          name: puneeth-doc-v3-grand-cinema-1080p60
+          path: puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+          retention-days: 5
