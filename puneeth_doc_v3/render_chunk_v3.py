@@ -113,7 +113,7 @@ def main():
                 if b["type"] == "cinema_scene": needed_scenes.add(b["img"])
 
     assets = {}
-    host_dir = os.path.join(assets_dir, "host_v2")
+    host_dir = os.path.join(assets_dir, "host_v3")
     sc_dir   = os.path.join(assets_dir, "v3_scenes")
     for emo in sorted(needed_emos):
         assets["bg_" + emo] = load_data_uri(os.path.join(host_dir, f"{emo}_bg.jpg"), "image/jpeg")

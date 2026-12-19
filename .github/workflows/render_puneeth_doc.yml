@@ -1,4 +1,4 @@
-name: Render Puneeth Doc V3 Grand Cinema 1080p60
+name: Render Puneeth Doc V4 Full-Hair Topic-Locked 1080p60
 on:
   workflow_dispatch:
 
@@ -11,28 +11,26 @@ jobs:
         chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
-      - name: Install system deps & fonts
+      - name: Install deps & Kannada fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra chromium-browser || sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
           pip install -q playwright opencv-python-headless
           python3 -m playwright install chromium
       - name: Render 1080p60 chunk ${{ matrix.chunk }}
         run: |
           python3 - << 'PY'
           import json, subprocess, os
-          with open("puneeth_doc_v3/beats_config_v3.json") as f:
+          with open("puneeth_doc_v3/beats_config_v4.json") as f:
               tot = float(json.load(f)["total_duration"])
           idx = int(os.environ["CHUNK_IDX"])
-          n = 20
-          s0 = tot * idx / n
-          s1 = tot * (idx + 1) / n
+          s0 = tot * idx / 20
+          s1 = tot * (idx + 1) / 20
           out = f"chunk_{idx:02d}.mp4"
-          print(f"Rendering chunk {idx:02d}: {s0:.3f}s -> {s1:.3f}s")
           subprocess.run([
               "python3", "puneeth_doc_v3/render_chunk_v3.py",
               "--assets-dir", "puneeth_doc_v3",
-              "--beats", "puneeth_doc_v3/beats_config_v3.json",
+              "--beats", "puneeth_doc_v3/beats_config_v4.json",
               "--template", "puneeth_doc_v3/doc_engine_v3.html",
               "--from-sec", f"{s0:.4f}",
               "--to-sec", f"{s1:.4f}",
@@ -52,6 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Download all 20 chunks
         uses: actions/download-artifact@v4
         with:
@@ -59,7 +59,6 @@ jobs:
           merge-multiple: true
       - name: Merge 20 chunks + lossless V3 Cinema Audio Master
         run: |
-          ls -lh chunks_dl/chunk_*.mp4
           for i in $(seq -w 0 19); do
             echo "file '$(pwd)/chunks_dl/chunk_${i}.mp4'" >> concat.txt
           done
@@ -67,11 +66,10 @@ jobs:
           ffmpeg -y -i puneeth_doc_v3/master_audio_v3.flac -ar 48000 -ac 2 -c:a pcm_s16le master_audio_v3.wav
           ffmpeg -y -i video_only.mp4 -i master_audio_v3.wav \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest \
-            puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
-          ls -lh puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+            puneeth_rajkumar_eye_donation_v4_master_1080p60.mp4
+          ls -lh puneeth_rajkumar_eye_donation_v4_master_1080p60.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: puneeth-doc-v3-grand-cinema-1080p60
-          path: puneeth_rajkumar_eye_donation_v3_grand_cinema_1080p60.mp4
+          name: puneeth-doc-v4-master-1080p60
+          path: puneeth_rajkumar_eye_donation_v4_master_1080p60.mp4
           retention-days: 5
