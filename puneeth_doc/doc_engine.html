@@ -211,7 +211,79 @@
     text-shadow: 0 2px 6px rgba(0,0,0,0.9);
   }
   .sub-pill.arch-sub { border-color: rgba(34,197,94,0.65); color: #fef08a; }
+
+  /* PREMIUM NETFLIX VFX OVERLAYS */
+  .anamorphic-flare {
+    position: absolute; top: 140px; left: -20%; width: 140%; height: 4px; z-index: 85;
+    background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.0) 25%, rgba(56,189,248,0.55) 50%, rgba(250,204,21,0.45) 56%, transparent 80%);
+    filter: blur(6px); pointer-events: none; mix-blend-mode: screen;
+  }
+  .motes-layer { position: absolute; inset: 0; z-index: 84; pointer-events: none; overflow: hidden; }
+  .mote {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(250,204,21,0.75) 0%, rgba(56,189,248,0.25) 55%, transparent 100%);
+    filter: blur(1px);
+  }
+  .scanlines {
+    position: absolute; inset: 0; pointer-events: none; z-index: 86;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.11) 0px, rgba(0,0,0,0.11) 1px, transparent 1px, transparent 4px);
+    opacity: 0.35;
+  }
+  /* 3D Perspective Evidence Cards */
+  .studio-mid { perspective: 1200px; }
+  .ev-card {
+    box-shadow: 0 28px 70px rgba(0,0,0,0.82), 0 0 24px rgba(56,189,248,0.22);
+  }
+  .ev-vid-box {
+    box-shadow: 0 28px 70px rgba(0,0,0,0.85), 0 0 28px rgba(56,189,248,0.35);
+  }
+  /* Spotless Behind-Host Text positioned cleanly where plaque used to be */
+  .behind-big-text {
+    top: 112px !important; font-size: 94px !important;
+    text-shadow: 0 14px 48px rgba(0,0,0,0.96), 0 0 32px rgba(56,189,248,0.32) !important;
+  }
+  /* ARCHETYPE 9: KINETIC GIANT-NUMBER IMPACT SLAM */
+  .kstat-wrap {
+    position: absolute; inset: 64px 0 110px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 48%, rgba(30,41,59,0.75) 0%, rgba(6,9,15,0.96) 72%);
+  }
+  .kstat-ring {
+    position: absolute; width: 620px; height: 620px; border-radius: 50%;
+    border: 4px solid rgba(56,189,248,0.35); pointer-events: none;
+  }
+  .kstat-num {
+    font-size: 210px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.0;
+    text-shadow: 0 20px 70px rgba(0,0,0,0.95), 0 0 60px currentColor;
+  }
+  .kstat-lbl {
+    margin-top: 24px; font-family: "DejaVu Sans Mono", monospace;
+    font-size: 32px; font-weight: 900; letter-spacing: 0.16em; color: #e2e8f0;
+    background: rgba(15,23,42,0.85); border: 2px solid rgba(255,255,255,0.18);
+    padding: 14px 36px; border-radius: 999px;
+  }
+  /* ARCHETYPE 10: FULL-SCREEN ARCHIVAL B-ROLL CUTAWAY */
+  .broll-wrap { position: absolute; inset: 0; overflow: hidden; background: #000; }
+  .broll-img {
+    width: 1920px; height: 1080px; object-fit: cover;
+    filter: contrast(1.14) saturate(0.88) brightness(0.82);
+  }
+  .broll-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,9,15,0.65) 0%, transparent 32%, rgba(6,9,15,0.88) 100%);
+  }
+  .broll-card {
+    position: absolute; left: 72px; bottom: 148px; max-width: 1200px;
+    border-left: 8px solid #facc15; padding: 16px 28px;
+    background: rgba(6,10,18,0.84); border-radius: 0 12px 12px 0;
+  }
+  .broll-tag {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 16px; font-weight: 900;
+    color: #38bdf8; letter-spacing: 0.14em; margin-bottom: 8px;
+  }
+  .broll-hl { font-size: 46px; font-weight: 900; color: #fff; text-transform: uppercase; }
 </style>
+
 </head>
 <body>
 <div id="stage">
@@ -486,6 +558,32 @@
     <div class="sub-pill" id="subPill"></div>
   </div>
 
+
+  <!-- VIEW 9: KINETIC GIANT-NUMBER SLAM -->
+  <div class="view" id="vKstat">
+    <div class="kstat-wrap">
+      <div class="kstat-ring" id="ksRing"></div>
+      <div class="kstat-num" id="ksNum"></div>
+      <div class="kstat-lbl" id="ksLbl"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 10: FULL-SCREEN ARCHIVAL B-ROLL CUTAWAY -->
+  <div class="view" id="vBroll">
+    <div class="broll-wrap">
+      <img class="broll-img" id="brImg" src=""/>
+      <div class="broll-grad"></div>
+      <div class="broll-card">
+        <div class="broll-tag" id="brTag"></div>
+        <div class="broll-hl" id="brHl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREMIUM VFX LAYERS -->
+  <div class="motes-layer" id="motesLayer"></div>
+  <div class="anamorphic-flare" id="flareBar"></div>
+  <div class="scanlines"></div>
   <div class="vignette"></div>
 </div>
 
@@ -514,6 +612,37 @@ function animateWf(id, t, activeColor) {
     bars[i].style.height = Math.round(v * 100) + "%";
     if (activeColor) bars[i].style.background = activeColor;
   }
+}
+
+
+(function initMotes(){
+  const ml = document.getElementById("motesLayer");
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement("div");
+    d.className = "mote";
+    const sz = 4 + (i % 4) * 3;
+    d.style.width = sz + "px"; d.style.height = sz + "px";
+    ml.appendChild(d);
+  }
+})();
+function animateVfx(t, localT) {
+  // Subtle anamorphic flare sweep
+  const fx = ((t * 140) % 2400) - 400;
+  const fl = document.getElementById("flareBar");
+  fl.style.transform = `translateX(${(fx - 800).toFixed(1)}px)`;
+  fl.style.opacity = (0.28 + 0.25 * Math.sin(t * 1.7)).toFixed(3);
+  // Deterministic floating dust motes
+  const ms = document.getElementById("motesLayer").children;
+  for (let i = 0; i < ms.length; i++) {
+    const x = ((i * 137 + t * (14 + (i % 5) * 6)) % 1960) - 20;
+    const y = ((i * 97 + Math.sin(t * 0.8 + i) * 60 + 1080 - t * (8 + (i % 3) * 5)) % 1100);
+    ms[i].style.left = x.toFixed(1) + "px";
+    ms[i].style.top = ((y + 1100) % 1100).toFixed(1) + "px";
+    ms[i].style.opacity = (0.18 + 0.32 * Math.abs(Math.sin(t * 1.2 + i))).toFixed(3);
+  }
+  // Crisp fast-cut whip-zoom snap on first 0.16s of every beat
+  const snap = localT < 0.16 ? 1.0 + 0.045 * Math.pow(1 - localT / 0.16, 2) : 1.0;
+  document.getElementById("stage").style.transform = snap > 1.001 ? `scale(${snap.toFixed(4)})` : "none";
 }
 
 function fmtTime(s) {
@@ -560,7 +689,8 @@ window.seek = function(t, liveFrameUri) {
   const b = findBeat(t);
   const dur = Math.max(0.1, b.end - b.start);
   const p = Math.max(0, Math.min(1, (t - b.start) / dur));
-  const e = easeOut(Math.min(1, (t - b.start) / 0.55));
+  const e = easeOut(Math.min(1, (t - b.start) / 0.34));
+  animateVfx(t, Math.max(0, t - b.start));
 
   document.getElementById("tbChapter").textContent = CHAPTER_NAMES[b.chapter] || "FACT-CHECK DOCUMENTARY";
   document.getElementById("tbClock").textContent = "CASE #PR-2021 · " + fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
@@ -571,7 +701,7 @@ window.seek = function(t, liveFrameUri) {
   subEl.className = "sub-pill" + (b.type === "archival_intercut" ? " arch-sub" : "");
 
   // Hide all views
-  ["vDevan","vArchival","vDossier","vCornea","vMap","vChart","vTimeline","vChecklist"].forEach(id => {
+  ["vDevan","vArchival","vDossier","vCornea","vMap","vChart","vTimeline","vChecklist","vKstat","vBroll"].forEach(id => {
     document.getElementById(id).className = "view";
   });
 
@@ -580,8 +710,8 @@ window.seek = function(t, liveFrameUri) {
     const emo = b.emotion || "neutral";
     const bg = document.getElementById("dBg");
     const fg = document.getElementById("dFg");
-    const bgSrc = "file://" + ASSETS + "/host/" + emo + "_bg.jpg";
-    const fgSrc = "file://" + ASSETS + "/host/" + emo + "_fg.png";
+    const bgSrc = "file://" + ASSETS + "/host_v2/" + emo + "_bg.jpg";
+    const fgSrc = "file://" + ASSETS + "/host_v2/" + emo + "_fg.png";
     if (bg.src !== bgSrc) bg.src = bgSrc;
     if (fg.src !== fgSrc) fg.src = fgSrc;
 
@@ -605,7 +735,7 @@ window.seek = function(t, liveFrameUri) {
       cL.style.display = "block";
       document.getElementById("dCardLImg").src = "file://" + ASSETS + "/photos/" + b.card_l.img;
       document.getElementById("dCardLCap").textContent = b.card_l.cap;
-      cL.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) rotate(${(-3 + 1.2 * p).toFixed(2)}deg)`;
+      cL.style.transform = `translateY(${((1 - e) * 75).toFixed(1)}px) rotateY(${(9 - 3 * p).toFixed(1)}deg) rotate(${(-2.5 + 1.0 * p).toFixed(2)}deg)`;
       cL.style.opacity = e.toFixed(3);
     } else cL.style.display = "none";
 
@@ -613,7 +743,7 @@ window.seek = function(t, liveFrameUri) {
       cR.style.display = "block";
       document.getElementById("dCardRImg").src = "file://" + ASSETS + "/photos/" + b.card_r.img;
       document.getElementById("dCardRCap").textContent = b.card_r.cap;
-      cR.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) rotate(${(3 - 1.2 * p).toFixed(2)}deg)`;
+      cR.style.transform = `translateY(${((1 - e) * 75).toFixed(1)}px) rotateY(${(-9 + 3 * p).toFixed(1)}deg) rotate(${(2.5 - 1.0 * p).toFixed(2)}deg)`;
       cR.style.opacity = e.toFixed(3);
     } else cR.style.display = "none";
 
@@ -778,6 +908,34 @@ window.seek = function(t, liveFrameUri) {
         </div>
       `;
     }).join("");
+  }
+
+
+  else if (b.type === "kinetic_stat") {
+    document.getElementById("vKstat").className = "view active";
+    const num = document.getElementById("ksNum");
+    num.textContent = b.stat || "";
+    num.style.color = b.color || "#38bdf8";
+    const scl = 1.45 - 0.45 * e + 0.04 * p;
+    num.style.transform = `scale(${scl.toFixed(3)})`;
+    num.style.opacity = e.toFixed(3);
+    const lbl = document.getElementById("ksLbl");
+    lbl.textContent = b.label || "";
+    lbl.style.transform = `translateY(${((1 - e) * 28).toFixed(1)}px)`;
+    lbl.style.opacity = e.toFixed(3);
+    const ring = document.getElementById("ksRing");
+    ring.style.borderColor = (b.color || "#38bdf8") + "66";
+    ring.style.transform = `scale(${(0.7 + 0.55 * p).toFixed(3)})`;
+    ring.style.opacity = (0.75 * (1 - p * 0.6)).toFixed(3);
+  }
+
+  else if (b.type === "broll_full") {
+    document.getElementById("vBroll").className = "view active";
+    const im = document.getElementById("brImg");
+    if (liveFrameUri) im.src = liveFrameUri;
+    im.style.transform = `scale(${(1.04 + 0.06 * p).toFixed(4)})`;
+    document.getElementById("brTag").textContent = "● " + (b.tag || "ARCHIVAL B-ROLL");
+    document.getElementById("brHl").textContent = b.headline || "";
   }
 
   else if (b.type === "myth_checklist") {

@@ -54,6 +54,8 @@ def get_active_video_info(beats, t):
     if b["type"] == "archival_intercut":
         offset = b.get("clip_start_offset", 0.0) + max(0.0, t - b["start"])
         return b["video"], offset, False
+    if b["type"] == "broll_full":
+        return b["video"], t, True
     if b["type"] == "devan_3layer":
         if "vid_l" in b:
             return b["vid_l"]["video"], t, True

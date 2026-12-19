@@ -31,8 +31,7 @@ jobs:
 
       - name: Install system deps (FFmpeg, Kannada Noto fonts, Chromium)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core && break || sleep 5; done
           fc-cache -f
 
       - name: Setup Python & Playwright
@@ -111,16 +110,16 @@ jobs:
           ffmpeg -y -v error -f concat -safe 0 -i concat_video.txt -c copy final_out/video_only.mp4
           ffmpeg -y -v error -i final_out/video_only.mp4 -i puneeth_doc/audio/master_final.m4a \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
-            final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+            final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
           echo "=== FINAL MASTER QC ==="
-          ls -lh final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          ls -lh final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
           ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,sample_rate \
-            -of default=noprint_wrappers=1 final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
-          ffmpeg -v error -i final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4 -f null - && echo "DECODE QC: 0 ERRORS PASS!"
+            -of default=noprint_wrappers=1 final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
+          ffmpeg -v error -i final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4 -f null - && echo "DECODE QC: 0 ERRORS PASS!"
 
       - name: Upload Final 1080p60 Master Documentary
         uses: actions/upload-artifact@v4
         with:
-          name: puneeth-rajkumar-eye-donation-master-1080p60
-          path: final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          name: puneeth-rajkumar-eye-donation-v2-fastcut-1080p60
+          path: final_out/puneeth_rajkumar_eye_donation_v2_fastcut_1080p60.mp4
           retention-days: 30
