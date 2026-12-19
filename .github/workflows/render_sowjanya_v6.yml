@@ -52,10 +52,10 @@ jobs:
           ffmpeg -y -i video_only.mp4 -i master_audio_v6.wav \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -ac 2 \
             -movflags +faststart -shortest \
-            Sowjanya_Case_FactCheck_Documentary_V8_BalancedAB_GH_1080p60.mp4
-          ls -lh Sowjanya_Case_FactCheck_Documentary_V8_BalancedAB_GH_1080p60.mp4
+            Sowjanya_Case_FactCheck_Documentary_V9_SyncedRealClips_GH_1080p60.mp4
+          ls -lh Sowjanya_Case_FactCheck_Documentary_V9_SyncedRealClips_GH_1080p60.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: sowjanya-v8-master-1080p60
-          path: Sowjanya_Case_FactCheck_Documentary_V8_BalancedAB_GH_1080p60.mp4
+          name: sowjanya-v9-master-1080p60
+          path: Sowjanya_Case_FactCheck_Documentary_V9_SyncedRealClips_GH_1080p60.mp4
           retention-days: 5
