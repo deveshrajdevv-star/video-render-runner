@@ -1,0 +1,897 @@
+{
+  "total_duration": 642.806,
+  "beats": [
+    {
+      "type": "devan_3layer",
+      "emotion": "thinking",
+      "big": "2 EYES → <span>4 LIVES?</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "PUNEETH RAJKUMAR · OCT 29, 2021"
+      },
+      "stamp": {
+        "text": "FACT CHECK?",
+        "color": "#ef4444"
+      },
+      "sub": "ಎರಡು ಕಣ್ಣುಗಳಿಂದ ನಾಲ್ಕು ಜನರಿಗೆ ದೃಷ್ಟಿ ಕೊಡೋಕೆ ಸಾಧ್ಯನಾ?",
+      "start": 0.0,
+      "end": 7.696,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "surprise",
+      "big": "FAKE NEWS <span>OR FACT?</span>",
+      "tone": "red",
+      "vid_l": {
+        "video": "broll_tv9_oct29.mp4",
+        "tag": "TV9 ARCHIVE · OCT 2021"
+      },
+      "stamp": {
+        "text": "VIRAL DEBATE",
+        "color": "#facc15"
+      },
+      "sub": "2021ರ ಅಕ್ಟೋಬರ್‌ನಲ್ಲಿ ಈ ಸುದ್ದಿ ಬಂದಾಗ ಕೋಟ್ಯಂತರ ಜನರಲ್ಲಿ ಒಂದೇ ಪ್ರಶ್ನೆ ಹುಟ್ಟಿತು.",
+      "start": 7.696,
+      "end": 16.162,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "VIRAL DOUBTS · SOCIAL MEDIA",
+      "title": "2 Eyes = 4 People? Impossible?",
+      "img": "puneeth_real.jpg",
+      "highlight": "“ಒಬ್ಬ ಮನುಷ್ಯನಿಗೆ ಇರೋದೇ ಎರಡು ಕಣ್ಣು — ನಾಲ್ಕು ಜನಕ್ಕೆ ಹೇಗೆ ಸಾಧ್ಯ?”",
+      "body": "WhatsApp forwards & comment sections questioned whether this was medical science or media exaggeration.",
+      "stamp": "UNDER REVIEW",
+      "stamp_color": "#facc15",
+      "sub": "ಇದು ನಿಜವಾಗ್ಲೂ ಮೆಡಿಕಲ್ ಸೈನ್ಸ್ ಆ? ಇಲ್ಲ ಸೋಷಿಯಲ್ ಮೀಡಿಯಾ ಹಬ್ಬಿಸಿದ ಫೇಕ್ ನ್ಯೂಸ್ ಆ?",
+      "start": 16.162,
+      "end": 24.628,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "frustration",
+      "big": "WHATSAPP <span>RUMORS!</span>",
+      "tone": "red",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "NARAYANA NETHRALAYA · BENGALURU"
+      },
+      "stamp": {
+        "text": "SKEPTICISM",
+        "color": "#ef4444"
+      },
+      "sub": "ವಾಟ್ಸಾಪ್ ಗ್ರೂಪ್‌ಗಳಲ್ಲಿ, ಯೂಟ್ಯೂಬ್ ಕಾಮೆಂಟ್‌ಗಳಲ್ಲಿ ತುಂಬಾ ಜನ ನಂಬೋಕೆ ರೆಡಿ ಇರಲಿಲ್ಲ.",
+      "start": 24.628,
+      "end": 33.094,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "FORENSIC DOSSIER · CASE FILE #PR-2021",
+      "title": "Official Medical Records & Live Proof",
+      "img": "dr_bhujang_shetty.jpg",
+      "highlight": "Narayana Nethralaya Chairman Dr. K. Bhujang Shetty went on record with clinical proof.",
+      "body": "We audited hospital press briefings, ophthalmic clinical records, and national news reports.",
+      "stamp": "CASE OPEN",
+      "stamp_color": "#38bdf8",
+      "sub": "ಇವತ್ತು ನಾವು ಪ್ರತಿಯೊಂದು ಮೆಡಿಕಲ್ ರೆಕಾರ್ಡ್ ಮತ್ತು ಲೈವ್ ಪ್ರೂಫ್ ಇಟ್ಕೊಂಡು ಫ್ಯಾಕ್ಟ್ ಚೆಕ್ ಮಾಡ್ತಿದ್ದೀವಿ.",
+      "start": 33.094,
+      "end": 42.329,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "sadness",
+      "big": "OCT 29, <span>2021</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "POWER STAR · 1975 – 2021"
+      },
+      "vid_r": {
+        "video": "broll_ndtv.mp4",
+        "tag": "NDTV ARCHIVE"
+      },
+      "sub": "ಅಕ್ಟೋಬರ್ 29, 2021 — ಕರ್ನಾಟಕ ತನ್ನ ಪವರ್ ಸ್ಟಾರ್ ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್ ಅವರನ್ನ ಕಳೆದುಕೊಂಡ ಕರಾಳ ದಿನ.",
+      "start": 42.329,
+      "end": 51.564,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "MEDICAL <span>MIRACLE</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "FIRST TIME IN KARNATAKA HISTORY"
+      },
+      "card_r": {
+        "img": "dr_bhujang_shetty.jpg",
+        "cap": "DR. K. BHUJANG SHETTY · CHAIRMAN"
+      },
+      "sub": "ನಾರಾಯಣ ನೇತ್ರಾಲಯದಲ್ಲಿ ನಡೆದಿದ್ದು ಕರ್ನಾಟಕದ ವೈದ್ಯಕೀಯ ಇತಿಹಾಸದಲ್ಲೇ ಮೊದಲ ಅಪರೂಪದ ಮಿರಾಕಲ್.",
+      "start": 51.564,
+      "end": 60.8,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "neutral",
+      "big": "HEAR IT <span>LIVE!</span>",
+      "tone": "gold",
+      "vid_l": {
+        "video": "broll_ndtv.mp4",
+        "tag": "LIVE PRESS MEET NEXT"
+      },
+      "stamp": {
+        "text": "UNCUT AUDIO",
+        "color": "#22c55e"
+      },
+      "sub": "ಡಾ. ಕೆ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರು ಕ್ಯಾಮೆರಾ ಮುಂದೆ ಬಂದು ಏನು ಹೇಳಿದ್ರು? ಅವರ ಬಾಯಲ್ಲೇ ಕೇಳಿ!",
+      "start": 60.8,
+      "end": 68.776,
+      "chapter": 1,
+      "seg_id": "vo_ch01"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 68.776,
+      "end": 75.401,
+      "clip_start_offset": 0.0,
+      "video": "cut1_4people.mp4",
+      "source_tag": "ASIANET NEWSABLE · DR. K. BHUJANG SHETTY (NOV 1, 2021)",
+      "headline": "DR. K. BHUJANG SHETTY CONFIRMS: 2 EYES → 4 PATIENTS",
+      "sub": "“Usually, two eyes that we collect are transplanted to two different people...”",
+      "chapter": 1,
+      "seg_id": "cut1_4people"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 75.401,
+      "end": 82.306,
+      "clip_start_offset": 6.625,
+      "video": "cut1_4people.mp4",
+      "source_tag": "ASIANET NEWSABLE · DR. K. BHUJANG SHETTY (NOV 1, 2021)",
+      "headline": "DR. K. BHUJANG SHETTY CONFIRMS: 2 EYES → 4 PATIENTS",
+      "sub": "“...but in Appu's case, since both eyes were of very good quality, we decided to operate on FOUR people.”",
+      "chapter": 1,
+      "seg_id": "cut1_4people"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "OFFICIALLY <span>CONFIRMED</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "dr_bhujang_shetty.jpg",
+        "cap": "CHAIRMAN & MD · NARAYANA NETHRALAYA"
+      },
+      "stamp": {
+        "text": "ON RECORD",
+        "color": "#22c55e"
+      },
+      "sub": "ಕೇಳಿದ್ರಲ್ಲಾ! ಅಪ್ಪು ಕೇಸ್‌ನಲ್ಲಿ ನಾಲ್ಕು ಜನರಿಗೆ ಆಪರೇಷನ್ ಮಾಡಿದ್ವಿ ಅಂತ ಡಾಕ್ಟರ್ ಅಧಿಕೃತವಾಗಿ ದೃಢಪಡಿಸಿದ್ದಾರೆ.",
+      "start": 82.306,
+      "end": 91.436,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "TIMELINE · FRIDAY, OCT 29, 2021",
+      "title": "The Shocking Afternoon at Vikram Hospital",
+      "img": "puneeth_real.jpg",
+      "highlight": "Age 46 — Sudden cardiac arrest sent shockwaves across Karnataka.",
+      "body": "Within minutes, hundreds of thousands of grieving fans surrounded Vikram Hospital in Bengaluru.",
+      "stamp": "OCT 29, 2021",
+      "stamp_color": "#ef4444",
+      "sub": "46 ವರ್ಷದ ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್ ಅವರಿಗೆ ತೀವ್ರ ಹೃದಯಾಘಾತವಾಗಿ ವಿಕ್ರಮ್ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಕೊನೆಯುಸಿರೆಳೆದರು.",
+      "start": 91.436,
+      "end": 101.479,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "sadness",
+      "big": "DEEPEST <span>GRIEF</span>",
+      "tone": "blue",
+      "vid_l": {
+        "video": "broll_tv9_oct29.mp4",
+        "tag": "OCT 29 BREAKING COVERAGE"
+      },
+      "sub": "ಇಡೀ ಕುಟುಂಬ ಆಘಾತದಲ್ಲಿ ಮುಳುಗಿತ್ತು. ಲಕ್ಷಾಂತರ ಅಭಿಮಾನಿಗಳು ಆಸ್ಪತ್ರೆಯ ಹೊರಗೆ ಕಣ್ಣೀರು ಹಾಕ್ತಿದ್ರು.",
+      "start": 101.479,
+      "end": 111.522,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "COURAGE IN GRIEF · THE PHONE CALL",
+      "title": "Raghavendra Rajkumar's Immediate Call",
+      "img": "dr_bhujang_shetty.jpg",
+      "highlight": "Just like 2006 when Dr. Rajkumar passed away, Raghavendra Rajkumar immediately called Dr. Bhujang Shetty.",
+      "body": "Without delaying a single minute, the family ensured Appu's wish to donate his eyes was honored.",
+      "stamp": "FAMILY PLEDGE",
+      "stamp_color": "#facc15",
+      "sub": "ಆ ಭೀಕರ ದುಃಖದಲ್ಲೂ ರಾಘವೇಂದ್ರ ರಾಜ್‌ಕುಮಾರ್ ಅವರು ತಕ್ಷಣ ಡಾ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರಿಗೆ ಕರೆ ಮಾಡಿದ್ರು.",
+      "start": 111.522,
+      "end": 122.478,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "tense",
+      "big": "MASSIVE <span>CROWD BLOCK</span>",
+      "tone": "red",
+      "vid_l": {
+        "video": "broll_tv9_oct29.mp4",
+        "tag": "VIKRAM HOSPITAL ROADS BLOCKED"
+      },
+      "stamp": {
+        "text": "CRITICAL DELAY RISK",
+        "color": "#ef4444"
+      },
+      "sub": "ಆದ್ರೆ ವಿಕ್ರಮ್ ಆಸ್ಪತ್ರೆಯ ಸುತ್ತಮುತ್ತ ಜನಸಾಗರ ತುಂಬಿತ್ತು. ಸಾಮಾನ್ಯ ಕಾರಿನಲ್ಲಿ ಹೋಗೋದು ಅಸಾಧ್ಯವಾಗಿತ್ತು.",
+      "start": 122.478,
+      "end": 133.434,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "ambulance_map",
+      "step": 1,
+      "sub": "ನೇತ್ರದಾನದಲ್ಲಿ ಪ್ರತಿ ನಿಮಿಷವೂ ಅತ್ಯಮೂಲ್ಯ — ವ್ಯಕ್ತಿ ಮೃತಪಟ್ಟ 6 ಗಂಟೆಯ ಒಳಗೆ ಕಣ್ಣುಗಳನ್ನ ಸಂಗ್ರಹಿಸಬೇಕು.",
+      "start": 133.434,
+      "end": 145.303,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "ambulance_map",
+      "step": 2,
+      "sub": "ಸಮಯ ಮೀರಿ ಹೋಗೋ ಮೊದಲೇ ಡಾ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರು ಆಂಬುಲೆನ್ಸ್ ಹತ್ತಿ ಜನಸಂದಣಿ ಸೀಳಿಕೊಂಡು ಆಸ್ಪತ್ರೆಗೆ ತಲುಪಿದ್ರು.",
+      "start": 145.303,
+      "end": 157.172,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "GOLDEN <span>6 HOURS</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "EYES SAFELY RETRIEVED · OCT 29"
+      },
+      "stamp": {
+        "text": "MISSION SAVED",
+        "color": "#22c55e"
+      },
+      "sub": "ವಿಕ್ರಮ್ ಆಸ್ಪತ್ರೆಗೆ ತಲುಪಿ, ಅಪ್ಪು ಅವರ ಎರಡೂ ಕಣ್ಣುಗಳನ್ನ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಿದ್ರು.",
+      "start": 157.172,
+      "end": 166.582,
+      "chapter": 2,
+      "seg_id": "vo_ch02"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "stop",
+      "big": "NOT THE <span>EYEBALL!</span>",
+      "tone": "red",
+      "card_l": {
+        "img": "keratoplasty_real.png",
+        "cap": "CLINICAL DIAGRAM · ONLY CORNEA"
+      },
+      "stamp": {
+        "text": "✗ MYTH BUSTED",
+        "color": "#ef4444"
+      },
+      "sub": "ಸ್ಟಾಪ್! ಡಾಕ್ಟರ್ಸ್ ಇಡೀ ಕಣ್ಣಿನ ಗುಡ್ಡೆಯನ್ನೇ ಕಿತ್ತು ತೆಗೆದು ಕೂರಿಸ್ತಾರೆ ಅನ್ನೋದು 100% ತಪ್ಪು ಕಲ್ಪನೆ!",
+      "start": 166.582,
+      "end": 176.617,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 1,
+      "sub": "ಮನುಷ್ಯನ ಕಣ್ಣಿನ ಮುಂಭಾಗದಲ್ಲಿ ಒಂದು ವಾಚ್ ಗಾಜಿನ ತರಹ ಸಂಪೂರ್ಣ ಪಾರದರ್ಶಕವಾದ ತೆಳುವಾದ ಪದರ ಇರುತ್ತೆ — ಅದೇ ಕಾರ್ನಿಯಾ.",
+      "start": 176.617,
+      "end": 188.66,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 1,
+      "sub": "ಈ ಕಾರ್ನಿಯಾದ ದಪ್ಪ ಕೇವಲ 0.5 ಮಿಲಿಮೀಟರ್! ಅಂದ್ರೆ ಒಂದು ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್‌ಗಿಂತಲೂ ತೆಳು.",
+      "start": 188.66,
+      "end": 200.703,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "OPHTHALMOLOGY FACT · CORNEAL BLINDNESS",
+      "title": "Why Does Vision Go Dark?",
+      "img": "keratoplasty_real.png",
+      "highlight": "When injury, infection, or disease clouds the 0.5 mm cornea, light cannot reach the retina.",
+      "body": "Replacing ONLY this clear front window restores sight — the rest of the eyeball stays untouched.",
+      "stamp": "0.5 MM WINDOW",
+      "stamp_color": "#38bdf8",
+      "sub": "ಗಾಯ, ಇನ್ಫೆಕ್ಷನ್ ಅಥವಾ ಕಾಯಿಲೆಯಿಂದ ಈ ಕಾರ್ನಿಯಾ ಮಂಜಾದಾಗ ವ್ಯಕ್ತಿಗೆ ದೃಷ್ಟಿ ಹೋಗುತ್ತೆ — ಇದೇ ಕಾರ್ನಿಯಲ್ ಬ್ಲೈಂಡ್‌ನೆಸ್.",
+      "start": 200.703,
+      "end": 211.741,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "thinking",
+      "big": "OLD WAY: <span>1 EYE = 1 LIFE</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "keratoplasty_real.png",
+        "cap": "TRADITIONAL FULL-THICKNESS GRAFT"
+      },
+      "sub": "ಹಳೆಯ ಕಾಲದಲ್ಲಿ ಒಬ್ಬ ದಾನಿಯ ಒಂದು ಕಾರ್ನಿಯಾವನ್ನ ಇಡಿಯಾಗಿ ಒಬ್ಬ ರೋಗಿಗೆ ಮಾತ್ರ ಜೋಡಿಸಲಾಗುತ್ತಿತ್ತು.",
+      "start": 211.741,
+      "end": 222.78,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "neutral",
+      "big": "FRONT VS <span>BACK LAYER</span>",
+      "tone": "gold",
+      "vid_l": {
+        "video": "broll_ndtv.mp4",
+        "tag": "KANNADA EXPLANATION NEXT"
+      },
+      "stamp": {
+        "text": "WATCH LIVE",
+        "color": "#22c55e"
+      },
+      "sub": "ಇದನ್ನ ಒಂದು ಸಿಂಪಲ್ ಗಾಜಿನ ಉದಾಹರಣೆ ಕೊಟ್ಟು ಡಾ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರು ಕನ್ನಡದಲ್ಲೇ ಹೇಗೆ ವಿವರಿಸಿದ್ರು ಕೇಳಿ.",
+      "start": 222.78,
+      "end": 235.102,
+      "chapter": 3,
+      "seg_id": "vo_ch03"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 235.102,
+      "end": 242.135,
+      "clip_start_offset": 0.0,
+      "video": "cut2_kn_glass.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): CORNEA = FRONT & BACK GLASS",
+      "sub": "“ಕಾರ್ನಿಯಾ ಒಂದು ಗ್ಲಾಸ್ ಅಂತ ತಿಳ್ಕೊಂಡ್ರೆ — ಫ್ರಂಟ್ ಆಫ್ ದಿ ಗ್ಲಾಸ್, ಬ್ಯಾಕ್ ಆಫ್ ದಿ ಗ್ಲಾಸ್ ಇರುತ್ತೆ...”",
+      "chapter": 3,
+      "seg_id": "cut2_kn_glass"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 242.135,
+      "end": 249.169,
+      "clip_start_offset": 7.033,
+      "video": "cut2_kn_glass.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): CORNEA = FRONT & BACK GLASS",
+      "sub": "“ಕಾರ್ನಿಯಾ ತೊಂದರೆ ಇರೋರಿಗೆ ಕೆಲವು ಸಲ ಫ್ರಂಟ್ ಮಾತ್ರ ಡ್ಯಾಮೇಜ್ ಆಗಿರುತ್ತೆ, ಬ್ಯಾಕ್ ಸೈಡ್ ಚೆನ್ನಾಗಿರುತ್ತೆ...”",
+      "chapter": 3,
+      "seg_id": "cut2_kn_glass"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 249.169,
+      "end": 256.482,
+      "clip_start_offset": 14.067,
+      "video": "cut2_kn_glass.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): CORNEA = FRONT & BACK GLASS",
+      "sub": "“ಹಿಂದೆಲ್ಲಾ ಇಡೀ ಗ್ಲಾಸ್ ಕತ್ತರಿಸಿ ಹಾಕ್ತಿದ್ವಿ — ಆದ್ರೆ ಈಗ ಲೇಟೆಸ್ಟ್ ಟೆಕ್ನಾಲಜಿ ಇದೆ!”",
+      "chapter": 3,
+      "seg_id": "cut2_kn_glass"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "surprise",
+      "big": "LAMELLAR <span>KERATOPLASTY</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "keratoplasty_real.png",
+        "cap": "PRECISION MICRO-SLICING TECH"
+      },
+      "sub": "ನೋಡಿದ್ರಲ್ಲಾ ಎಷ್ಟು ಸುಲಭವಾಗಿ ಅರ್ಥ ಆಯ್ತು! ಇದನ್ನ ಮೆಡಿಕಲ್ ಭಾಷೆಯಲ್ಲಿ ಲ್ಯಾಮೆಲ್ಲರ್ ಕೆರಾಟೋಪ್ಲಾಸ್ಟಿ ಅಂತಾರೆ.",
+      "start": 256.482,
+      "end": 265.858,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 2,
+      "sub": "ನಾರಾಯಣ ನೇತ್ರಾಲಯದ ತಜ್ಞ ವೈದ್ಯರು ಅಪ್ಪು ಅವರ 0.5 mm ಕಾರ್ನಿಯಾವನ್ನ ನಿಖರವಾಗಿ 2 ಪದರಗಳಾಗಿ ವಿಭಜಿಸಿದ್ರು.",
+      "start": 265.858,
+      "end": 278.046,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 2,
+      "sub": "ಮೊದಲನೆಯದು ಮೇಲ್ಭಾಗದ ಪದರ (Anterior / DALK) — ಕೇವಲ ಮೇಲ್ಭಾಗ ಹಾಳಾಗಿದ್ದ ರೋಗಿಗೆ ಜೋಡಿಸಲಾಗುತ್ತೆ.",
+      "start": 278.046,
+      "end": 290.234,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "CLINICAL ADVANTAGE · DALK",
+      "title": "Lower Rejection & Faster Recovery",
+      "img": "keratoplasty_real.png",
+      "highlight": "Keeping the patient's own healthy inner endothelium slashes graft-rejection risk!",
+      "body": "Compared to full-thickness transplants, anterior lamellar grafts heal faster and last longer.",
+      "stamp": "MEDICAL FACT",
+      "stamp_color": "#22c55e",
+      "sub": "ರೋಗಿಯ ಸ್ವಂತ ಒಳಭಾಗದ ಪದರ ಅಲ್ಲೇ ಉಳಿಯೋದ್ರಿಂದ ರಿಜೆಕ್ಟ್ ಆಗೋ ಸಾಧ್ಯತೆ ಕಡಿಮೆ, ಬೇಗ ಚೇತರಿಸಿಕೊಳ್ತಾರೆ.",
+      "start": 290.234,
+      "end": 300.548,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 3,
+      "sub": "ಎರಡನೆಯದು ಒಳಭಾಗದ ಪದರ (Posterior / DMEK-DSAEK) — ಒಳಭಾಗ ಹಾಳಾಗಿದ್ದ ಇನ್ನೊಬ್ಬ ರೋಗಿಗೆ ಜೋಡಿಸಲಾಗುತ್ತೆ.",
+      "start": 300.548,
+      "end": 312.736,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "true_live_cornea",
+      "stage": 3,
+      "sub": "ಅಪ್ಪು ಬಲ ಕಣ್ಣಿನಿಂದ ಇಬ್ಬರಿಗೆ, ಎಡ ಕಣ್ಣಿನಿಂದ ಇಬ್ಬರಿಗೆ — ಒಟ್ಟು 2 ಕಣ್ಣುಗಳಿಂದ 4 ಯುವ ಜೀವಗಳಿಗೆ ಹೊಸ ಬೆಳಕು!",
+      "start": 312.736,
+      "end": 324.924,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "1 EYE → <span>2 PATIENTS</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "dr_bhujang_shetty.jpg",
+        "cap": "KANNADA CLINICAL PROOF NEXT"
+      },
+      "stamp": {
+        "text": "UNCUT PROOF",
+        "color": "#22c55e"
+      },
+      "sub": "ಈ ಸ್ಲೈಸಿಂಗ್ ಪ್ರಕ್ರಿಯೆ ಹೇಗೆ ನಡೆಯಿತು ಅನ್ನೋದನ್ನ ಡಾ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರೇ ಮತ್ತಷ್ಟು ವಿವರಿಸ್ತಾರೆ ಕೇಳಿ.",
+      "start": 324.924,
+      "end": 334.58,
+      "chapter": 4,
+      "seg_id": "vo_ch04"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 334.58,
+      "end": 342.447,
+      "clip_start_offset": 0.0,
+      "video": "cut3_kn_slice.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): SLICING 1 CORNEA FOR 2 PEOPLE",
+      "sub": "“ಈ ಲೇಟೆಸ್ಟ್ ಟೆಕ್ನಾಲಜಿ ಯೂಸ್ ಮಾಡಿ ಕಣ್ಣನ್ನ ಸ್ಲೈಸ್ ಮಾಡೋದ್ರಿಂದ...”",
+      "chapter": 4,
+      "seg_id": "cut3_kn_slice"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 342.447,
+      "end": 350.313,
+      "clip_start_offset": 7.867,
+      "video": "cut3_kn_slice.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): SLICING 1 CORNEA FOR 2 PEOPLE",
+      "sub": "“ಮುಂದಿನ ಭಾಗ ಯಾರಿಗೆ ಡ್ಯಾಮೇಜ್ ಆಗಿದೆಯೋ ಅವರಿಗೆ ಫ್ರಂಟ್ ಪೋರ್ಷನ್ ಟ್ರಾನ್ಸ್‌ಪ್ಲಾಂಟ್ ಮಾಡ್ತೀವಿ...”",
+      "chapter": 4,
+      "seg_id": "cut3_kn_slice"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 350.313,
+      "end": 358.46,
+      "clip_start_offset": 15.733,
+      "video": "cut3_kn_slice.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY (KANNADA): SLICING 1 CORNEA FOR 2 PEOPLE",
+      "sub": "“ಬ್ಯಾಕ್ ಪೋರ್ಷನ್ ಯಾರಿಗೆ ಡ್ಯಾಮೇಜ್ ಆಗಿದೆಯೋ ಅವರಿಗೆ ಜೋಡಿಸಿ — ಒಂದು ಕಣ್ಣನ್ನ ಇಬ್ಬರಿಗೆ ಕೊಟ್ಟಿದ್ವಿ!”",
+      "chapter": 4,
+      "seg_id": "cut3_kn_slice"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "tense",
+      "big": "OCT 30: <span>MARATHON</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "NARAYANA NETHRALAYA · OCT 30, 2021"
+      },
+      "sub": "ಅಕ್ಟೋಬರ್ 30, 2021 — ನಾರಾಯಣ ನೇತ್ರಾಲಯದ ಆಪರೇಷನ್ ಥಿಯೇಟರ್‌ನಲ್ಲಿ ಅಪರೂಪದ ವೈದ್ಯಕೀಯ ಮ್ಯಾರಥಾನ್ ಶುರುವಾಯಿತು.",
+      "start": 358.46,
+      "end": 370.032,
+      "chapter": 5,
+      "seg_id": "vo_ch05a"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "SAME-DAY SURGERIES · ZERO COST",
+      "title": "100% Free in Honor of Rajkumar Family",
+      "img": "narayana_hosp.jpg",
+      "highlight": "Specialist corneal surgeons operated morning to evening on all 4 young patients — 100% FREE!",
+      "body": "Not a single rupee was charged to any of the four recipients, honoring Dr. Rajkumar's family.",
+      "stamp": "₹0 · 100% FREE",
+      "stamp_color": "#22c55e",
+      "sub": "ಡಾ. ರಾಜ್‌ಕುಮಾರ್ ಕುಟುಂಬದ ಗೌರವಾರ್ಥವಾಗಿ ಈ ನಾಲ್ಕೂ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಗಳನ್ನ ಸಂಪೂರ್ಣ ಉಚಿತವಾಗಿ ನಡೆಸಿಕೊಟ್ಟರು!",
+      "start": 370.032,
+      "end": 383.919,
+      "chapter": 5,
+      "seg_id": "vo_ch05a"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "thumbsup",
+      "big": "TEAM <span>SUCCESS!</span>",
+      "tone": "gold",
+      "vid_l": {
+        "video": "broll_ndtv.mp4",
+        "tag": "SURGICAL TEAM REPORT NEXT"
+      },
+      "sub": "ಈ ತಂಡದ ಶ್ರಮ ಮತ್ತು ಆಪರೇಷನ್ ಯಶಸ್ಸಿನ ಬಗ್ಗೆ ಡಾ. ಭುಜಂಗ ಶೆಟ್ಟಿ ಅವರು ಏನು ಹೇಳಿದ್ರು ಕೇಳಿ.",
+      "start": 383.919,
+      "end": 395.772,
+      "chapter": 5,
+      "seg_id": "vo_ch05a"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 395.772,
+      "end": 401.472,
+      "clip_start_offset": 0.0,
+      "video": "cut4_team_success.mp4",
+      "source_tag": "ASIANET NEWSABLE · NARAYANA NETHRALAYA",
+      "headline": "DR. K. BHUJANG SHETTY: 6 SURGEONS WORKED MORNING TO EVENING",
+      "sub": "“Six members of our corneal team worked from morning to evening to operate on these four people...”",
+      "chapter": 5,
+      "seg_id": "cut4_team_success"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 401.472,
+      "end": 407.452,
+      "clip_start_offset": 5.7,
+      "video": "cut4_team_success.mp4",
+      "source_tag": "ASIANET NEWSABLE · NARAYANA NETHRALAYA",
+      "headline": "DR. K. BHUJANG SHETTY: 6 SURGEONS WORKED MORNING TO EVENING",
+      "sub": "“...and the operation has been done very, very successfully.”",
+      "chapter": 5,
+      "seg_id": "cut4_team_success"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "thinking",
+      "big": "HIDDEN <span>CHALLENGE</span>",
+      "tone": "red",
+      "card_l": {
+        "img": "keratoplasty_real.png",
+        "cap": "2 FRONT-DAMAGE + 2 BACK-DAMAGE"
+      },
+      "stamp": {
+        "text": "PRECISION MATCH",
+        "color": "#facc15"
+      },
+      "sub": "ಆದ್ರೆ ವೇಟಿಂಗ್ ಲಿಸ್ಟ್‌ನಲ್ಲಿದ್ದ ಯಾರೋ 4 ಜನರನ್ನ ಕರೆದು ಈ ಸರ್ಜರಿ ಮಾಡೋಕೆ ಸಾಧ್ಯವಿರಲಿಲ್ಲ.",
+      "start": 407.452,
+      "end": 421.964,
+      "chapter": 5,
+      "seg_id": "vo_ch05b"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "tense",
+      "big": "FINDING <span>4 MATCHES</span>",
+      "tone": "blue",
+      "card_l": {
+        "img": "dr_bhujang_shetty.jpg",
+        "cap": "HOW THEY FOUND THE 4TH PATIENT"
+      },
+      "sub": "ನಿಖರವಾಗಿ 2 ಮುಂಭಾಗದ + 2 ಒಳಭಾಗದ ರೋಗಿಗಳನ್ನ ಆಸ್ಪತ್ರೆ ಹೇಗೆ ಹುಡುಕಿತು ಅನ್ನೋದನ್ನ ಕೇಳಿ.",
+      "start": 421.964,
+      "end": 438.209,
+      "chapter": 5,
+      "seg_id": "vo_ch05b"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 438.209,
+      "end": 446.309,
+      "clip_start_offset": 0.0,
+      "video": "cut5_challenge.mp4",
+      "source_tag": "ASIANET NEWSABLE · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY: THE PATIENT-MATCHING CHALLENGE",
+      "sub": "“We had to select people with only front-cornea damage and only back-cornea damage — 4 such people.”",
+      "chapter": 5,
+      "seg_id": "cut5_challenge"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 446.309,
+      "end": 454.689,
+      "clip_start_offset": 8.1,
+      "video": "cut5_challenge.mp4",
+      "source_tag": "ASIANET NEWSABLE · DR. K. BHUJANG SHETTY",
+      "headline": "DR. K. BHUJANG SHETTY: THE PATIENT-MATCHING CHALLENGE",
+      "sub": "“From our waiting list we got 3, so we requested other hospitals — and got the 4th patient from there!”",
+      "chapter": 5,
+      "seg_id": "cut5_challenge"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "surprise",
+      "big": "FIRST IN <span>KARNATAKA!</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "INTER-HOSPITAL COORDINATION"
+      },
+      "stamp": {
+        "text": "STATE RECORD",
+        "color": "#facc15"
+      },
+      "sub": "3 ರೋಗಿಗಳು ತಮ್ಮ ವೇಟಿಂಗ್ ಲಿಸ್ಟ್‌ನಿಂದ, 4ನೇ ರೋಗಿ ಬೇರೆ ಆಸ್ಪತ್ರೆಯಿಂದ — ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲೇ ಹೊಸ ದಾಖಲೆ!",
+      "start": 454.689,
+      "end": 470.944,
+      "chapter": 5,
+      "seg_id": "vo_ch05c"
+    },
+    {
+      "type": "archival_intercut",
+      "start": 470.944,
+      "end": 483.424,
+      "clip_start_offset": 0.0,
+      "video": "cut6_kn_firsttime.mp4",
+      "source_tag": "TV9 KANNADA PRESS MEET · HISTORIC MILESTONE",
+      "headline": "HISTORIC FIRST FOR KARNATAKA MEDICAL HISTORY",
+      "sub": "“So we were able to do it for FOUR people — for the very first time in our place in Karnataka!”",
+      "chapter": 5,
+      "seg_id": "cut6_kn_firsttime"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "30-YEAR <span>LEGACY</span>",
+      "tone": "gold",
+      "vid_l": {
+        "video": "broll_rajkumar.mp4",
+        "tag": "DR. RAJKUMAR EYE BANK ARCHIVE"
+      },
+      "sub": "ಈ ಘಟನೆ ಕೇವಲ ಒಂದು ದಿನದ ಸಾಧನೆ ಅಲ್ಲ — ಇದರ ಹಿಂದೆ 3 ದಶಕಗಳ ಒಂದು ಕುಟುಂಬದ ದೂರದೃಷ್ಟಿ ಇದೆ.",
+      "start": 483.424,
+      "end": 492.584,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "legacy_timeline",
+      "step": 1,
+      "sub": "1994ರಲ್ಲಿ ವರನಟ ಡಾ. ರಾಜ್‌ಕುಮಾರ್ ಅವರು ರಾಜಾಜಿನಗರದಲ್ಲಿ ಡಾ. ರಾಜ್‌ಕುಮಾರ್ ಐ ಬ್ಯಾಂಕ್ ಉದ್ಘಾಟಿಸಿ ನೇತ್ರದಾನ ಪ್ರತಿಜ್ಞೆ ಮಾಡಿದ್ರು.",
+      "start": 492.584,
+      "end": 504.491,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "legacy_timeline",
+      "step": 2,
+      "sub": "2006ರಲ್ಲಿ ಅಣ್ಣಾವ್ರು, 2017ರಲ್ಲಿ ಪಾರ್ವತಮ್ಮ ರಾಜ್‌ಕುಮಾರ್, 2021ರಲ್ಲಿ ಪುನೀತ್ — 3ನೇ ಸದಸ್ಯರಾಗಿ ನೇತ್ರದಾನ!",
+      "start": 504.491,
+      "end": 516.399,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "surprise",
+      "big": "HISTORIC <span>REVOLUTION!</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "THE APPU EFFECT · KARNATAKA"
+      },
+      "stamp": {
+        "text": "DATA EXPLOSION",
+        "color": "#22c55e"
+      },
+      "sub": "ಅಪ್ಪು ನೇತ್ರದಾನದ ನಂತರ ಕರ್ನಾಟಕದಲ್ಲಿ ನಡೆದಿದ್ದು ಒಂದು ಐತಿಹಾಸಿಕ ಕ್ರಾಂತಿ! ಅಂಕಿಅಂಶ ನೋಡಿ ಬೆರಗಾಗ್ತೀರಾ.",
+      "start": 516.399,
+      "end": 526.475,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "data_surge_chart",
+      "mode": "surge_4days",
+      "sub": "ಅಕ್ಟೋಬರ್ 2021ಕ್ಕೂ ಮುಂಚೆ 30 ವರ್ಷಗಳಲ್ಲಿ 75,000 ಪ್ರತಿಜ್ಞೆಗಳು — ಆದ್ರೆ ಅಪ್ಪು ನಂತರ ಕೇವಲ 4 ದಿನಗಳಲ್ಲಿ 28 ಕಣ್ಣು, ಒಂದೇ ರಾತ್ರಿ 10 ಕಣ್ಣು!",
+      "start": 526.475,
+      "end": 538.383,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "data_surge_chart",
+      "mode": "surge_2025",
+      "sub": "ಜನವರಿ 2025ರ ವೇಳೆಗೆ ಕೇವಲ 4 ವರ್ಷಗಳಲ್ಲಿ 1.3 ಲಕ್ಷ+ ಹೊಸ ಪ್ರತಿಜ್ಞೆಗಳು & 3,900+ ಕಣ್ಣುಗಳ ಸಂಗ್ರಹ!",
+      "start": 538.383,
+      "end": 551.206,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "thumbsup",
+      "big": "1.3 LAKH+ <span>PLEDGES!</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "30-YEAR RECORD DOUBLED IN 4 YEARS"
+      },
+      "card_r": {
+        "img": "narayana_hosp.jpg",
+        "cap": "3,900+ EYES COLLECTED"
+      },
+      "sub": "30 ವರ್ಷಗಳ ದಾಖಲೆಯನ್ನ ಅಪ್ಪು ಅವರ ಒಂದೇ ಒಂದು ಆದರ್ಶ ಕೇವಲ 4 ವರ್ಷಗಳಲ್ಲಿ ದುಪ್ಪಟ್ಟು ಮಾಡಿ ತೋರಿಸಿತು!",
+      "start": 551.206,
+      "end": 560.646,
+      "chapter": 6,
+      "seg_id": "vo_ch06"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "tense",
+      "big": "INDIA'S <span>REALITY</span>",
+      "tone": "red",
+      "card_l": {
+        "img": "narayana_hosp.jpg",
+        "cap": "NATIONAL CORNEAL SHORTAGE"
+      },
+      "stamp": {
+        "text": "CRITICAL GAP",
+        "color": "#ef4444"
+      },
+      "sub": "ಕೊನೆಯದಾಗಿ ಭಾರತದ ಒಂದು ಕಟು ವಾಸ್ತವವನ್ನ ಪ್ರತಿಯೊಬ್ಬರೂ ತಿಳಿದುಕೊಳ್ಳಲೇಬೇಕು.",
+      "start": 560.646,
+      "end": 570.159,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "data_surge_chart",
+      "mode": "india_gap",
+      "sub": "ಭಾರತದಲ್ಲಿ 15–20 ಲಕ್ಷ ಜನ ಕಾರ್ನಿಯಾಕ್ಕಾಗಿ ಕಾಯ್ತಿದ್ದಾರೆ — ಆದ್ರೆ ವರ್ಷಕ್ಕೆ ಸಿಗೋದು ಕೇವಲ 55–60 ಸಾವಿರ ಕಣ್ಣು ಮಾತ್ರ!",
+      "start": 570.159,
+      "end": 581.402,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "frustration",
+      "big": "FEAR & <span>MYTHS</span>",
+      "tone": "red",
+      "card_l": {
+        "img": "keratoplasty_real.png",
+        "cap": "COVID CAUSED 90% DROP"
+      },
+      "sub": "ಕೋವಿಡ್ ಸಮಯದಲ್ಲಿ ನೇತ್ರದಾನ 90% ಕುಸಿದಿತ್ತು. ಇದಕ್ಕೆ ಮುಖ್ಯ ಕಾರಣ ಭಯ ಮತ್ತು ಮೂಢನಂಬಿಕೆ.",
+      "start": 581.402,
+      "end": 590.051,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "myth_checklist",
+      "step": 1,
+      "sub": "ಸತ್ಯ: ಮುಖದ ಆಕಾರ ಬದಲಾಗಲ್ಲ | ಕನ್ನಡಕ, ಶುಗರ್, ಬಿಪಿ ಇರೋರು & ಯಾವುದೇ ವಯಸ್ಸಿನವರು ನೇತ್ರದಾನ ಮಾಡಬಹುದು!",
+      "start": 590.051,
+      "end": 602.158,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "myth_checklist",
+      "step": 2,
+      "sub": "ಒಂದು ರೂಪಾಯಿ ಖರ್ಚಿಲ್ಲ — ಆಸ್ಪತ್ರೆ ತಂಡವೇ ಮನೆಗೆ ಬಂದು 6 ಗಂಟೆಯ ಒಳಗೆ ಗೌರವಯುತವಾಗಿ ಪ್ರಕ್ರಿಯೆ ಮುಗಿಸುತ್ತೆ.",
+      "start": 602.158,
+      "end": 613.401,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "evidence_dossier",
+      "kicker": "FINAL NETFLIX FACT-CHECK VERDICT",
+      "title": "2 Eyes → 4 Lives: 100% VERIFIED",
+      "img": "puneeth_real.jpg",
+      "highlight": "Confirmed by clinical lamellar keratoplasty records, Dr. K. Bhujang Shetty, and Narayana Nethralaya.",
+      "body": "Puneeth Rajkumar's parting gift restored sight to 4 youths on Oct 30, 2021 and sparked a 1.3 lakh+ pledge movement.",
+      "stamp": "✓ 100% VERIFIED",
+      "stamp_color": "#22c55e",
+      "sub": "ಇವತ್ತಿನ ಫ್ಯಾಕ್ಟ್ ಚೆಕ್ ತೀರ್ಪು ಸ್ಪಷ್ಟ: ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್ ಅವರ 2 ಕಣ್ಣುಗಳಿಂದ 4 ಜನರಿಗೆ ದೃಷ್ಟಿ ಸಿಕ್ಕಿದ್ದು 100% ವೈದ್ಯಕೀಯ ಸತ್ಯ!",
+      "start": 613.401,
+      "end": 624.644,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "confident",
+      "big": "APPU LIVES <span>FOREVER</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "ETERNAL POWER STAR · 1975–∞"
+      },
+      "vid_r": {
+        "video": "broll_rajkumar.mp4",
+        "tag": "EYE DONATION LEGACY"
+      },
+      "sub": "ದೇಹ ಮರೆಯಾದ್ರೂ, 4 ಯುವಕರ ಕಣ್ಣುಗಳ ಮೂಲಕ & ಲಕ್ಷಾಂತರ ಪ್ರತಿಜ್ಞೆಗಳ ಮೂಲಕ ನಮ್ಮ ಅಪ್ಪು ಇಂದಿಗೂ ಜಗತ್ತನ್ನ ನೋಡ್ತಿದ್ದಾರೆ!",
+      "start": 624.644,
+      "end": 635.022,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    },
+    {
+      "type": "devan_3layer",
+      "emotion": "thumbsup",
+      "big": "SHARE THE <span>TRUTH!</span>",
+      "tone": "gold",
+      "card_l": {
+        "img": "puneeth_real.jpg",
+        "cap": "DONATE EYES · GIFT SIGHT"
+      },
+      "stamp": {
+        "text": "JAI KARNATAKA",
+        "color": "#facc15"
+      },
+      "sub": "ಈ ಸತ್ಯವನ್ನ ಎಲ್ಲರಿಗೂ ಶೇರ್ ಮಾಡಿ. ಜೈ ಹಿಂದ್, ಜೈ ಕರ್ನಾಟಕ!",
+      "start": 635.022,
+      "end": 642.806,
+      "chapter": 7,
+      "seg_id": "vo_ch07"
+    }
+  ]
+}

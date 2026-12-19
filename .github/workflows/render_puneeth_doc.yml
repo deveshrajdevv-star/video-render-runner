@@ -1,0 +1,126 @@
+name: Render Puneeth Rajkumar Eye Donation Documentary (1080p60 - 20 Parallel Runners)
+
+on:
+  push:
+    paths:
+      - 'puneeth_doc/**'
+      - '.github/workflows/render_puneeth_doc.yml'
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: 'Target FPS (60 for broadcast master, 30 for fast)'
+        required: false
+        default: '60'
+      crf:
+        description: 'H.264 CRF quality (16-20)'
+        required: false
+        default: '18'
+
+jobs:
+  render_chunks:
+    name: Render Chunk ${{ matrix.chunk }} / 19
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system deps (FFmpeg, Kannada Noto fonts, Chromium)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core
+          fc-cache -f
+
+      - name: Setup Python & Playwright
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps + Chromium
+        run: |
+          pip install --quiet playwright opencv-python-headless
+          playwright install chromium
+
+      - name: Render assigned 1/20th documentary chunk
+        env:
+          CHUNK_IDX: ${{ matrix.chunk }}
+          FPS: ${{ github.event.inputs.fps || '60' }}
+          CRF: ${{ github.event.inputs.crf || '18' }}
+        run: |
+          python3 - << 'PY'
+          import os, json, subprocess
+          with open("puneeth_doc/beats_config.json") as f:
+              total = float(json.load(f)["total_duration"])
+          idx = int(os.environ["CHUNK_IDX"])
+          n_chunks = 20
+          t0 = round(total * (idx / n_chunks), 3)
+          t1 = round(total * ((idx + 1) / n_chunks), 3)
+          out = f"out/chunk_{idx:02d}.mp4"
+          print(f"Rendering chunk {idx:02d}: {t0:.3f}s -> {t1:.3f}s (total {total:.3f}s)", flush=True)
+          subprocess.run([
+              "python3", "puneeth_doc/render_chunk.py",
+              "--assets-dir", "puneeth_doc",
+              "--beats", "puneeth_doc/beats_config.json",
+              "--template", "puneeth_doc/doc_engine.html",
+              "--from-sec", str(t0),
+              "--to-sec", str(t1),
+              "--fps", os.environ["FPS"],
+              "--crf", os.environ["CRF"],
+              "--out", out
+          ], check=True)
+          PY
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_*.mp4
+          retention-days: 3
+
+  merge_and_master:
+    name: Stitch 20 Chunks + Mux Broadcast Master Audio (-14 LUFS)
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download all 20 rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks_in
+          pattern: chunk-*
+          merge-multiple: true
+
+      - name: Stitch video + mux -14.0 LUFS broadcast audio + QC verify
+        run: |
+          mkdir -p final_out
+          ls -lh chunks_in/chunk_*.mp4
+          for i in $(seq -w 0 19); do
+            echo "file '$(pwd)/chunks_in/chunk_${i}.mp4'" >> concat_video.txt
+          done
+          ffmpeg -y -v error -f concat -safe 0 -i concat_video.txt -c copy final_out/video_only.mp4
+          ffmpeg -y -v error -i final_out/video_only.mp4 -i puneeth_doc/audio/master_final.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
+            final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          echo "=== FINAL MASTER QC ==="
+          ls -lh final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,sample_rate \
+            -of default=noprint_wrappers=1 final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          ffmpeg -v error -i final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4 -f null - && echo "DECODE QC: 0 ERRORS PASS!"
+
+      - name: Upload Final 1080p60 Master Documentary
+        uses: actions/upload-artifact@v4
+        with:
+          name: puneeth-rajkumar-eye-donation-master-1080p60
+          path: final_out/puneeth_rajkumar_eye_donation_master_1080p60.mp4
+          retention-days: 30

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8"/>
+<title>Puneeth Rajkumar Eye Donation — Netflix Fact-Check Documentary</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #090c12; color: #f8fafc;
+    font-family: "Noto Sans Kannada", "DejaVu Sans", "Liberation Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #161e2e 0%, #090c12 78%);
+  }
+
+  /* Subtle film grain & dark editorial grid */
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 90;
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.62) 100%);
+  }
+
+  /* Top Netflix Forensic Bar */
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 64px; z-index: 95;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 42px;
+    background: linear-gradient(180deg, rgba(6,9,15,0.92) 0%, rgba(6,9,15,0.55) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .tb-left { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 18px; letter-spacing: 0.14em; }
+  .rec-dot { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 14px #ef4444; }
+  .tb-badge { background: #ef4444; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: 900; letter-spacing: 0.12em; }
+  .tb-right { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; color: #94a3b8; letter-spacing: 0.08em; }
+
+  /* Layer containers */
+  .view { position: absolute; inset: 0; display: none; z-index: 10; }
+  .view.active { display: block; }
+
+  /* =====================================================================
+     ARCHETYPE 1: DEVAN 3-LAYER STUDIO (FIXED ZERO-CLIPPING BEHIND TEXT!)
+     ===================================================================== */
+  .studio-bg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 10;
+    transform-origin: center center;
+  }
+  .studio-dim {
+    position: absolute; inset: 0; z-index: 15;
+    background: radial-gradient(circle at 50% 42%, rgba(9,12,18,0.22) 0%, rgba(9,12,18,0.58) 100%);
+  }
+  .studio-mid { position: absolute; inset: 0; z-index: 20; overflow: visible; }
+  .studio-fg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 30;
+    transform-origin: center bottom;
+    filter: drop-shadow(0 18px 42px rgba(0,0,0,0.65));
+  }
+
+  /* FIXED BEHIND-HOST TEXT: clean safe zone below topbar, never clips horizontally or vertically */
+  .behind-big-text {
+    position: absolute; top: 96px; left: 72px; right: 72px;
+    text-align: center; font-size: 88px; font-weight: 900;
+    letter-spacing: -0.015em; line-height: 1.08;
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 12px 44px rgba(0,0,0,0.92), 0 2px 10px rgba(0,0,0,0.85);
+    white-space: nowrap;
+  }
+  .behind-big-text.blue span { color: #38bdf8; }
+  .behind-big-text.red span { color: #ef4444; }
+  .behind-big-text.gold span { color: #facc15; }
+
+  .ev-card {
+    position: absolute; width: 410px; padding: 14px; border-radius: 12px;
+    background: #f5f2eb; color: #0f172a;
+    border: 3px solid #e2dcc8;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.72);
+  }
+  .ev-card img { width: 100%; height: 320px; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+  .ev-cap {
+    margin-top: 10px; font-family: "DejaVu Sans Mono", monospace;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: #1e293b; text-transform: uppercase;
+  }
+
+  .ev-vid-box {
+    position: absolute; width: 480px; padding: 12px; border-radius: 12px;
+    background: rgba(12,17,28,0.94); border: 2px solid rgba(56,189,248,0.55);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+  }
+  .ev-vid-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 800;
+    color: #38bdf8; margin-bottom: 8px; letter-spacing: 0.08em;
+  }
+  .ev-vid-img { width: 100%; height: 268px; object-fit: cover; border-radius: 6px; display: block; background: #000; }
+  .wf-bars { display: flex; gap: 4px; align-items: flex-end; height: 22px; margin-top: 8px; }
+  .wf-b { flex: 1; background: #38bdf8; border-radius: 2px; min-height: 4px; }
+
+  .stamp-float {
+    position: absolute; border: 5px solid #ef4444; color: #ef4444;
+    padding: 10px 26px; border-radius: 8px; background: rgba(10,14,22,0.92);
+    font-family: "DejaVu Sans Mono", monospace; font-size: 28px; font-weight: 900;
+    letter-spacing: 0.14em; box-shadow: 0 18px 44px rgba(0,0,0,0.7);
+  }
+
+  /* =====================================================================
+     ARCHETYPE 2: UNCUT ARCHIVAL PRESS-MEET INTERCUT (LIVE SYNCED VIDEO)
+     ===================================================================== */
+  .arch-wrap {
+    position: absolute; inset: 64px 0 0 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start; padding: 28px 80px 0 80px;
+  }
+  .arch-banner {
+    width: 100%; max-width: 1520px; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .arch-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(239,68,68,0.18); border: 2px solid #ef4444; color: #fecaca;
+    padding: 8px 20px; border-radius: 999px; font-family: "DejaVu Sans Mono", monospace;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.1em;
+  }
+  .arch-title { font-size: 26px; font-weight: 900; color: #facc15; letter-spacing: 0.03em; }
+  .arch-frame {
+    position: relative; width: 1360px; height: 735px; border-radius: 16px; overflow: hidden;
+    border: 3px solid rgba(56,189,248,0.55); box-shadow: 0 30px 90px rgba(0,0,0,0.85);
+    background: #000;
+  }
+  .arch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .arch-wf-overlay {
+    position: absolute; left: 24px; right: 24px; bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    background: rgba(9,12,18,0.84); border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 20px; border-radius: 10px;
+  }
+  .arch-src-lbl { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; font-weight: 800; color: #38bdf8; }
+  .arch-live-wf { display: flex; gap: 4px; align-items: flex-end; height: 28px; width: 320px; }
+  .arch-live-wf div { flex: 1; background: #22c55e; border-radius: 2px; }
+
+  /* =====================================================================
+     ARCHETYPE 3: EVIDENCE DOSSIER (PAPER CARD + ANIMATED HIGHLIGHTER)
+     ===================================================================== */
+  .dossier-wrap {
+    position: absolute; inset: 64px 0 110px 0; display: flex; align-items: center; justify-content: center;
+    padding: 40px 100px;
+  }
+  .dossier-card {
+    width: 1560px; min-height: 690px; border-radius: 18px; padding: 48px;
+    background: linear-gradient(135deg, #f7f4ec 0%, #ede7d6 100%);
+    color: #0f172a; border: 4px solid #d6ccb4;
+    box-shadow: 0 36px 100px rgba(0,0,0,0.85);
+    display: grid; grid-template-columns: 560px 1fr; gap: 52px; align-items: center;
+    position: relative;
+  }
+  .dos-photo-box {
+    background: #fff; padding: 16px; border-radius: 10px; border: 2px solid #cbd5e1;
+    box-shadow: 0 16px 40px rgba(15,23,42,0.18); transform: rotate(-1.5deg);
+    overflow: hidden;
+  }
+  .dos-photo-box img { width: 100%; height: 500px; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+  .dos-kicker {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 17px; font-weight: 900;
+    color: #b91c1c; letter-spacing: 0.14em; margin-bottom: 14px;
+  }
+  .dos-title { font-size: 52px; font-weight: 900; line-height: 1.12; color: #0f172a; margin-bottom: 26px; }
+  .dos-hl {
+    font-size: 32px; font-weight: 800; line-height: 1.45; color: #0f172a;
+    padding: 18px 22px; border-radius: 8px; margin-bottom: 24px;
+    background-image: linear-gradient(90deg, rgba(250,204,21,0.72) 0%, rgba(250,204,21,0.72) 100%);
+    background-repeat: no-repeat;
+  }
+  .dos-body { font-size: 25px; line-height: 1.55; color: #334155; font-weight: 600; }
+  .dos-stamp {
+    position: absolute; right: 56px; bottom: 44px;
+    border: 6px solid #22c55e; color: #22c55e; padding: 12px 30px; border-radius: 10px;
+    font-family: "DejaVu Sans Mono", monospace; font-size: 32px; font-weight: 900;
+    letter-spacing: 0.14em; background: rgba(255,255,255,0.92);
+  }
+
+  /* =====================================================================
+     ARCHETYPE 4-8: FULL-SCREEN SVG/CANVAS DATA & MEDICAL VISUALS
+     ===================================================================== */
+  .full-panel {
+    position: absolute; inset: 64px 0 110px 0; padding: 36px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .panel-hdr { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+  .panel-kicker { font-family: "DejaVu Sans Mono", monospace; font-size: 16px; font-weight: 800; color: #38bdf8; letter-spacing: 0.14em; }
+  .panel-h1 { font-size: 46px; font-weight: 900; color: #f8fafc; margin-top: 6px; }
+  .panel-h1 span { color: #facc15; }
+
+  /* Bottom Safe-Zone HarfBuzz Kannada Subtitle Pill */
+  .sub-bar {
+    position: absolute; left: 80px; right: 80px; bottom: 26px; z-index: 98;
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  .sub-pill {
+    max-width: 1680px; padding: 14px 34px; border-radius: 14px;
+    background: rgba(6, 10, 18, 0.90);
+    border: 1.5px solid rgba(250, 204, 21, 0.42);
+    box-shadow: 0 12px 38px rgba(0,0,0,0.8);
+    font-size: 32px; font-weight: 800; line-height: 1.38;
+    color: #fff; text-align: center;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  }
+  .sub-pill.arch-sub { border-color: rgba(34,197,94,0.65); color: #fef08a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-bg"></div>
+
+  <!-- Top Broadcast Bar -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="rec-dot"></div>
+      <div class="tb-badge">FACT-CHECK INVESTIGATION</div>
+      <span id="tbChapter">CHAPTER 01 · PUNEETH RAJKUMAR EYE DONATION</span>
+    </div>
+    <div class="tb-right" id="tbClock">CASE #PR-2021 · 00:00 / 10:42</div>
+  </div>
+
+  <!-- VIEW 1: DEVAN 3-LAYER STUDIO -->
+  <div class="view" id="vDevan">
+    <img class="studio-bg" id="dBg" src=""/>
+    <div class="studio-dim"></div>
+    <div class="studio-mid">
+      <div class="behind-big-text blue" id="dBig"></div>
+      <div class="ev-card" id="dCardL" style="display:none;left:56px;top:248px;transform:rotate(-3deg);">
+        <img id="dCardLImg" src=""/>
+        <div class="ev-cap" id="dCardLCap"></div>
+      </div>
+      <div class="ev-card" id="dCardR" style="display:none;right:56px;top:248px;transform:rotate(3deg);">
+        <img id="dCardRImg" src=""/>
+        <div class="ev-cap" id="dCardRCap"></div>
+      </div>
+      <div class="ev-vid-box" id="dVidL" style="display:none;left:48px;top:256px;">
+        <div class="ev-vid-hdr"><span id="dVidLTag">● ARCHIVAL FOOTAGE</span><span>LIVE</span></div>
+        <img class="ev-vid-img" id="dVidLImg" src=""/>
+        <div class="wf-bars" id="dWfL"></div>
+      </div>
+      <div class="ev-vid-box" id="dVidR" style="display:none;right:48px;top:256px;">
+        <div class="ev-vid-hdr"><span id="dVidRTag">● ARCHIVAL FOOTAGE</span><span>LIVE</span></div>
+        <img class="ev-vid-img" id="dVidRImg" src=""/>
+        <div class="wf-bars" id="dWfR"></div>
+      </div>
+      <div class="stamp-float" id="dStamp" style="display:none;right:74px;top:310px;transform:rotate(5deg);"></div>
+    </div>
+    <img class="studio-fg" id="dFg" src=""/>
+  </div>
+
+  <!-- VIEW 2: UNCUT ARCHIVAL INTERCUT -->
+  <div class="view" id="vArchival">
+    <div class="arch-wrap">
+      <div class="arch-banner">
+        <div class="arch-pill"><span class="rec-dot"></span> UNCUT ORIGINAL ARCHIVAL AUDIO</div>
+        <div class="arch-title" id="aHeadline"></div>
+      </div>
+      <div class="arch-frame">
+        <img id="aVideoImg" src=""/>
+        <div class="arch-wf-overlay">
+          <div class="arch-src-lbl" id="aSourceTag"></div>
+          <div class="arch-live-wf" id="aWf"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: FORENSIC EVIDENCE DOSSIER -->
+  <div class="view" id="vDossier">
+    <div class="dossier-wrap">
+      <div class="dossier-card">
+        <div class="dos-photo-box"><img id="dosImg" src=""/></div>
+        <div>
+          <div class="dos-kicker" id="dosKicker"></div>
+          <div class="dos-title" id="dosTitle"></div>
+          <div class="dos-hl" id="dosHl"></div>
+          <div class="dos-body" id="dosBody"></div>
+        </div>
+        <div class="dos-stamp" id="dosStamp"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: TRUE-LIVE MEDICAL CORNEA MICRO-SLICE -->
+  <div class="view" id="vCornea">
+    <div class="full-panel">
+      <div class="panel-hdr">
+        <div>
+          <div class="panel-kicker">TRUE-LIVE CLINICAL SCIENCE · LAMELLAR KERATOPLASTY</div>
+          <div class="panel-h1" id="cTitle">How <span>2 Eyes</span> Restored Vision to <span>4 Young Lives</span></div>
+        </div>
+        <div class="tb-badge" style="background:#0284c7;font-size:16px;padding:8px 16px;">0.5 MM PRECISION MICRO-SLICE</div>
+      </div>
+      <svg id="corneaSvg" viewBox="0 0 1760 720" width="1760" height="720" style="background:rgba(15,23,42,0.72);border-radius:18px;border:2px solid rgba(56,189,248,0.35);">
+        <!-- Step 1: Realistic Human Eye Cross-Section -->
+        <g id="cStep1">
+          <rect x="30" y="30" width="510" height="660" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <text x="60" y="78" fill="#38bdf8" font-size="20" font-weight="900">STEP 1 · ONLY THE 0.5 MM CORNEA</text>
+          <text x="60" y="108" fill="#94a3b8" font-size="16" font-weight="700">Not the whole eyeball — only the clear front window</text>
+          <!-- Eyeball body -->
+          <circle cx="290" cy="360" r="155" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+          <circle cx="290" cy="360" r="136" fill="#0b1324"/>
+          <!-- Retina / Optic nerve -->
+          <path d="M430,325 L495,310 L495,410 L430,395 Z" fill="#f59e0b" opacity="0.55"/>
+          <text x="392" y="450" fill="#cbd5e1" font-size="15" font-weight="700">Optic Nerve</text>
+          <!-- Iris & Lens -->
+          <ellipse cx="196" cy="360" rx="22" ry="74" fill="#38bdf8" opacity="0.35"/>
+          <rect x="168" y="255" width="16" height="68" rx="6" fill="#78350f"/>
+          <rect x="168" y="397" width="16" height="68" rx="6" fill="#78350f"/>
+          <!-- Glowing 0.5mm Cornea Dome -->
+          <path id="corneaDome" d="M168,242 Q84,360 168,478" fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
+          <path d="M168,242 Q84,360 168,478" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+          <!-- Callout -->
+          <line x1="120" y1="295" x2="72" y2="190" stroke="#facc15" stroke-width="3"/>
+          <rect x="52" y="148" width="298" height="46" rx="8" fill="#facc15"/>
+          <text x="68" y="178" fill="#0f172a" font-size="19" font-weight="900">CORNEA = 0.5 MM THICK</text>
+          <rect x="60" y="560" width="450" height="96" rx="10" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
+          <text x="82" y="598" fill="#fca5a5" font-size="20" font-weight="900">✗ MYTH: Whole eyeball transplanted</text>
+          <text x="82" y="632" fill="#e2e8f0" font-size="18" font-weight="700">✓ FACT: Only 0.5 mm front clear window</text>
+        </g>
+
+        <!-- Step 2: Micro-Slice Split into Front (DALK) & Back (DMEK/DSAEK) -->
+        <g id="cStep2">
+          <rect x="570" y="30" width="560" height="660" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="600" y="78" fill="#facc15" font-size="20" font-weight="900">STEP 2 · PRECISION MICRO-SLICE (1 → 2)</text>
+          <text x="600" y="108" fill="#94a3b8" font-size="16" font-weight="700">1 Healthy Cornea split into Front + Back Layers</text>
+          <!-- Animated Front Layer (Anterior / DALK) -->
+          <g id="cFrontLayer">
+            <path d="M810,200 Q715,355 810,510" fill="none" stroke="#38bdf8" stroke-width="26" stroke-linecap="round"/>
+            <rect x="595" y="160" width="268" height="72" rx="10" fill="#0284c7"/>
+            <text x="612" y="192" fill="#fff" font-size="18" font-weight="900">FRONT LAYER (DALK)</text>
+            <text x="612" y="218" fill="#e0f2fe" font-size="14" font-weight="700">Superficial corneal damage</text>
+          </g>
+          <!-- Animated Laser / Micro-Keratome Split Line -->
+          <line id="cLaserLine" x1="850" y1="170" x2="850" y2="540" stroke="#ef4444" stroke-width="5" stroke-dasharray="12 8"/>
+          <!-- Animated Back Layer (Posterior / DMEK) -->
+          <g id="cBackLayer">
+            <path d="M890,200 Q795,355 890,510" fill="none" stroke="#22c55e" stroke-width="22" stroke-linecap="round"/>
+            <rect x="850" y="456" width="262" height="72" rx="10" fill="#15803d"/>
+            <text x="866" y="488" fill="#fff" font-size="18" font-weight="900">BACK LAYER (DMEK)</text>
+            <text x="866" y="514" fill="#dcfce7" font-size="14" font-weight="700">Deep endothelial damage</text>
+          </g>
+          <rect x="600" y="560" width="500" height="96" rx="10" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-width="2"/>
+          <text x="622" y="598" fill="#86efac" font-size="19" font-weight="900">CLINICAL BENEFIT: LOWER REJECTION</text>
+          <text x="618" y="632" fill="#e2e8f0" font-size="15" font-weight="700">Front-layer patients keep their own healthy inner cells!</text>
+        </g>
+
+        <!-- Step 3: 2 Donor Eyes -> 4 Young Patients -->
+        <g id="cStep3">
+          <rect x="1160" y="30" width="570" height="660" rx="16" fill="#0f172a" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="1190" y="78" fill="#22c55e" font-size="20" font-weight="900">STEP 3 · 2 EYES → 4 YOUNG LIVES</text>
+          <text x="1190" y="108" fill="#94a3b8" font-size="16" font-weight="700">Oct 30, 2021 · Same-Day Free Surgeries</text>
+          <!-- 4 Patient Cards -->
+          <g id="cPat1">
+            <rect x="1195" y="145" width="500" height="108" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="1248" cy="199" r="28" fill="#0284c7"/><text x="1238" y="208" fill="#fff" font-size="24" font-weight="900">1</text>
+            <text x="1296" y="188" fill="#38bdf8" font-size="22" font-weight="900">PATIENT 1 · RIGHT EYE FRONT (DALK)</text>
+            <text x="1296" y="224" fill="#e2e8f0" font-size="17" font-weight="700">Superficial corneal damage · Vision Restored ✓</text>
+          </g>
+          <g id="cPat2">
+            <rect x="1195" y="275" width="500" height="108" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="2.5"/>
+            <circle cx="1248" cy="329" r="28" fill="#15803d"/><text x="1238" y="338" fill="#fff" font-size="24" font-weight="900">2</text>
+            <text x="1296" y="318" fill="#86efac" font-size="22" font-weight="900">PATIENT 2 · RIGHT EYE BACK (DMEK)</text>
+            <text x="1296" y="354" fill="#e2e8f0" font-size="17" font-weight="700">Deep endothelial damage · Vision Restored ✓</text>
+          </g>
+          <g id="cPat3">
+            <rect x="1195" y="405" width="500" height="108" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="1248" cy="459" r="28" fill="#0284c7"/><text x="1238" y="468" fill="#fff" font-size="24" font-weight="900">3</text>
+            <text x="1296" y="448" fill="#38bdf8" font-size="22" font-weight="900">PATIENT 3 · LEFT EYE FRONT (DALK)</text>
+            <text x="1296" y="484" fill="#e2e8f0" font-size="17" font-weight="700">Superficial corneal damage · Vision Restored ✓</text>
+          </g>
+          <g id="cPat4">
+            <rect x="1195" y="535" width="500" height="108" rx="12" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+            <circle cx="1248" cy="589" r="28" fill="#ca8a04"/><text x="1238" y="598" fill="#fff" font-size="24" font-weight="900">4</text>
+            <text x="1296" y="578" fill="#facc15" font-size="22" font-weight="900">PATIENT 4 · LEFT EYE BACK (DMEK)</text>
+            <text x="1296" y="614" fill="#e2e8f0" font-size="17" font-weight="700">Referred from partner hospital · Vision Restored ✓</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- VIEW 5: BENGALURU AMBULANCE GOLDEN-HOUR ROUTE MAP -->
+  <div class="view" id="vMap">
+    <div class="full-panel">
+      <div class="panel-hdr">
+        <div>
+          <div class="panel-kicker">OCT 29, 2021 · GOLDEN 6-HOUR RETRIEVAL WINDOW</div>
+          <div class="panel-h1">The <span>Ambulance Race</span> Through Bengaluru Crowds</div>
+        </div>
+        <div class="tb-badge" id="mapClock" style="background:#ef4444;font-size:20px;padding:10px 20px;">⏱ GOLDEN WINDOW: 06:00:00</div>
+      </div>
+      <svg viewBox="0 0 1760 720" width="1760" height="720" style="background:#0b1220;border-radius:18px;border:2px solid rgba(56,189,248,0.35);">
+        <!-- Stylized Bengaluru Road Grid -->
+        <g stroke="#1e293b" stroke-width="2">
+          <line x1="0" y1="140" x2="1760" y2="140"/><line x1="0" y1="280" x2="1760" y2="280"/>
+          <line x1="0" y1="420" x2="1760" y2="420"/><line x1="0" y1="560" x2="1760" y2="560"/>
+          <line x1="260" y1="0" x2="260" y2="720"/><line x1="560" y1="0" x2="560" y2="720"/>
+          <line x1="880" y1="0" x2="880" y2="720"/><line x1="1200" y1="0" x2="1200" y2="720"/>
+          <line x1="1500" y1="0" x2="1500" y2="720"/>
+        </g>
+        <!-- Crowd Congestion Radar around Vikram Hospital -->
+        <circle id="crowdPulse1" cx="1320" cy="240" r="140" fill="rgba(239,68,68,0.12)" stroke="#ef4444" stroke-width="2" stroke-dasharray="10 8"/>
+        <circle id="crowdPulse2" cx="1320" cy="240" r="85" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="2"/>
+        <!-- Route Path: Narayana Nethralaya Rajajinagar -> Vikram Hospital Millers Rd -->
+        <path d="M360,510 C560,490 740,320 960,310 C1120,300 1210,270 1320,240" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <path id="ambRoute" d="M360,510 C560,490 740,320 960,310 C1120,300 1210,270 1320,240" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="1200"/>
+        <!-- Moving Ambulance Marker -->
+        <g id="ambMarker" transform="translate(360,510)">
+          <circle cx="0" cy="0" r="24" fill="#ef4444" stroke="#fff" stroke-width="4"/>
+          <text x="-10" y="9" fill="#fff" font-size="24" font-weight="900">+</text>
+        </g>
+        <!-- Node 1: Narayana Nethralaya -->
+        <circle cx="360" cy="510" r="18" fill="#22c55e" stroke="#fff" stroke-width="4"/>
+        <rect x="65" y="545" width="540" height="115" rx="12" fill="rgba(15,23,42,0.95)" stroke="#22c55e" stroke-width="2.5"/>
+        <text x="88" y="588" fill="#86efac" font-size="21" font-weight="900">NARAYANA NETHRALAYA (RAJAJINAGAR)</text>
+        <text x="88" y="624" fill="#cbd5e1" font-size="16" font-weight="700">Dr. K. Bhujang Shetty &amp; Eye Bank Team Dispatched</text>
+        <!-- Node 2: Vikram Hospital -->
+        <circle cx="1320" cy="240" r="18" fill="#ef4444" stroke="#fff" stroke-width="4"/>
+        <rect x="1050" y="65" width="630" height="115" rx="12" fill="rgba(15,23,42,0.95)" stroke="#ef4444" stroke-width="2.5"/>
+        <text x="1074" y="108" fill="#fca5a5" font-size="22" font-weight="900">VIKRAM HOSPITAL (MILLERS ROAD)</text>
+        <text x="1074" y="144" fill="#cbd5e1" font-size="16.5" font-weight="700">Raghavendra Rajkumar's Call · Massive Crowd Blockade</text>
+        <!-- Callout Box -->
+        <rect x="635" y="545" width="1060" height="115" rx="14" fill="rgba(30,41,59,0.92)" stroke="#facc15" stroke-width="2"/>
+        <text x="665" y="588" fill="#facc15" font-size="22" font-weight="900">WHY AN AMBULANCE WAS REQUIRED</text>
+        <text x="665" y="624" fill="#f8fafc" font-size="17.5" font-weight="700">Normal cars could not pass the ocean of grieving fans — ambulance cleared the path in time!</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- VIEW 6: DATA SURGE & INDIA SHORTAGE CHART -->
+  <div class="view" id="vChart">
+    <div class="full-panel">
+      <div class="panel-hdr">
+        <div>
+          <div class="panel-kicker" id="chKicker">VERIFIED EYE BANK DATA · DR. RAJKUMAR EYE BANK</div>
+          <div class="panel-h1" id="chTitle">30 Years vs. <span>4 Years Post-Appu</span></div>
+        </div>
+        <div class="tb-badge" id="chBadge" style="background:#22c55e;font-size:18px;padding:8px 18px;">VERIFIED STATS</div>
+      </div>
+      <div id="chartBody" style="background:rgba(15,23,42,0.82);border-radius:18px;border:2px solid rgba(56,189,248,0.35);padding:48px 56px;height:690px;display:flex;flex-direction:column;justify-content:space-around;"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 7: 3-GENERATION RAJKUMAR LEGACY TIMELINE -->
+  <div class="view" id="vTimeline">
+    <div class="full-panel">
+      <div class="panel-hdr">
+        <div>
+          <div class="panel-kicker">THREE DECADES OF VISION · KARNATAKA'S FIRST FAMILY</div>
+          <div class="panel-h1">The <span>Dr. Rajkumar</span> Eye Donation Legacy</div>
+        </div>
+      </div>
+      <div style="background:rgba(15,23,42,0.82);border-radius:18px;border:2px solid rgba(250,204,21,0.4);padding:56px;height:690px;position:relative;">
+        <div style="position:absolute;left:80px;right:80px;top:240px;height:8px;background:#1e293b;border-radius:4px;">
+          <div id="tlProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#facc15,#22c55e);border-radius:4px;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:24px;position:relative;z-index:2;margin-top:80px;" id="tlNodes"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 8: 5-POINT MYTH VS REALITY CHECKLIST -->
+  <div class="view" id="vChecklist">
+    <div class="full-panel">
+      <div class="panel-hdr">
+        <div>
+          <div class="panel-kicker">PRACTICAL MEDICAL REALITY · BREAKING EVERY MYTH</div>
+          <div class="panel-h1">5 Eye Donation <span>Facts</span> Everyone Must Know</div>
+        </div>
+      </div>
+      <div id="chkList" style="display:grid;grid-template-columns:1fr;gap:20px;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Kannada Subtitles -->
+  <div class="sub-bar">
+    <div class="sub-pill" id="subPill"></div>
+  </div>
+
+  <div class="vignette"></div>
+</div>
+
+<script>
+const ASSETS = "__ASSETS__";
+const BEATS = __BEATS_JSON__;
+const TOTAL_DUR = __TOTAL_DUR__;
+
+function initWaveforms(id, count) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const d = document.createElement("div");
+    d.className = id === "aWf" ? "" : "wf-b";
+    el.appendChild(d);
+  }
+}
+initWaveforms("dWfL", 28);
+initWaveforms("dWfR", 28);
+initWaveforms("aWf", 36);
+
+function animateWf(id, t, activeColor) {
+  const bars = document.getElementById(id).children;
+  for (let i = 0; i < bars.length; i++) {
+    const v = 0.22 + 0.78 * Math.abs(Math.sin(t * 9.5 + i * 0.65) * Math.cos(t * 4.2 - i * 0.31));
+    bars[i].style.height = Math.round(v * 100) + "%";
+    if (activeColor) bars[i].style.background = activeColor;
+  }
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+function easeOut(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+
+const CHAPTER_NAMES = {
+  1: "CHAPTER 01 · THE VIRAL QUESTION (2 EYES → 4 LIVES?)",
+  2: "CHAPTER 02 · OCT 29, 2021 — THE AMBULANCE RACE",
+  3: "CHAPTER 03 · MYTH BUSTED — NOT THE WHOLE EYEBALL",
+  4: "CHAPTER 04 · TRUE-LIVE SCIENCE — LAMELLAR KERATOPLASTY",
+  5: "CHAPTER 05 · OCT 30 — SAME-DAY FREE SURGICAL MARATHON",
+  6: "CHAPTER 06 · 3-GENERATION LEGACY & 1.3 LAKH+ SURGE",
+  7: "CHAPTER 07 · INDIA'S CRISIS & 100% VERIFIED VERDICT"
+};
+
+const TL_DATA = [
+  { yr: "1994", title: "Eye Bank Founded", desc: "Dr. Rajkumar inaugurates Dr. Rajkumar Eye Bank & pledges eyes" },
+  { yr: "2006", title: "Dr. Rajkumar", desc: "Annavru's eyes donated, inspiring thousands across Karnataka" },
+  { yr: "2017", title: "Parvathamma", desc: "2nd family member honors the family eye-donation tradition" },
+  { yr: "2021", title: "Puneeth Rajkumar", desc: "3rd member — 2 eyes restore vision to 4 young lives same day" },
+  { yr: "2025", title: "1.3 Lakh+ Pledges", desc: "3,900+ eyes collected in 4 yrs — doubling 30-year record!" }
+];
+
+const CHK_DATA = [
+  { myth: "Myth: Face gets disfigured", fact: "FACT: Zero facial disfigurement — eyes look completely normal & peaceful." },
+  { myth: "Myth: Spectacles / Diabetes / BP cannot donate", fact: "FACT: Glasses, diabetes, hypertension & any age CAN donate eyes!" },
+  { myth: "Myth: Family has to pay hospital charges", fact: "FACT: 100% FREE — zero cost to donor family; eye bank team comes home." },
+  { myth: "Myth: Takes too long or delays rituals", fact: "FACT: Clean, respectful 20-minute procedure done within 6 hours of passing." },
+  { myth: "Myth: One donor only helps one person", fact: "FACT: With Lamellar Keratoplasty, 2 eyes can restore sight to up to 4 people!" }
+];
+
+function findBeat(t) {
+  for (let i = 0; i < BEATS.length; i++) {
+    if (t >= BEATS[i].start && t <= BEATS[i].end) return BEATS[i];
+  }
+  return BEATS[BEATS.length - 1];
+}
+
+window.seek = function(t, liveFrameUri) {
+  const b = findBeat(t);
+  const dur = Math.max(0.1, b.end - b.start);
+  const p = Math.max(0, Math.min(1, (t - b.start) / dur));
+  const e = easeOut(Math.min(1, (t - b.start) / 0.55));
+
+  document.getElementById("tbChapter").textContent = CHAPTER_NAMES[b.chapter] || "FACT-CHECK DOCUMENTARY";
+  document.getElementById("tbClock").textContent = "CASE #PR-2021 · " + fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+
+  // Subtitles
+  const subEl = document.getElementById("subPill");
+  subEl.textContent = b.sub || "";
+  subEl.className = "sub-pill" + (b.type === "archival_intercut" ? " arch-sub" : "");
+
+  // Hide all views
+  ["vDevan","vArchival","vDossier","vCornea","vMap","vChart","vTimeline","vChecklist"].forEach(id => {
+    document.getElementById(id).className = "view";
+  });
+
+  if (b.type === "devan_3layer") {
+    document.getElementById("vDevan").className = "view active";
+    const emo = b.emotion || "neutral";
+    const bg = document.getElementById("dBg");
+    const fg = document.getElementById("dFg");
+    const bgSrc = "file://" + ASSETS + "/host/" + emo + "_bg.jpg";
+    const fgSrc = "file://" + ASSETS + "/host/" + emo + "_fg.png";
+    if (bg.src !== bgSrc) bg.src = bgSrc;
+    if (fg.src !== fgSrc) fg.src = fgSrc;
+
+    // Gentle living micro-dolly so frame is never static
+    const scBg = 1.0 + 0.028 * p;
+    const scFg = 1.0 + 0.018 * p;
+    bg.style.transform = `scale(${scBg.toFixed(4)})`;
+    fg.style.transform = `scale(${scFg.toFixed(4)})`;
+
+    // Fixed non-clipping behind-host headline
+    const big = document.getElementById("dBig");
+    big.className = "behind-big-text " + (b.tone || "blue");
+    big.innerHTML = b.big || "";
+    big.style.transform = `translateY(${((1 - e) * 36).toFixed(1)}px)`;
+    big.style.opacity = e.toFixed(3);
+
+    // Optional left/right photo cards
+    const cL = document.getElementById("dCardL");
+    const cR = document.getElementById("dCardR");
+    if (b.card_l) {
+      cL.style.display = "block";
+      document.getElementById("dCardLImg").src = "file://" + ASSETS + "/photos/" + b.card_l.img;
+      document.getElementById("dCardLCap").textContent = b.card_l.cap;
+      cL.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) rotate(${(-3 + 1.2 * p).toFixed(2)}deg)`;
+      cL.style.opacity = e.toFixed(3);
+    } else cL.style.display = "none";
+
+    if (b.card_r) {
+      cR.style.display = "block";
+      document.getElementById("dCardRImg").src = "file://" + ASSETS + "/photos/" + b.card_r.img;
+      document.getElementById("dCardRCap").textContent = b.card_r.cap;
+      cR.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) rotate(${(3 - 1.2 * p).toFixed(2)}deg)`;
+      cR.style.opacity = e.toFixed(3);
+    } else cR.style.display = "none";
+
+    // Optional live playing archival video monitors behind Devan
+    const vL = document.getElementById("dVidL");
+    const vR = document.getElementById("dVidR");
+    if (b.vid_l) {
+      vL.style.display = "block";
+      document.getElementById("dVidLTag").textContent = "● " + b.vid_l.tag;
+      if (liveFrameUri) document.getElementById("dVidLImg").src = liveFrameUri;
+      vL.style.transform = `translateY(${((1 - e) * 80).toFixed(1)}px)`;
+      vL.style.opacity = e.toFixed(3);
+      animateWf("dWfL", t, "#38bdf8");
+    } else vL.style.display = "none";
+
+    if (b.vid_r) {
+      vR.style.display = "block";
+      document.getElementById("dVidRTag").textContent = "● " + b.vid_r.tag;
+      if (liveFrameUri) document.getElementById("dVidRImg").src = liveFrameUri;
+      vR.style.transform = `translateY(${((1 - e) * 80).toFixed(1)}px)`;
+      vR.style.opacity = e.toFixed(3);
+      animateWf("dWfR", t, "#facc15");
+    } else vR.style.display = "none";
+
+    // Optional floating forensic stamp
+    const st = document.getElementById("dStamp");
+    if (b.stamp) {
+      st.style.display = "block";
+      st.textContent = b.stamp.text;
+      st.style.borderColor = b.stamp.color;
+      st.style.color = b.stamp.color;
+      const se = easeOut(Math.max(0, Math.min(1, (t - b.start - 0.18) / 0.35)));
+      const scl = 1.65 - 0.65 * se;
+      st.style.transform = `rotate(5deg) scale(${scl.toFixed(3)})`;
+      st.style.opacity = se.toFixed(3);
+    } else st.style.display = "none";
+  }
+
+  else if (b.type === "archival_intercut") {
+    document.getElementById("vArchival").className = "view active";
+    document.getElementById("aHeadline").textContent = b.headline || "";
+    document.getElementById("aSourceTag").textContent = "SOURCE: " + (b.source_tag || "");
+    if (liveFrameUri) document.getElementById("aVideoImg").src = liveFrameUri;
+    animateWf("aWf", t, "#22c55e");
+  }
+
+  else if (b.type === "evidence_dossier") {
+    document.getElementById("vDossier").className = "view active";
+    document.getElementById("dosImg").src = "file://" + ASSETS + "/photos/" + b.img;
+    document.getElementById("dosKicker").textContent = b.kicker || "";
+    document.getElementById("dosTitle").textContent = b.title || "";
+    const hl = document.getElementById("dosHl");
+    hl.textContent = b.highlight || "";
+    const hlPct = Math.round(easeOut(Math.min(1, p * 2.2)) * 100);
+    hl.style.backgroundSize = hlPct + "% 100%";
+    document.getElementById("dosBody").textContent = b.body || "";
+    const ds = document.getElementById("dosStamp");
+    ds.textContent = b.stamp || "";
+    ds.style.borderColor = b.stamp_color || "#22c55e";
+    ds.style.color = b.stamp_color || "#22c55e";
+    const se = easeOut(Math.max(0, Math.min(1, (p - 0.2) * 3.0)));
+    ds.style.transform = `rotate(-5deg) scale(${(1.7 - 0.7 * se).toFixed(3)})`;
+    ds.style.opacity = se.toFixed(3);
+  }
+
+  else if (b.type === "true_live_cornea") {
+    document.getElementById("vCornea").className = "view active";
+    const stg = b.stage || 1;
+    document.getElementById("cStep1").style.opacity = "1";
+    document.getElementById("cStep2").style.opacity = stg >= 2 ? "1" : "0.28";
+    document.getElementById("cStep3").style.opacity = stg >= 3 ? "1" : "0.22";
+
+    // Animate cornea split separation in stage 2 & 3
+    const sep = stg >= 2 ? 26 * easeOut(stg > 2 ? 1 : p * 1.6) : 0;
+    document.getElementById("cFrontLayer").setAttribute("transform", `translate(${(-sep).toFixed(1)}, 0)`);
+    document.getElementById("cBackLayer").setAttribute("transform", `translate(${(sep).toFixed(1)}, 0)`);
+    const laserY = 170 + 370 * ((t * 0.9) % 1);
+    document.getElementById("cLaserLine").setAttribute("y2", laserY.toFixed(1));
+
+    // Pulse patient cards sequentially in stage 3
+    for (let k = 1; k <= 4; k++) {
+      const el = document.getElementById("cPat" + k);
+      el.style.opacity = stg < 3 ? "0.25" : (p >= (k - 1) * 0.2 ? "1" : "0.35");
+    }
+  }
+
+  else if (b.type === "ambulance_map") {
+    document.getElementById("vMap").className = "view active";
+    const prog = b.step === 1 ? 0.15 + 0.35 * p : 0.50 + 0.50 * p;
+    document.getElementById("ambRoute").setAttribute("stroke-dashoffset", (1200 * (1 - prog)).toFixed(1));
+    // Approximate cubic curve position for ambulance marker
+    const x = 360 + (1320 - 360) * prog;
+    const y = 510 + (240 - 510) * prog - Math.sin(prog * Math.PI) * 55;
+    document.getElementById("ambMarker").setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+    const pr = 115 + 28 * Math.sin(t * 5);
+    document.getElementById("crowdPulse1").setAttribute("r", pr.toFixed(1));
+    const remMin = Math.max(12, Math.round(360 - prog * 185));
+    const hh = String(Math.floor(remMin / 60)).padStart(2, "0");
+    const mm = String(remMin % 60).padStart(2, "0");
+    document.getElementById("mapClock").textContent = `⏱ GOLDEN 6-HR WINDOW · ${hh}:${mm}:00 REMAINING`;
+  }
+
+  else if (b.type === "data_surge_chart") {
+    document.getElementById("vChart").className = "view active";
+    const body = document.getElementById("chartBody");
+    const ap = easeOut(Math.min(1, p * 1.6));
+    let rows = [];
+    if (b.mode === "surge_4days") {
+      document.getElementById("chKicker").textContent = "IMMEDIATE IMPACT · NOV 2021 (NDTV / EYE BANK MANAGER VEERESH MPM)";
+      document.getElementById("chTitle").innerHTML = "Within <span>4 Days</span> of Puneeth's Eye Donation";
+      document.getElementById("chBadge").textContent = "HISTORIC SPIKE";
+      rows = [
+        { lbl: "30 Years Prior (Total Pledges)", val: Math.round(75000 * ap).toLocaleString() + " Pledges", pct: 62 * ap, col: "#64748b" },
+        { lbl: "Just 4 Days Post-Appu (New Pledges)", val: Math.round(1000 * ap).toLocaleString() + "+ Pledges", pct: 85 * ap, col: "#38bdf8" },
+        { lbl: "Eyes Collected in 4 Days (10 in 1 Night!)", val: Math.round(28 * ap) + " Eyes Collected", pct: 95 * ap, col: "#22c55e" }
+      ];
+    } else if (b.mode === "surge_2025") {
+      document.getElementById("chKicker").textContent = "4-YEAR VERIFIED SURGE · NEW INDIAN EXPRESS (JAN 2025)";
+      document.getElementById("chTitle").innerHTML = "30-Year Record <span>Doubled in Just 4 Years</span>";
+      document.getElementById("chBadge").textContent = "1.3 LAKH+ PLEDGES";
+      rows = [
+        { lbl: "1991–2021 (30 Years Before Oct 2021)", val: Math.round(75000 * ap).toLocaleString() + " Pledges", pct: 54 * ap, col: "#64748b" },
+        { lbl: "Oct 2021–Jan 2025 (4 Years Post-Appu)", val: Math.round(130000 * ap).toLocaleString() + "+ Pledges", pct: 96 * ap, col: "#facc15" },
+        { lbl: "Total Donor Eyes Collected (Post-Oct 2021)", val: Math.round(3900 * ap).toLocaleString() + "+ Eyes", pct: 88 * ap, col: "#22c55e" }
+      ];
+    } else {
+      document.getElementById("chKicker").textContent = "NATIONAL PUBLIC HEALTH REALITY · INDIA CORNEAL SHORTAGE";
+      document.getElementById("chTitle").innerHTML = "India Needs <span>15–20 Lakh</span> — Gets Only <span>55–60K/Yr</span>";
+      document.getElementById("chBadge").textContent = "URGENT NEED";
+      document.getElementById("chBadge").style.background = "#ef4444";
+      rows = [
+        { lbl: "Indians Waiting for Corneal Transplant", val: "15 – 20 LAKH People", pct: 98 * ap, col: "#ef4444" },
+        { lbl: "Annual Eyes Collected Across India", val: "55,000 – 60,000 / Year", pct: 18 * ap, col: "#38bdf8" },
+        { lbl: "COVID-19 Pandemic Drop in Donations", val: "-90% Drop", pct: 90 * ap, col: "#f59e0b" }
+      ];
+    }
+    body.innerHTML = rows.map(r => `
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:28px;font-weight:900;margin-bottom:14px;">
+          <span style="color:#e2e8f0;">${r.lbl}</span>
+          <span style="color:${r.col};">${r.val}</span>
+        </div>
+        <div style="height:54px;background:#0f172a;border-radius:12px;overflow:hidden;border:2px solid #334155;">
+          <div style="height:100%;width:${r.pct.toFixed(1)}%;background:${r.col};border-radius:10px;box-shadow:0 0 28px ${r.col}66;"></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  else if (b.type === "legacy_timeline") {
+    document.getElementById("vTimeline").className = "view active";
+    const pct = b.step === 1 ? 15 + 35 * p : 50 + 50 * p;
+    document.getElementById("tlProgress").style.width = pct.toFixed(1) + "%";
+    const activeCount = Math.ceil((pct / 100) * TL_DATA.length);
+    document.getElementById("tlNodes").innerHTML = TL_DATA.map((it, idx) => {
+      const on = idx < activeCount;
+      return `
+        <div style="opacity:${on ? 1 : 0.28};transform:translateY(${on ? 0 : 18}px);background:${on ? '#1e293b' : '#0f172a'};border:2.5px solid ${idx === 3 ? '#facc15' : (on ? '#38bdf8' : '#334155')};border-radius:14px;padding:24px;">
+          <div style="font-family:monospace;font-size:38px;font-weight:900;color:${idx === 3 ? '#facc15' : '#38bdf8'};margin-bottom:10px;">${it.yr}</div>
+          <div style="font-size:24px;font-weight:900;color:#fff;margin-bottom:10px;">${it.title}</div>
+          <div style="font-size:18px;line-height:1.45;color:#cbd5e1;font-weight:600;">${it.desc}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  else if (b.type === "myth_checklist") {
+    document.getElementById("vChecklist").className = "view active";
+    const showN = b.step === 1 ? Math.ceil(3 * Math.min(1, p * 1.4)) : 3 + Math.ceil(2 * Math.min(1, p * 1.4));
+    document.getElementById("chkList").innerHTML = CHK_DATA.map((it, idx) => {
+      const on = idx < showN;
+      return `
+        <div style="opacity:${on ? 1 : 0.2};display:grid;grid-template-columns:460px 1fr;gap:24px;align-items:center;background:rgba(15,23,42,0.88);border:2px solid ${on ? '#22c55e' : '#334155'};border-radius:14px;padding:22px 30px;">
+          <div style="font-size:23px;font-weight:800;color:#fca5a5;">✗ ${it.myth}</div>
+          <div style="font-size:25px;font-weight:900;color:#86efac;">✓ ${it.fact}</div>
+        </div>
+      `;
+    }).join("");
+  }
+};
+window.__ready = true;
+</script>
+</body>
+</html>
