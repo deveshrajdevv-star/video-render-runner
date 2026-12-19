@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 W, H, FPS = 1920, 1080, 60
 
-def make_clip_overlay(label, sub, subtitle, font_path):
+def make_clip_overlay(label, sub, subtitle, font_path, badge_note="ORIGINAL ARCHIVAL AUDIO · UNCUT RECORD"):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     f22 = ImageFont.truetype(font_path, 22, layout_engine=ImageFont.Layout.RAQM)
@@ -24,7 +24,7 @@ def make_clip_overlay(label, sub, subtitle, font_path):
     d.rounded_rectangle([68, 825, 1120, 940], radius=10, fill=(9, 12, 18, 226))
     d.rectangle([68, 825, 78, 940], fill=(245, 158, 11, 255))
     d.text((102, 842), sub, font=f32, fill=(255, 255, 255, 255))
-    d.text((102, 892), "ORIGINAL ARCHIVAL AUDIO · UNCUT RECORD", font=f22, fill=(251, 191, 36, 255))
+    d.text((102, 892), badge_note, font=f22, fill=(251, 191, 36, 255))
     # Subtitle pill
     if subtitle:
         bb = d.textbbox((0, 0), subtitle, font=f38)
@@ -77,9 +77,9 @@ def main():
             cpath = os.path.join(args.root, b["clip_file"])
             cap = cv2.VideoCapture(cpath)
             clip_caps[cid] = (cap, cap.get(cv2.CAP_PROP_FPS) or 30.0)
-            clip_ovs[cid] = make_clip_overlay(b["label"], b["sub"], b["subtitle"], font_path)
+            clip_ovs[cid] = make_clip_overlay(b["label"], b["sub"], b["subtitle"], font_path, b.get("badge_note", "ORIGINAL ARCHIVAL AUDIO · UNCUT RECORD"))
         cap, cfps = clip_caps[cid]
-        rel_sec = (f - b["start_frame"]) / FPS
+        rel_sec = b.get("clip_offset_sec", 0.0) + (f - b["start_frame"]) / FPS
         target_cf = int(rel_sec * cfps)
         cap.set(cv2.CAP_PROP_POS_FRAMES, target_cf)
         ok, frame = cap.read()
