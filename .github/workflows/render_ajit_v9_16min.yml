@@ -1,0 +1,199 @@
+name: Render Ajit Hanamakkanavar V9 Verified 16m45s 1080p60
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_rerender_all:
+        description: "Ignore existing Drive v9_segments and re-render all 34 segments from scratch"
+        type: boolean
+        default: false
+
+jobs:
+  render_segments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: "01"
+            segs: "s01_hook_kabzaa,s02_hook_pradeep"
+          - id: "02"
+            segs: "s03_vo_01_intro,s04_hook_pratap"
+          - id: "03"
+            segs: "s05_vo_02_pradeep_setup,s06_deb_pradeep1"
+          - id: "04"
+            segs: "s07_vo_03_pradeep_react,s08_deb_pradeep2"
+          - id: "05"
+            segs: "s09_vo_04_pradeep_2025,s10_deb_pradeep_rss"
+          - id: "06"
+            segs: "s11_vo_05_pratap_setup,s12_deb_pratap_savarkar"
+          - id: "07"
+            segs: "s13_vo_06_pratap_react,s14_deb_pratap_ganesh1"
+          - id: "08"
+            segs: "s15_deb_pratap_ganesh2,s16_vo_07_kabzaa_setup"
+          - id: "09"
+            segs: "s17_deb_kabzaa_1,s18_vo_08_kabzaa_react1"
+          - id: "10"
+            segs: "s19_deb_kabzaa_2,s20_vo_09_kabzaa_react2"
+          - id: "11"
+            segs: "s21_deb_kabzaa_3,s22_deb_kabzaa_4"
+          - id: "12"
+            segs: "s23_vo_10_urdu_setup,s24_deb_sharia"
+          - id: "13"
+            segs: "s25_vo_11_urdu_react1,s26_deb_urdu_sdpi"
+          - id: "14"
+            segs: "s27_deb_urdu_kannada,s28_vo_12_urdu_react2"
+          - id: "15"
+            segs: "s29_vo_13_fir_2024,s30_deb_abdul_razak"
+          - id: "16"
+            segs: "s31_vo_14_fir_2025,s32_deb_dharma_sankata"
+          - id: "17"
+            segs: "s33_vo_15_verdict,s34_vo_16_outro"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure rclone & install ffmpeg
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          if [ -z "$GDRIVE_RCLONE_CONF" ]; then
+            echo "::error::Missing repository secret GDRIVE_RCLONE_CONF"
+            exit 1
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          mkdir -p ~/.config/rclone
+          if printf '%s' "$GDRIVE_RCLONE_CONF" | grep -q '^\['; then
+            printf '%s\n' "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          else
+            printf '%s' "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf
+          fi
+          REMOTE=$(rclone listremotes | head -n1)
+          echo "RCLONE_REMOTE=$REMOTE" >> "$GITHUB_ENV"
+          echo "Using rclone remote: $REMOTE"
+
+      - name: Check & reuse valid segments from Google Drive
+        id: check
+        env:
+          SEGS: ${{ matrix.segs }}
+          FORCE_ALL: ${{ inputs.force_rerender_all }}
+        run: |
+          mkdir -p drive_data/v9_segments out_segs
+          NEED_RENDER=0
+          IFS=',' read -ra ARR <<< "$SEGS"
+          for seg in "${ARR[@]}"; do
+            if [ "$FORCE_ALL" != "true" ]; then
+              rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/v9_segments/${seg}.mp4" drive_data/v9_segments/ --transfers=2 || true
+              if python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --verify-segment "drive_data/v9_segments/${seg}.mp4"; then
+                echo "[REUSE OK] ${seg}.mp4"
+                cp "drive_data/v9_segments/${seg}.mp4" "out_segs/${seg}.mp4"
+                continue
+              fi
+              rm -f "drive_data/v9_segments/${seg}.mp4"
+            fi
+            echo "[NEEDS RENDER] ${seg}.mp4"
+            NEED_RENDER=1
+          done
+          echo "need_render=$NEED_RENDER" >> "$GITHUB_OUTPUT"
+
+      - name: Install Chromium, Kannada fonts & Python deps (only when rendering)
+        if: steps.check.outputs.need_render == '1'
+        run: |
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra libraqm0 libfribidi0 libharfbuzz0b
+          pip install -q playwright numpy pillow scipy
+          python3 -m playwright install chromium
+
+      - name: Pull render_pack & required debate files from Drive
+        if: steps.check.outputs.need_render == '1'
+        env:
+          SEGS: ${{ matrix.segs }}
+        run: |
+          mkdir -p drive_data/render_pack drive_data/debates
+          rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/render_pack" drive_data/render_pack \
+            --include "*.zip" --include "*.m4a" --transfers=4 --checkers=8
+          DEPS=$(python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --print-deps --only-segments "$SEGS")
+          for f in $DEPS; do
+            echo "Pulling debate source: $f"
+            rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/debates/${f}" drive_data/debates/ --transfers=2
+          done
+
+      - name: Render missing/invalid segments (${{ matrix.segs }})
+        if: steps.check.outputs.need_render == '1'
+        env:
+          SEGS: ${{ matrix.segs }}
+          FORCE_ALL: ${{ inputs.force_rerender_all }}
+        run: |
+          FORCE_FLAG=""
+          if [ "$FORCE_ALL" = "true" ]; then FORCE_FLAG="--force"; fi
+          python3 ajit_v9/render_master_v9_verified_16min_1080p60.py \
+            --drive-root drive_data \
+            --work-dir work_tmp \
+            --only-segments "$SEGS" $FORCE_FLAG
+          IFS=',' read -ra ARR <<< "$SEGS"
+          for seg in "${ARR[@]}"; do
+            python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --verify-segment "drive_data/v9_segments/${seg}.mp4"
+            cp "drive_data/v9_segments/${seg}.mp4" "out_segs/${seg}.mp4"
+            rclone copy "drive_data/v9_segments/${seg}.mp4" "${RCLONE_REMOTE}Ajit_Doc_Media/v9_segments/"
+          done
+
+      - name: Upload verified segment artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v9-batch-${{ matrix.id }}
+          path: out_segs/*.mp4
+          retention-days: 3
+
+  merge_and_master:
+    needs: render_segments
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure rclone & install ffmpeg/PIL
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          pip install -q numpy pillow
+          mkdir -p ~/.config/rclone
+          if printf '%s' "$GDRIVE_RCLONE_CONF" | grep -q '^\['; then
+            printf '%s\n' "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          else
+            printf '%s' "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf
+          fi
+          REMOTE=$(rclone listremotes | head -n1)
+          echo "RCLONE_REMOTE=$REMOTE" >> "$GITHUB_ENV"
+
+      - name: Download all 34 verified segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ajit-v9-batch-*
+          path: drive_data/v9_segments
+          merge-multiple: true
+
+      - name: Normalize 48kHz PCM WAV, Concat, Two-Pass EBU R128 (-14 LUFS) & shot-qc
+        run: |
+          ls -lh drive_data/v9_segments/*.mp4 | wc -l
+          python3 ajit_v9/render_master_v9_verified_16min_1080p60.py \
+            --drive-root drive_data \
+            --work-dir work_tmp \
+            --merge-only
+
+      - name: Upload Final Master MP4 & QC Sheet to Google Drive
+        run: |
+          rclone copy drive_data/AJIT_HANAMAKKANAVAR_V9_VERIFIED_16MIN_1080p60.mp4 "${RCLONE_REMOTE}Ajit_Doc_Media/" --progress
+          rclone copy drive_data/QC_CONTACT_SHEET_V9_LOCKED_16MIN.png "${RCLONE_REMOTE}Ajit_Doc_Media/"
+          rclone copy drive_data/shot_qc_report.json "${RCLONE_REMOTE}Ajit_Doc_Media/"
+
+      - name: Upload Final Master & QC Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v9-verified-16min-master
+          path: |
+            drive_data/AJIT_HANAMAKKANAVAR_V9_VERIFIED_16MIN_1080p60.mp4
+            drive_data/QC_CONTACT_SHEET_V9_LOCKED_16MIN.png
+            drive_data/shot_qc_report.json
+          retention-days: 5
