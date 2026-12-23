@@ -53,25 +53,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure rclone & install ffmpeg
-        env:
-          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+      - name: Install ffmpeg & gdown
         run: |
-          if [ -z "$GDRIVE_RCLONE_CONF" ]; then
-            echo "::error::Missing repository secret GDRIVE_RCLONE_CONF"
-            exit 1
-          fi
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg rclone
-          mkdir -p ~/.config/rclone
-          if printf '%s' "$GDRIVE_RCLONE_CONF" | grep -q '^\['; then
-            printf '%s\n' "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          else
-            printf '%s' "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf
-          fi
-          REMOTE=$(rclone listremotes | head -n1)
-          echo "RCLONE_REMOTE=$REMOTE" >> "$GITHUB_ENV"
-          echo "Using rclone remote: $REMOTE"
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q gdown
 
       - name: Check & reuse valid segments from Google Drive
         id: check
@@ -80,22 +66,34 @@ jobs:
           FORCE_ALL: ${{ inputs.force_rerender_all }}
         run: |
           mkdir -p drive_data/v9_segments out_segs
-          NEED_RENDER=0
-          IFS=',' read -ra ARR <<< "$SEGS"
-          for seg in "${ARR[@]}"; do
-            if [ "$FORCE_ALL" != "true" ]; then
-              rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/v9_segments/${seg}.mp4" drive_data/v9_segments/ --transfers=2 || true
-              if python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --verify-segment "drive_data/v9_segments/${seg}.mp4"; then
-                echo "[REUSE OK] ${seg}.mp4"
-                cp "drive_data/v9_segments/${seg}.mp4" "out_segs/${seg}.mp4"
-                continue
-              fi
-              rm -f "drive_data/v9_segments/${seg}.mp4"
-            fi
-            echo "[NEEDS RENDER] ${seg}.mp4"
-            NEED_RENDER=1
-          done
-          echo "need_render=$NEED_RENDER" >> "$GITHUB_OUTPUT"
+          python3 - << 'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+
+          m = json.loads(Path("ajit_v9/drive_manifest.json").read_text())
+          segs = [s.strip() for s in os.environ["SEGS"].split(",") if s.strip()]
+          force = os.environ.get("FORCE_ALL") == "true"
+          need_render = False
+          for seg in segs:
+              fname = f"{seg}.mp4"
+              dst = Path("drive_data/v9_segments") / fname
+              fid = m["v9_segments"].get(fname)
+              if not force and fid:
+                  subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=False)
+                  ok = subprocess.run([
+                      "python3", "ajit_v9/render_master_v9_verified_16min_1080p60.py",
+                      "--verify-segment", str(dst)
+                  ]).returncode == 0
+                  if ok:
+                      print(f"[REUSE OK] {fname}")
+                      shutil.copy2(dst, Path("out_segs") / fname)
+                      continue
+                  dst.unlink(missing_ok=True)
+              print(f"[NEEDS RENDER] {fname}")
+              need_render = True
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"need_render={'1' if need_render else '0'}\n")
+          PY
 
       - name: Install Chromium, Kannada fonts & Python deps (only when rendering)
         if: steps.check.outputs.need_render == '1'
@@ -104,19 +102,32 @@ jobs:
           pip install -q playwright numpy pillow scipy
           python3 -m playwright install chromium
 
-      - name: Pull render_pack & required debate files from Drive
+      - name: Pull render_pack & required debate files from Drive (zero-secret gdown)
         if: steps.check.outputs.need_render == '1'
         env:
           SEGS: ${{ matrix.segs }}
         run: |
           mkdir -p drive_data/render_pack drive_data/debates
-          rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/render_pack" drive_data/render_pack \
-            --include "*.zip" --include "*.m4a" --transfers=4 --checkers=8
-          DEPS=$(python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --print-deps --only-segments "$SEGS")
-          for f in $DEPS; do
-            echo "Pulling debate source: $f"
-            rclone copy "${RCLONE_REMOTE}Ajit_Doc_Media/debates/${f}" drive_data/debates/ --transfers=2
-          done
+          python3 - << 'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          m = json.loads(Path("ajit_v9/drive_manifest.json").read_text())
+          for fname, fid in m["render_pack"].items():
+              dst = Path("drive_data/render_pack") / fname
+              print(f"Downloading render_pack/{fname}...")
+              subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=True)
+
+          deps = subprocess.check_output([
+              "python3", "ajit_v9/render_master_v9_verified_16min_1080p60.py",
+              "--print-deps", "--only-segments", os.environ["SEGS"]
+          ], text=True).strip().splitlines()
+          for fname in [d.strip() for d in deps if d.strip()]:
+              fid = m["debates"][fname]
+              dst = Path("drive_data/debates") / fname
+              print(f"Downloading debates/{fname}...")
+              subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=True)
+          PY
 
       - name: Render missing/invalid segments (${{ matrix.segs }})
         if: steps.check.outputs.need_render == '1'
@@ -134,7 +145,6 @@ jobs:
           for seg in "${ARR[@]}"; do
             python3 ajit_v9/render_master_v9_verified_16min_1080p60.py --verify-segment "drive_data/v9_segments/${seg}.mp4"
             cp "drive_data/v9_segments/${seg}.mp4" "out_segs/${seg}.mp4"
-            rclone copy "drive_data/v9_segments/${seg}.mp4" "${RCLONE_REMOTE}Ajit_Doc_Media/v9_segments/"
           done
 
       - name: Upload verified segment artifacts
@@ -151,21 +161,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure rclone & install ffmpeg/PIL
-        env:
-          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+      - name: Install ffmpeg & PIL
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg rclone
+          sudo apt-get install -y -qq ffmpeg
           pip install -q numpy pillow
-          mkdir -p ~/.config/rclone
-          if printf '%s' "$GDRIVE_RCLONE_CONF" | grep -q '^\['; then
-            printf '%s\n' "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          else
-            printf '%s' "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf
-          fi
-          REMOTE=$(rclone listremotes | head -n1)
-          echo "RCLONE_REMOTE=$REMOTE" >> "$GITHUB_ENV"
 
       - name: Download all 34 verified segments
         uses: actions/download-artifact@v4
@@ -182,11 +182,23 @@ jobs:
             --work-dir work_tmp \
             --merge-only
 
-      - name: Upload Final Master MP4 & QC Sheet to Google Drive
+      - name: Optional rclone upload to Google Drive (if GDRIVE_RCLONE_CONF secret is set)
+        if: ${{ env.HAS_RCLONE == 'true' }}
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+          HAS_RCLONE: ${{ secrets.GDRIVE_RCLONE_CONF != '' }}
         run: |
-          rclone copy drive_data/AJIT_HANAMAKKANAVAR_V9_VERIFIED_16MIN_1080p60.mp4 "${RCLONE_REMOTE}Ajit_Doc_Media/" --progress
-          rclone copy drive_data/QC_CONTACT_SHEET_V9_LOCKED_16MIN.png "${RCLONE_REMOTE}Ajit_Doc_Media/"
-          rclone copy drive_data/shot_qc_report.json "${RCLONE_REMOTE}Ajit_Doc_Media/"
+          sudo apt-get install -y -qq rclone
+          mkdir -p ~/.config/rclone
+          if printf '%s' "$GDRIVE_RCLONE_CONF" | grep -q '^\['; then
+            printf '%s\n' "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          else
+            printf '%s' "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf
+          fi
+          REMOTE=$(rclone listremotes | head -n1)
+          rclone copy drive_data/AJIT_HANAMAKKANAVAR_V9_VERIFIED_16MIN_1080p60.mp4 "${REMOTE}Ajit_Doc_Media/" --progress
+          rclone copy drive_data/QC_CONTACT_SHEET_V9_LOCKED_16MIN.png "${REMOTE}Ajit_Doc_Media/"
+          rclone copy drive_data/shot_qc_report.json "${REMOTE}Ajit_Doc_Media/"
 
       - name: Upload Final Master & QC Artifacts
         uses: actions/upload-artifact@v4

@@ -1,0 +1,51 @@
+{
+  "render_pack": {
+    "v6_fixed_pack.zip": "1ILypy2qDWrYFsTk2cONP1jOMaw01UIs5",
+    "v9_cinema_plates.zip": "1bH84sxPRM9FxeEP-BD6aQiCX4PrGAj3H",
+    "v2_graphics.zip": "11PJSBDoQFN1cwFkKrPA9Jec0zqX5vRBc",
+    "v3_sfx_and_beats.zip": "1nY4tuTUUaT36IQc1atIN-fSO2qaC4nCS",
+    "devan_host_1_5.zip": "1f5BC5fyNBR3pP90_WEXFtoYVqdiHgfe9",
+    "devan_host_6_9.zip": "1JiwnwrmWuZmr8mGRn9QxzY0ha4dcwuCV",
+    "the_midnight_case.m4a": "1lIlVoY-6gm7aT-w365C6TjKDNVL2Wqxg",
+    "the_midnight_deposition.m4a": "1mV2VSqwfE1meBDNLt38pQLarNCasAA0B",
+    "a_well-timed_insult.m4a": "1bbAN7KXwwxcpB1EU91t44r6JDnRSHvPe"
+  },
+  "debates": {
+    "01_Idmh33uELZM.mp4": "1rBOxtdWRG3dTllcMhnL6VIFy4Jb9xX8D",
+    "02_ccPFE36eSGk.mp4": "1TBh7J2Xr_twZMICUR5qciNcrU1_qinRo",
+    "03_y7kZI4qPtoY.mp4": "1K-mKIdCVfFS3ls8mQfQcz__ED3im3NmP",
+    "04_d1VSlLYid8I.mp4": "1lturW8gI_hzJZu9RrWVuGI5xspoz7hkH",
+    "07_6u3rNyeIUrg.mp4": "1G7bwosBYWOA6LwfmODsxee_H2aw_IS37",
+    "08_b6vkZsHYVrw.mp4": "1Ib01RAuCnLus7850GvqyLFgfugS1cyWX",
+    "09_5vyOEOQnftY.mp4": "1R8fS83XB7Kzhzsxxf35xaspQHtxZ7Hzu",
+    "10_ryRO8iEC_n8.mp4": "1Gv26ZoavUrpRv3GC-JPJM58c1JcT3x4M",
+    "11_kTItz8c4ITU.mp4": "1c8Zx53hhP4-usRnnrJ8M8kPKFp7sLlCJ",
+    "12_MUpFy_rFE1M.mp4": "1SemD5ZcnjuYFVMoyhPGQeZjk3KAXlw0Z"
+  },
+  "v9_segments": {
+    "s01_hook_kabzaa.mp4": "1jqcRIpuOelfq0zwSghhQnffH2vSlUL6R",
+    "s02_hook_pradeep.mp4": "1dhpnXMrPZLVvivDkel6KZObmp3uxfOKL",
+    "s03_vo_01_intro.mp4": "1KNEt-oEMO9q9PuFnD79Ia9z9-K3nWD1w",
+    "s04_hook_pratap.mp4": "1nYwikB5BuODt3ZEz9A42L04bHwZetcMz",
+    "s05_vo_02_pradeep_setup.mp4": "15SFklHKpOxBG8HPkVx6LILd8cYUK-EYe",
+    "s06_deb_pradeep1.mp4": "1IE6t_wQdV3e-7PeluqkmR4Q3Hl9E_84D",
+    "s07_vo_03_pradeep_react.mp4": "1ZD4CWsGm04UV530olQFO10rB0rbfEV14",
+    "s08_deb_pradeep2.mp4": "1CB1td0QyADkyWJ05c3L9HXqrQ0joqmU1",
+    "s09_vo_04_pradeep_2025.mp4": "1Orh9idcBGXXklXaV20a2Y-fD2khfRTCb",
+    "s10_deb_pradeep_rss.mp4": "14otbOHyV556flG-5v3L_RWwfNvjHnZ3R",
+    "s11_vo_05_pratap_setup.mp4": "1ngZ8zO6OyIwGbYlVK0N0Ky8_7TudssED",
+    "s12_deb_pratap_savarkar.mp4": "1wYRJZebCgZUMBNTWLRLZJWnKwVyd8yOu",
+    "s13_vo_06_pratap_react.mp4": "16urXtMWLEPFhtzRMElWx4rciDUURrpsu",
+    "s14_deb_pratap_ganesh1.mp4": "1rrtr_dVoS2vwnzAedPHD-bO_UAkbCSiO",
+    "s15_deb_pratap_ganesh2.mp4": "12WetMMd33SV26beo4vTYGeRBaE1pPK_9",
+    "s16_vo_07_kabzaa_setup.mp4": "1uf21uvI42rQlieHTengvPlLmHMHoY9aI",
+    "s17_deb_kabzaa_1.mp4": "1DHXalSI9fYOCCGIk-iYqE_mDG7JVd10N",
+    "s18_vo_08_kabzaa_react1.mp4": "1JylPDXh8v_TDER4yo5JeUNOSLtoItPmE",
+    "s19_deb_kabzaa_2.mp4": "1d7TSJMUzMvyxEdL50F1EFHTTxBzCavqa",
+    "s20_vo_09_kabzaa_react2.mp4": "15MfSicE0tRt9nMp7cXgTRHPrXy0w0oL4",
+    "s21_deb_kabzaa_3.mp4": "165eu2v-UfzG8V2xi69xdxen2SRPdo7BV",
+    "s22_deb_kabzaa_4.mp4": "1aIEaRpgv6geWg_DmJSkQ7Mk6Ke9uYeS6",
+    "s23_vo_10_urdu_setup.mp4": "1xUrCViCYuwYIxytvd1lgNL0qJmB-E8rf",
+    "s24_deb_sharia.mp4": "13Z8sZVyDpp8QJ8Mv9LdUV1xeJoSZNsDr"
+  }
+}
