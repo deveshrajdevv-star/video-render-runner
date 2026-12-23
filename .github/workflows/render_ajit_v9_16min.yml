@@ -79,7 +79,7 @@ jobs:
               dst = Path("drive_data/v9_segments") / fname
               fid = m["v9_segments"].get(fname)
               if not force and fid:
-                  subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=False)
+                  subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=False)
                   ok = subprocess.run([
                       "python3", "ajit_v9/render_master_v9_verified_16min_1080p60.py",
                       "--verify-segment", str(dst)
@@ -116,7 +116,7 @@ jobs:
           for fname, fid in m["render_pack"].items():
               dst = Path("drive_data/render_pack") / fname
               print(f"Downloading render_pack/{fname}...")
-              subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=True)
+              subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=True)
 
           deps = subprocess.check_output([
               "python3", "ajit_v9/render_master_v9_verified_16min_1080p60.py",
@@ -126,7 +126,7 @@ jobs:
               fid = m["debates"][fname]
               dst = Path("drive_data/debates") / fname
               print(f"Downloading debates/{fname}...")
-              subprocess.run(["gdown", "--id", fid, "-O", str(dst), "--quiet"], check=True)
+              subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=True)
           PY
 
       - name: Render missing/invalid segments (${{ matrix.segs }})
