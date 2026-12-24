@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
 """
-V12.0 Law #2: Transcribe-Source-First Pipeline for Ajit Hanamakkanavar Documentary.
-Runs faster-whisper (word_timestamps=True, language='kn') on EVERY original Drive clip
-in Ajit_Doc_Media/clips_ready/debates/ BEFORE any cutting or narrator lead-in writing.
-Outputs structured sentence-boundary candidates (first_word_start - 0.150s to last_word_end + 0.250s),
-ffprobe stream metadata, and measured EBU R128 integrated loudness (LUFS).
+V12.0 Law #2: Transcribe-Source-First Pipeline (Sharded for 4-Runner Parallel GitHub Actions).
+- Single Kannada word-timestamp pass (language='kn', word_timestamps=True, vad_filter=True).
+- NO redundant 2nd English translation pass.
+- Slices strictly on complete sentence boundaries: first_word_start - 150ms to last_word_end + 250ms.
+- Measures EBU R128 integrated loudness (LUFS) per clip.
 """
+import argparse
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
-from faster_whisper import WhisperModel
+from typing import Optional
+
+DRIVE_CLIPS = [
+    ("clip01_pradeep_unedited.mp4", "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx"),
+    ("clip02_pradeep_rss_2025.mp4", "1p-vnI3xrN7e6EI0LSDMMDKcnsKvS5QY0"),
+    ("clip03_pratap_ganesh.mp4", "1foBrRBf7FVnn2UufKjn-CxN2xLtvvSHR"),
+    ("clip04_pratap_savarkar.mp4", "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V"),
+    ("clip05_kabzaa_clash.mp4", "1xgxUep6oy7JNRiYeQStCRJ664SvmZSXW"),
+    ("clip06_kabzaa_fear.mp4", "1hSMBVuIElZ2SGETsF_5HX6zz9865Bi2w"),
+    ("clip07_dharma_sankata.mp4", "1Y1IqUD30e9GbKBE3oMCraw6rtk_8LojD"),
+    ("clip08_sharia_shafi.mp4", "1TPbBnBnp93x1YxskxHXLwVQokjsm4h4k"),
+    ("clip09_urdu_sdpi.mp4", "1IF5n15Fm2jz5A2tNM0CSiVT7wzZfOte-"),
+    ("clip10_urdu_kannada.mp4", "16RH89VH2Mn4Pf4oBpY8w8CUgULSRzQJr"),
+    ("clip11_abdul_razak.mp4", "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-"),
+]
 
 
 def probe_clip(path: Path) -> dict:
@@ -34,7 +48,7 @@ def probe_clip(path: Path) -> dict:
     }
 
 
-def measure_lufs(path: Path) -> float | None:
+def measure_lufs(path: Path) -> Optional[float]:
     cmd = [
         "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json",
@@ -50,33 +64,48 @@ def measure_lufs(path: Path) -> float | None:
     return None
 
 
-def main():
-    clips_dir = Path("drive_clips")
-    out_path = Path("v12_whisper_transcripts.json")
-    mp4s = sorted(clips_dir.glob("*.mp4"))
-    print(f"Found {len(mp4s)} Drive clips to transcribe.")
+def download_shard_clips(clips_dir: Path, shard_items: list[tuple[str, str]]) -> None:
+    clips_dir.mkdir(parents=True, exist_ok=True)
+    for fname, fid in shard_items:
+        dst = clips_dir / fname
+        if dst.exists() and dst.stat().st_size > 100_000:
+            print(f"[SKIP] {fname} already present ({dst.stat().st_size} bytes)")
+            continue
+        print(f"[GDOWN] Fetching {fname} ({fid})...")
+        subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=True)
+        if not dst.exists() or dst.stat().st_size < 100_000:
+            raise RuntimeError(f"Failed to download valid clip: {fname}")
 
-    model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+
+def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, model_size: str) -> None:
+    from faster_whisper import WhisperModel
+
+    shard_items = [item for idx, item in enumerate(DRIVE_CLIPS) if idx % num_shards == shard]
+    print(f"=== Shard {shard}/{num_shards}: {[x[0] for x in shard_items]} ===")
+    download_shard_clips(clips_dir, shard_items)
+
+    model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
     results = []
 
-    for mp4 in mp4s:
-        print(f"=== Transcribing {mp4.name} ===")
+    for fname, fid in shard_items:
+        mp4 = clips_dir / fname
+        print(f"--- Transcribing {fname} (single KN word-timestamp pass) ---")
         meta = probe_clip(mp4)
         lufs = measure_lufs(mp4)
-        wav_path = Path("/tmp") / f"{mp4.stem}.wav"
+        wav_path = Path("/tmp") / f"{mp4.stem}_s{shard}.wav"
         subprocess.run(
             ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp4),
              "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path)],
             check=True,
         )
 
-        # Transcribe in Kannada (preserving exact spoken words + word timestamps)
         segments_kn, info_kn = model.transcribe(
             str(wav_path),
             language="kn",
             word_timestamps=True,
             vad_filter=True,
-            vad_parameters={"min_silence_duration_ms": 350},
+            vad_parameters={"min_silence_duration_ms": 300},
+            beam_size=1,
         )
         segs_list = []
         for seg in segments_kn:
@@ -106,32 +135,54 @@ def main():
                 "words": words,
             })
 
-        # Also get English translation for easy cross-check
-        segments_en, _ = model.transcribe(
-            str(wav_path),
-            task="translate",
-            language="kn",
-            vad_filter=True,
-            vad_parameters={"min_silence_duration_ms": 350},
-        )
-        en_list = [
-            {"start": round(s.start, 2), "end": round(s.end, 2), "text_en": s.text.strip()}
-            for s in segments_en
-        ]
-
+        wav_path.unlink(missing_ok=True)
         results.append({
-            "filename": mp4.name,
+            "filename": fname,
+            "drive_file_id": fid,
             "meta": meta,
             "measured_lufs": lufs,
             "detected_lang_prob": round(info_kn.language_probability, 3),
             "segments_kn": segs_list,
-            "translation_en": en_list,
         })
-        wav_path.unlink(missing_ok=True)
-        print(f"  -> {len(segs_list)} KN segments, LUFS={lufs}")
+        print(f"  -> {len(segs_list)} KN segments, dur={meta['duration_s']}s, LUFS={lufs}")
 
-    out_path.write_text(json.dumps({"clips": results}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({out_path.stat().st_size} bytes)")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps({"shard": shard, "clips": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Saved shard JSON: {out_file} ({out_file.stat().st_size} bytes)")
+
+
+def run_merge(shards_dir: Path, out_file: Path) -> None:
+    all_clips = []
+    for p in sorted(shards_dir.glob("shard_*.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        all_clips.extend(data.get("clips", []))
+    all_clips.sort(key=lambda c: c["filename"])
+    merged = {
+        "schema": "v12_whisper_transcripts_v1",
+        "language": "kn",
+        "sentence_padding_ms": {"pre": 150, "post": 250},
+        "total_clips": len(all_clips),
+        "clips": all_clips,
+    }
+    out_file.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Merged {len(all_clips)} clips into {out_file} ({out_file.stat().st_size} bytes)")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--num-shards", type=int, default=4)
+    ap.add_argument("--clips-dir", type=Path, default=Path("drive_clips"))
+    ap.add_argument("--out", type=Path, default=Path("v12_whisper_transcripts.json"))
+    ap.add_argument("--model", type=str, default="small")
+    ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--shards-dir", type=Path, default=Path("shards"))
+    args = ap.parse_args()
+
+    if args.merge:
+        run_merge(args.shards_dir, args.out)
+    else:
+        run_shard(args.shard, args.num_shards, args.clips_dir, args.out, args.model)
 
 
 if __name__ == "__main__":

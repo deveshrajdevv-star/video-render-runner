@@ -1,49 +1,115 @@
-name: V12.0 Ajit Transcribe Drive Source Clips
+name: V12.0 Ajit Transcribe Drive Source Clips (4-Runner Parallel)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'ajit_v12_prod/transcribe_v12_sources.py'
+      - '.github/workflows/v12_ajit_transcribe.yml'
 
 jobs:
-  transcribe_sources:
+  transcribe_shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
-      - name: Checkout V12 script
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             ajit_v12_prod
 
-      - name: Install ffmpeg, rclone & faster-whisper
+      - name: Install ffmpeg, rclone, gdown & faster-whisper
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg rclone
-          pip install -q faster-whisper
+          pip install -q faster-whisper gdown
 
-      - name: Pull all original debate clips from Drive Ajit_Doc_Media/clips_ready/debates
+      - name: Pull Drive clips (rclone if configured, else gdown fallback)
         env:
           GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
         run: |
-          mkdir -p ~/.config/rclone drive_clips
-          echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          REMOTE=$(rclone listremotes | head -n 1)
-          echo "Using remote: $REMOTE"
-          rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress
-          ls -lh drive_clips/
+          mkdir -p drive_clips
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              echo "Using rclone remote: $REMOTE"
+              rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress || true
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; script will fetch shard clips via gdown."
+          fi
 
-      - name: Run faster-whisper word-level Kannada transcription + LUFS audit
+      - name: Run faster-whisper KN word-timestamp pass (shard ${{ matrix.shard }}/4)
         run: |
-          python3 ajit_v12_prod/transcribe_v12_sources.py
+          mkdir -p shards_out
+          python3 ajit_v12_prod/transcribe_v12_sources.py \
+            --shard ${{ matrix.shard }} \
+            --num-shards 4 \
+            --clips-dir drive_clips \
+            --out "shards_out/shard_${{ matrix.shard }}.json" \
+            --model small
 
-      - name: Upload transcript JSON to Drive & GitHub Artifact
+      - name: Upload shard transcript artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v12-whisper-shard-${{ matrix.shard }}
+          path: shards_out/shard_${{ matrix.shard }}.json
+          retention-days: 2
+
+  merge_transcripts:
+    needs: transcribe_shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ajit_v12_prod
+
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone
+
+      - name: Download all 4 shard JSON artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v12-whisper-shard-*
+          path: shards
+          merge-multiple: true
+
+      - name: Merge into v12_whisper_transcripts.json
+        run: |
+          ls -lh shards/
+          python3 ajit_v12_prod/transcribe_v12_sources.py \
+            --merge \
+            --shards-dir shards \
+            --out v12_whisper_transcripts.json
+          ls -lh v12_whisper_transcripts.json
+
+      - name: Upload v12_whisper_transcripts.json to Google Drive (Ajit_Doc_Media/v12_prod)
         env:
           GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
         run: |
-          REMOTE=$(rclone listremotes | head -n 1)
-          rclone copy v12_whisper_transcripts.json "${REMOTE}Ajit_Doc_Media/v12_prod/"
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy v12_whisper_transcripts.json "${REMOTE}Ajit_Doc_Media/v12_prod/" --progress
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; transcript saved in GitHub Artifact."
+          fi
 
-      - name: Upload artifact
+      - name: Upload merged GitHub Artifact
         uses: actions/upload-artifact@v4
         with:
           name: v12-whisper-transcripts
           path: v12_whisper_transcripts.json
+          retention-days: 5
