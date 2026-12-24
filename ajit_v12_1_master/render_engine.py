@@ -481,15 +481,17 @@ def run_chunk(clips_dir: Path, out_dir: Path, time_range: str, shard: int, num_s
         print(f"  YuNet locked {b['id']} ({b['clip_file']}): box=({mx},{my},{mw},{mh}), dets={dets}")
 
     out_mp4 = out_dir / f"chunk_{shard:02d}.mp4"
+    ff_log = out_dir / f"ffmpeg_shard_{shard:02d}.log"
     ff_cmd = [
-        "ffmpeg", "-y",
+        "ffmpeg", "-y", "-nostats", "-loglevel", "warning",
         "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", "60", "-i", "pipe:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", "60",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-movflags", "+faststart", str(out_mp4),
     ]
-    ff = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    ff_log_fh = open(ff_log, "wb")
+    ff = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=ff_log_fh)
 
     renderer_url = (BASE_DIR / "scene_renderer.html").as_uri()
     exe = next((x for x in ["/usr/bin/chromium", "/usr/bin/google-chrome"] if Path(x).exists()), None)
@@ -546,8 +548,9 @@ def run_chunk(clips_dir: Path, out_dir: Path, time_range: str, shard: int, num_s
         cap.release()
     ff.stdin.close()
     rc = ff.wait()
+    ff_log_fh.close()
     if rc != 0:
-        err = ff.stderr.read().decode("utf-8", errors="replace")
+        err = ff_log.read_text(encoding="utf-8", errors="replace")
         raise RuntimeError(f"FFmpeg failed rc={rc}: {err[-500:]}")
     print(f"[Shard {shard}] DONE -> {out_mp4} ({out_mp4.stat().st_size} bytes)")
 
