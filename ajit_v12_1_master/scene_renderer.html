@@ -367,12 +367,19 @@ function buildPaperProofRedX(cfg) {
       </div>
     </div>
   `;
+  const showRedX = cfg.show_red_x !== false;
+  if (!showRedX) {
+    const svg = document.getElementById('red-x-svg');
+    if (svg) svg.style.display = 'none';
+  }
   const tl = gsap.timeline({ paused: true });
   tl.from('#dossier-sheet', { scale: 0.93, y: 40, opacity: 0, duration: 0.45, ease: 'power3.out' }, 0)
-    .from('#torn-strip', { x: -70, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 0.25)
-    .to('#x-line-1', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.75)
-    .to('#x-line-2', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.95)
-    .from('.dossier-fact', { y: 36, opacity: 0, stagger: 0.12, duration: 0.4, ease: 'power2.out' }, 0.45)
+    .from('#torn-strip', { x: -70, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 0.25);
+  if (showRedX) {
+    tl.to('#x-line-1', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.75)
+      .to('#x-line-2', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.95);
+  }
+  tl.from('.dossier-fact', { y: 36, opacity: 0, stagger: 0.12, duration: 0.4, ease: 'power2.out' }, 0.45)
     .to('#dossier-sheet', { scale: 1.045, y: -12, duration: 18.0, ease: 'none' }, 0.5);
   return tl;
 }

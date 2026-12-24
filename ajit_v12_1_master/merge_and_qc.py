@@ -21,9 +21,12 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    chunks = sorted(chunks_dir.rglob("chunk_*.mp4"))
+    chunks = sorted(chunks_dir.rglob("chunk_*.mp4"), key=lambda p: int(p.stem.split("_")[-1]))
     assert len(chunks) >= 1, f"No chunks found in {chunks_dir}"
-    print(f"Concatenating {len(chunks)} native 1080p60 chunks...")
+    expected = [f"chunk_{i:02d}.mp4" for i in range(len(chunks))]
+    actual = [c.name for c in chunks]
+    assert actual == expected, f"Chunk order mismatch! actual={actual} expected={expected}"
+    print(f"Concatenating {len(chunks)} native 1080p60 chunks in verified order: {actual[0]} .. {actual[-1]}")
 
     concat_txt = out_dir / "concat.txt"
     concat_txt.write_text("\n".join(f"file '{c.resolve()}'" for c in chunks) + "\n", encoding="utf-8")

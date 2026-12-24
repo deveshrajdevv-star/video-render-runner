@@ -284,7 +284,7 @@ def build_act1_beat_schedule(clips_dir: Path) -> Tuple[List[Dict], float]:
     })
     beats.append({
         "id": "b06_playbook_123", "start": round(v2a + 18.2, 3), "end": round(v2a + 28.5, 3),
-        "archetype": "paper_proof_red_x", "mood": "paper",
+        "archetype": "paper_proof_red_x", "mood": "paper", "show_red_x": False,
         "kicker": "STUDIO PLAYBOOK • 3-STEP FORMULA",
         "title": "ಪ್ರೈಮ್-ಟೈಮ್ ಡಿಬೇಟ್‌ನ ಮೂರು ಸ್ಪಷ್ಟ ಹಂತಗಳು",
         "claim_text": "1. ತೀಕ್ಷ್ಣ ಶೀರ್ಷಿಕೆ  →  2. ತ್ವರಿತ ತಡೆ  →  3. ವೈರಲ್ ಕ್ಲಿಪ್",
