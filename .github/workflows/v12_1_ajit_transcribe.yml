@@ -24,21 +24,27 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ffmpeg, rclone, faster-whisper
+      - name: Install ffmpeg, rclone, gdown, faster-whisper
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg rclone
-          pip install --quiet faster-whisper
+          pip install --quiet faster-whisper gdown
 
-      - name: Pull Drive debate clips via rclone
+      - name: Pull Drive debate clips (rclone if set, else gdown per shard)
         env:
           GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
         run: |
-          mkdir -p ~/.config/rclone drive_clips
-          echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          REMOTE=$(rclone listremotes | head -n 1)
-          rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress
-          ls -lh drive_clips/
+          mkdir -p drive_clips
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress || true
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; shard script will download its assigned clips via gdown."
+          fi
 
       - name: Run faster-whisper large-v3-turbo (kn, vad_filter=False, beam_size=5)
         run: |
@@ -79,12 +85,18 @@ jobs:
           name: v12_1_clip_dialogue_manifest
           path: out/clip_dialogue_manifest.json
 
-      - name: Upload manifest to Google Drive (Ajit_Doc_Media/v12_1_act1/)
+      - name: Upload manifest to Google Drive (if rclone configured)
         env:
           GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq rclone
-          mkdir -p ~/.config/rclone
-          echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          REMOTE=$(rclone listremotes | head -n 1)
-          rclone copy out/clip_dialogue_manifest.json "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy out/clip_dialogue_manifest.json "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; manifest available via GitHub Actions artifact."
+          fi

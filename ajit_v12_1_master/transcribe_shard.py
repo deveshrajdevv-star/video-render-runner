@@ -4,10 +4,37 @@ import argparse
 import json
 import os
 import subprocess
-import sys
 from pathlib import Path
 
 from faster_whisper import WhisperModel
+
+DRIVE_DEBATE_CLIPS = [
+    ("clip01_pradeep_unedited.mp4", "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx"),
+    ("clip02_pradeep_rss_2025.mp4", "1p-vnI3xrN7e6EI0LSDMMDKcnsKvS5QY0"),
+    ("clip03_pratap_ganesh.mp4", "1foBrRBf7FVnn2UufKjn-CxN2xLtvvSHR"),
+    ("clip04_pratap_savarkar.mp4", "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V"),
+    ("clip05_kabzaa_clash.mp4", "1xgxUep6oy7JNRiYeQStCRJ664SvmZSXW"),
+    ("clip06_kabzaa_fear.mp4", "1hSMBVuIElZ2SGETsF_5HX6zz9865Bi2w"),
+    ("clip07_dharma_sankata.mp4", "1Y1IqUD30e9GbKBE3oMCraw6rtk_8LojD"),
+    ("clip08_sharia_shafi.mp4", "1TPbBnBnp93x1YxskxHXLwVQokjsm4h4k"),
+    ("clip09_urdu_sdpi.mp4", "1IF5n15Fm2jz5A2tNM0CSiVT7wzZfOte-"),
+    ("clip10_urdu_kannada.mp4", "16RH89VH2Mn4Pf4oBpY8w8CUgULSRzQJr"),
+    ("clip11_abdul_razak.mp4", "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-"),
+]
+
+
+def ensure_clip(clips_dir: Path, filename: str, file_id: str) -> Path:
+    path = clips_dir / filename
+    if path.exists() and path.stat().st_size > 100_000:
+        return path
+    clips_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["gdown", "--fuzzy", f"https://drive.google.com/uc?id={file_id}", "-O", str(path)],
+        check=True,
+    )
+    if not path.exists() or path.stat().st_size < 100_000:
+        raise RuntimeError(f"Failed to download {filename} ({file_id})")
+    return path
 
 
 def ffprobe_meta(video_path: str) -> dict:
@@ -90,9 +117,9 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    clips = sorted(Path(args.clips_dir).glob("*.mp4"))
-    my_clips = [c for idx, c in enumerate(clips) if idx % args.num_shards == args.shard]
-    print(f"[Shard {args.shard}/{args.num_shards}] Total clips={len(clips)}, assigned={len(my_clips)}")
+    clips_dir = Path(args.clips_dir)
+    my_entries = [e for idx, e in enumerate(DRIVE_DEBATE_CLIPS) if idx % args.num_shards == args.shard]
+    print(f"[Shard {args.shard}/{args.num_shards}] Assigned {len(my_entries)} clips", flush=True)
 
     model = WhisperModel(
         "large-v3-turbo",
@@ -105,7 +132,8 @@ def main() -> None:
     tmp_dir = Path("/tmp/whisper_wavs")
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    for clip in my_clips:
+    for filename, file_id in my_entries:
+        clip = ensure_clip(clips_dir, filename, file_id)
         print(f"[Shard {args.shard}] Transcribing {clip.name} ...", flush=True)
         meta = ffprobe_meta(str(clip))
         wav_path = tmp_dir / f"{clip.stem}.wav"
@@ -143,6 +171,7 @@ def main() -> None:
         candidates = build_proof_candidates(segments, meta["duration"])
         results.append({
             "filename": clip.name,
+            "drive_file_id": file_id,
             "drive_path": f"Ajit_Doc_Media/clips_ready/debates/{clip.name}",
             "meta": meta,
             "detected_language": info.language,
