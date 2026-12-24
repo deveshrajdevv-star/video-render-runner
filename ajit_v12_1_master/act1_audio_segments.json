@@ -1,0 +1,99 @@
+{
+  "total_duration": 176.644,
+  "fps": 60,
+  "total_frames": 10599,
+  "segments": [
+    {
+      "type": "vo",
+      "id": "v12_1_vo1_hook",
+      "start": 0.0,
+      "end": 19.281,
+      "dur": 19.281
+    },
+    {
+      "type": "vo",
+      "id": "v12_1_vo2_setup_p1lead",
+      "start": 19.281,
+      "end": 54.742,
+      "dur": 35.461
+    },
+    {
+      "type": "proof",
+      "id": "P1",
+      "clip": "clip02_pradeep_rss_2025.mp4",
+      "clip_start": 11.75,
+      "clip_end": 18.87,
+      "badge": "PRADEEP ESHWAR • LIVE DEBATE ARCHIVE",
+      "quote": "“ಇತರ ಡೈಲಾಗ್ ಕೇಳೋಕೆ ಚಂದ ಸಾರ್... ನಾನು ಅಂದಿದ್ದೀನಾ?”",
+      "start": 54.742,
+      "end": 61.862,
+      "dur": 7.12
+    },
+    {
+      "type": "vo",
+      "id": "v12_1_vo3_math_p2lead",
+      "start": 62.062,
+      "end": 90.116,
+      "dur": 28.054
+    },
+    {
+      "type": "proof",
+      "id": "P2",
+      "clip": "clip03_pratap_ganesh.mp4",
+      "clip_start": 0.0,
+      "clip_end": 7.21,
+      "badge": "PRATAP SIMHA • LIVE DEBATE ARCHIVE",
+      "quote": "“ಕ್ಯಾಕರಾರಗಳನ್ನ ಇಡಬಾರದು ಅಂತ ವಿರೋಧಿಸಿದ್ದು, ಹಾಡನ್ನ ನಿಲ್ಲಿಸಿಲ್ಲ.”",
+      "start": 90.116,
+      "end": 97.326,
+      "dur": 7.21
+    },
+    {
+      "type": "vo",
+      "id": "v12_1_vo4_flag_p3lead",
+      "start": 97.526,
+      "end": 127.044,
+      "dur": 29.518
+    },
+    {
+      "type": "proof",
+      "id": "P3",
+      "clip": "clip06_kabzaa_fear.mp4",
+      "clip_start": 0.0,
+      "clip_end": 6.69,
+      "badge": "MEDIA AUDIT • LIVE DEBATE ARCHIVE",
+      "quote": "“ಟಿವಿ ಚಾನೆಲ್‌ಗಳಲ್ಲಿ ಆ ಕೇಸ್ ಬಗ್ಗೆ ಯಾರೂ ಚರ್ಚೆನೇ ಮಾಡ್ತಿರಲಿಲ್ಲ.”",
+      "start": 127.044,
+      "end": 133.734,
+      "dur": 6.69
+    },
+    {
+      "type": "vo",
+      "id": "v12_1_vo5_map_p4lead",
+      "start": 133.934,
+      "end": 149.804,
+      "dur": 15.87
+    },
+    {
+      "type": "proof",
+      "id": "P4",
+      "clip": "clip09_urdu_sdpi.mp4",
+      "clip_start": 9.11,
+      "clip_end": 16.31,
+      "badge": "URDU STATUS ROW • LIVE DEBATE ARCHIVE",
+      "quote": "“ಉರ್ದು ಭಾಷೆಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡಬೇಕು ಅಂತ ಎಸ್‌ಡಿಪಿಐ ಒತ್ತಾಯಿಸಿದೆ.”",
+      "start": 149.804,
+      "end": 157.004,
+      "dur": 7.2
+    },
+    {
+      "type": "vo",
+      "id": "v12_1_vo6_cliffhanger",
+      "start": 157.504,
+      "end": 176.044,
+      "dur": 18.54
+    }
+  ],
+  "sfx_cues_count": 25,
+  "distinct_cc0_sfx_used": 16
+}

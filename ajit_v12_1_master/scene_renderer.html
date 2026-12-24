@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>V12.1 Netflix Fact-Check Cinema Engine — Ajit Hanamakkanavar</title>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0B0E14;
+    font-family: "Anek Kannada", "Baloo Tamma 2", "Noto Sans Kannada", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  }
+  .layer { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  /* Subtle 35mm film grain overlay */
+  #grain {
+    pointer-events: none; opacity: 0.045; mix-blend-mode: overlay;
+    background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+    background-size: 3px 3px;
+    z-index: 95;
+  }
+
+  /* 1-Line Safe-Zone HarfBuzz Kannada Subtitle Bar (y = 88%-93%) */
+  #subtitle-wrap {
+    position: absolute; left: 96px; right: 96px; bottom: 58px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 90; pointer-events: none;
+  }
+  #speaker-badge {
+    display: none;
+    background: rgba(11, 14, 20, 0.92);
+    border: 1.5px solid #F5C542;
+    color: #F5C542;
+    font-size: 20px; font-weight: 700; letter-spacing: 0.8px;
+    padding: 4px 16px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  #subtitle-box {
+    background: rgba(11, 14, 20, 0.88);
+    border-left: 5px solid #E63946;
+    color: #FFFFFF;
+    font-size: 36px; font-weight: 700; line-height: 1.25;
+    padding: 10px 28px; border-radius: 6px;
+    max-width: 1680px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  #subtitle-box.proof-quote {
+    color: #F5C542; font-style: italic;
+    border-left-color: #F5C542;
+  }
+
+  /* Archetype 1: Devan Host Proof Wall (3-Layer Depth Compositing) */
+  .devan-bg { object-fit: cover; width: 1920px; height: 1080px; z-index: 10; }
+  .devan-mid { z-index: 20; }
+  .devan-fg { object-fit: cover; width: 1920px; height: 1080px; z-index: 30; pointer-events: none; }
+  .proof-wall-card {
+    position: absolute; width: 410px;
+    background: #F5F2EB; color: #111318;
+    border-top: 6px solid #C1121F;
+    border-radius: 6px; padding: 20px 22px;
+    box-shadow: 0 22px 48px rgba(0,0,0,0.62);
+  }
+  .proof-wall-card .tag {
+    display: inline-block; background: #C1121F; color: #FFFFFF;
+    font-size: 16px; font-weight: 800; padding: 3px 10px; border-radius: 3px;
+    letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .proof-wall-card h3 { font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .proof-wall-card p { font-size: 20px; font-weight: 600; color: #2B303A; line-height: 1.35; }
+  .proof-wall-monitor {
+    position: absolute; right: 56px; top: 96px; width: 490px;
+    background: #0B0E14; border: 2px solid #F5C542; border-radius: 8px;
+    overflow: hidden; box-shadow: 0 24px 52px rgba(0,0,0,0.7);
+  }
+  .proof-wall-monitor img { width: 100%; height: 276px; object-fit: cover; display: block; }
+  .proof-wall-monitor .mon-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 14px; background: #141923; color: #F5C542;
+    font-size: 17px; font-weight: 700; letter-spacing: 0.6px;
+  }
+
+  /* Archetype 2: Archival Paper / Crimson Twist + GSAP Red X Cross-Out */
+  .paper-canvas {
+    background: #F5F2EB;
+    background-image: radial-gradient(rgba(17,19,24,0.06) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+  .crimson-canvas {
+    background: radial-gradient(circle at 50% 42%, #9B0F1A 0%, #5B050B 72%, #2E0205 100%);
+  }
+  .dossier-sheet {
+    position: absolute; left: 170px; top: 105px; width: 1580px; height: 760px;
+    background: #F5F2EB; color: #111318;
+    border-radius: 8px; padding: 54px 66px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.58);
+    border-top: 12px solid #8B0000;
+  }
+  .dossier-kicker {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #8B0000; color: #FFFFFF;
+    font-size: 22px; font-weight: 800; padding: 7px 18px; border-radius: 4px;
+    letter-spacing: 1.2px;
+  }
+  .dossier-title {
+    margin-top: 26px; font-size: 62px; font-weight: 800; line-height: 1.18; color: #111318;
+  }
+  .torn-strip {
+    position: relative; margin-top: 30px; display: inline-block;
+    background: #FFF3B0; color: #111318;
+    border-left: 8px solid #C1121F;
+    padding: 18px 30px; font-size: 40px; font-weight: 800;
+    clip-path: polygon(0% 3%, 98% 0%, 100% 96%, 1% 100%);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  }
+  .dossier-meta-row {
+    margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .dossier-fact {
+    background: #EAE4D7; border-left: 5px solid #111318;
+    padding: 18px 22px; border-radius: 4px;
+  }
+  .dossier-fact .lbl { font-size: 18px; font-weight: 800; color: #8B0000; letter-spacing: 0.8px; }
+  .dossier-fact .val { margin-top: 6px; font-size: 30px; font-weight: 800; color: #111318; }
+  #red-x-svg {
+    position: absolute; left: -12px; top: -10px; width: calc(100% + 24px); height: calc(100% + 20px);
+    pointer-events: none; z-index: 40;
+  }
+
+  /* Archetype 3: YuNet Proof Clip Monitor + Live Audio-Driven SOUND Waveform */
+  .proof-bg { background: #0B0E14; }
+  .proof-frame-shell {
+    position: absolute; left: 110px; top: 52px; width: 1700px; height: 830px;
+    border-radius: 12px; overflow: hidden;
+    border: 2.5px solid rgba(245, 197, 66, 0.72);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.8);
+    background: #000;
+  }
+  .proof-frame-shell img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .proof-top-badge {
+    position: absolute; left: 26px; top: 24px;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(11,14,20,0.88); border: 1.5px solid #E63946;
+    color: #FFFFFF; padding: 8px 18px; border-radius: 6px;
+    font-size: 21px; font-weight: 800; letter-spacing: 0.8px;
+  }
+  .proof-dot { width: 12px; height: 12px; border-radius: 50%; background: #E63946; }
+  .proof-sound-bar {
+    position: absolute; left: 24px; right: 24px; bottom: 20px; height: 64px;
+    background: rgba(11, 14, 20, 0.90);
+    border: 1.5px solid rgba(245, 197, 66, 0.65);
+    border-radius: 999px; padding: 0 26px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .sound-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #F5C542; color: #0B0E14;
+    font-size: 19px; font-weight: 900; padding: 6px 16px; border-radius: 999px;
+    letter-spacing: 1px;
+  }
+  #waveform-canvas { width: 220px; height: 38px; display: block; }
+  .progress-track {
+    flex: 1; height: 8px; background: rgba(255,255,255,0.18);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #F5C542, #E63946); width: 35%; }
+  .proof-timer {
+    color: #FFFFFF; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 128px; text-align: right;
+  }
+
+  /* Archetype 4: Three.js 3D Esri Satellite Map + 3D Pop-Up Photo Card */
+  #three-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 10; }
+  .map-hud-header {
+    position: absolute; left: 68px; top: 52px; z-index: 30;
+    background: rgba(11, 14, 20, 0.88); border-left: 6px solid #F5C542;
+    padding: 18px 28px; border-radius: 6px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.6);
+  }
+  .map-hud-header .gps {
+    font-family: monospace; font-size: 19px; color: #F5C542; font-weight: 700; letter-spacing: 1px;
+  }
+  .map-hud-header .mtitle {
+    margin-top: 6px; font-size: 40px; font-weight: 800; color: #FFFFFF;
+  }
+  .map-popup-card {
+    position: absolute; right: 76px; top: 118px; width: 470px; z-index: 35;
+    background: #F5F2EB; color: #111318;
+    border-radius: 8px; overflow: hidden;
+    border: 3px solid #F5C542;
+    box-shadow: 0 28px 64px rgba(0,0,0,0.72);
+    transform-origin: bottom center;
+  }
+  .map-popup-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .map-popup-card .pbody { padding: 18px 22px; }
+  .map-popup-card .ploc {
+    font-size: 17px; font-weight: 800; color: #C1121F; letter-spacing: 0.9px;
+  }
+  .map-popup-card .phead { margin-top: 4px; font-size: 28px; font-weight: 800; color: #111318; }
+  .map-popup-card .psub { margin-top: 6px; font-size: 20px; font-weight: 600; color: #2B303A; }
+
+  /* Archetype 5: 2.5D Parallax AI Visual Reconstruction */
+  .parallax-stage {
+    position: absolute; inset: 0; overflow: hidden; background: #0B0E14;
+    perspective: 1400px;
+  }
+  .parallax-plane {
+    position: absolute; left: -6%; top: -6%; width: 112%; height: 112%;
+    object-fit: cover; will-change: transform;
+  }
+  .recon-stamp {
+    position: absolute; left: 68px; top: 52px; z-index: 40;
+    background: rgba(11, 14, 20, 0.86);
+    border: 1.5px solid #F5C542; color: #F5C542;
+    padding: 8px 20px; border-radius: 4px;
+    font-size: 20px; font-weight: 800; letter-spacing: 1.5px;
+  }
+  .recon-caption-card {
+    position: absolute; left: 68px; top: 120px; max-width: 720px; z-index: 40;
+    background: rgba(11, 14, 20, 0.84); border-left: 6px solid #E63946;
+    padding: 20px 28px; border-radius: 6px; color: #FFFFFF;
+  }
+  .recon-caption-card h2 { font-size: 40px; font-weight: 800; line-height: 1.2; }
+  .recon-caption-card p { margin-top: 8px; font-size: 22px; color: #E2E6EE; font-weight: 600; }
+
+  /* Archetype 6: Visual Math & Clean Integer Proof */
+  .math-stage {
+    background: radial-gradient(circle at 22% 20%, #171E2C 0%, #0B0E14 75%);
+    color: #FFFFFF; padding: 72px 96px;
+  }
+  .math-kicker {
+    display: inline-block; background: #F5C542; color: #0B0E14;
+    font-size: 20px; font-weight: 900; padding: 6px 18px; border-radius: 4px; letter-spacing: 1px;
+  }
+  .math-title { margin-top: 18px; font-size: 56px; font-weight: 800; color: #FFFFFF; }
+  .math-grid {
+    margin-top: 42px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: stretch;
+  }
+  .math-bars-card {
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(245,197,66,0.35);
+    border-radius: 10px; padding: 34px 38px; display: flex; flex-direction: column; gap: 28px;
+  }
+  .bar-row .bar-head {
+    display: flex; justify-content: space-between; font-size: 26px; font-weight: 800; margin-bottom: 10px;
+  }
+  .bar-track {
+    width: 100%; height: 34px; background: rgba(255,255,255,0.10); border-radius: 6px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 6px; width: 0%; }
+  .math-equation-card {
+    background: #F5F2EB; color: #111318; border-top: 10px solid #C1121F;
+    border-radius: 10px; padding: 36px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .eq-label { font-size: 20px; font-weight: 800; color: #C1121F; letter-spacing: 1px; }
+  .eq-big { font-size: 64px; font-weight: 900; color: #111318; line-height: 1.15; margin: 16px 0; }
+  .eq-note { font-size: 24px; font-weight: 700; color: #2B303A; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="grain" class="layer"></div>
+<div id="subtitle-wrap">
+  <div id="speaker-badge"></div>
+  <div id="subtitle-box"></div>
+</div>
+
+<script>
+// Verify real engines loaded (Anti-Cheat runtime telemetry)
+window.__V12_1_ENGINES__ = {
+  three_loaded: typeof THREE !== 'undefined' && typeof THREE.WebGLRenderer === 'function',
+  three_version: typeof THREE !== 'undefined' ? THREE.REVISION : null,
+  gsap_loaded: typeof gsap !== 'undefined' && typeof gsap.timeline === 'function',
+  gsap_version: typeof gsap !== 'undefined' ? gsap.version : null,
+};
+
+let threeRenderer = null;
+let threeScene = null;
+let threeCamera = null;
+let threeArcLine = null;
+let threeMarkers = [];
+let activeArchetype = null;
+let activeTimeline = null;
+
+function setSubtitle(text, isProof, speakerBadge) {
+  const box = document.getElementById('subtitle-box');
+  const badge = document.getElementById('speaker-badge');
+  if (!text) {
+    box.style.display = 'none';
+    badge.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  box.textContent = text;
+  if (isProof) {
+    box.classList.add('proof-quote');
+    if (speakerBadge) {
+      badge.style.display = 'inline-block';
+      badge.textContent = speakerBadge;
+    } else {
+      badge.style.display = 'none';
+    }
+  } else {
+    box.classList.remove('proof-quote');
+    badge.style.display = 'none';
+  }
+}
+
+function buildDevanHost(cfg) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <img class="layer devan-bg" src="${cfg.host_bg}" />
+    <div class="layer devan-mid">
+      <div class="proof-wall-card" id="pw-c1" style="left:58px; top:112px;">
+        <div class="tag">${cfg.cards[0].tag}</div>
+        <h3>${cfg.cards[0].title}</h3>
+        <p>${cfg.cards[0].body}</p>
+      </div>
+      <div class="proof-wall-card" id="pw-c2" style="left:58px; top:392px; border-top-color:#F5C542;">
+        <div class="tag" style="background:#111318; color:#F5C542;">${cfg.cards[1].tag}</div>
+        <h3>${cfg.cards[1].title}</h3>
+        <p>${cfg.cards[1].body}</p>
+      </div>
+      <div class="proof-wall-monitor" id="pw-mon">
+        <img src="${cfg.monitor_img}" />
+        <div class="mon-bar"><span>LIVE PROOF FEED</span><span>${cfg.monitor_label}</span></div>
+      </div>
+    </div>
+    <img class="layer devan-fg" src="${cfg.host_matte}" />
+  `;
+  const tl = gsap.timeline({ paused: true });
+  tl.from('#pw-c1', { y: 120, opacity: 0, duration: 0.55, ease: 'back.out(1.4)' }, 0.05)
+    .from('#pw-c2', { y: 140, opacity: 0, duration: 0.55, ease: 'back.out(1.4)' }, 0.25)
+    .from('#pw-mon', { x: 110, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.15)
+    .to('#pw-c1', { y: -16, x: 8, duration: 20.0, ease: 'none' }, 0.6)
+    .to('#pw-c2', { y: -22, x: 10, duration: 20.0, ease: 'none' }, 0.7)
+    .to('#pw-mon', { scale: 1.045, y: -10, duration: 20.0, ease: 'none' }, 0.6);
+  return tl;
+}
+
+function buildPaperProofRedX(cfg) {
+  const stage = document.getElementById('stage');
+  const bgCls = cfg.mood === 'crimson' ? 'crimson-canvas' : 'paper-canvas';
+  stage.innerHTML = `
+    <div class="layer ${bgCls}">
+      <div class="dossier-sheet" id="dossier-sheet">
+        <div class="dossier-kicker">${cfg.kicker}</div>
+        <div class="dossier-title" id="dossier-title">${cfg.title}</div>
+        <div class="torn-strip" id="torn-strip">
+          <span>${cfg.claim_text}</span>
+          <svg id="red-x-svg" viewBox="0 0 1000 120" preserveAspectRatio="none">
+            <line id="x-line-1" x1="18" y1="14" x2="982" y2="106" stroke="#C1121F" stroke-width="18" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100" />
+            <line id="x-line-2" x1="982" y1="14" x2="18" y2="106" stroke="#C1121F" stroke-width="18" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100" />
+          </svg>
+        </div>
+        <div class="dossier-meta-row" id="dossier-facts">
+          ${cfg.facts.map(f => `<div class="dossier-fact"><div class="lbl">${f.label}</div><div class="val">${f.value}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  const tl = gsap.timeline({ paused: true });
+  tl.from('#dossier-sheet', { scale: 0.93, y: 40, opacity: 0, duration: 0.45, ease: 'power3.out' }, 0)
+    .from('#torn-strip', { x: -70, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 0.25)
+    .to('#x-line-1', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.75)
+    .to('#x-line-2', { strokeDashoffset: 0, duration: 0.35, ease: 'power4.out' }, 0.95)
+    .from('.dossier-fact', { y: 36, opacity: 0, stagger: 0.12, duration: 0.4, ease: 'power2.out' }, 0.45)
+    .to('#dossier-sheet', { scale: 1.045, y: -12, duration: 18.0, ease: 'none' }, 0.5);
+  return tl;
+}
+
+function buildYuNetProofClip(cfg) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <div class="layer proof-bg">
+      <div class="proof-frame-shell" id="proof-shell">
+        <img id="proof-frame-img" src="${cfg.frame_img}" />
+        <div class="proof-top-badge"><span class="proof-dot"></span><span>${cfg.badge_text}</span></div>
+        <div class="proof-sound-bar">
+          <div class="sound-pill">● SOUND</div>
+          <canvas id="waveform-canvas" width="220" height="38"></canvas>
+          <div class="progress-track"><div class="progress-fill" id="proof-prog"></div></div>
+          <div class="proof-timer" id="proof-timer">0:00 / 0:07</div>
+        </div>
+      </div>
+    </div>
+  `;
+  const tl = gsap.timeline({ paused: true });
+  tl.from('#proof-shell', { scale: 0.96, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0);
+  return tl;
+}
+
+function drawLiveWaveform(envelope, localTimeSec, totalDur) {
+  const canvas = document.getElementById('waveform-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const bars = 24;
+  const idx = Math.floor(localTimeSec * 60);
+  const bw = 5, gap = 4;
+  for (let i = 0; i < bars; i++) {
+    const sampleIdx = Math.max(0, Math.min((envelope.length || 1) - 1, idx - Math.floor(bars / 2) + i));
+    const amp = envelope.length ? envelope[sampleIdx] : 0.25;
+    const h = Math.max(5, Math.min(H - 4, Math.round(amp * (H - 4))));
+    const x = i * (bw + gap) + 4;
+    const y = Math.round((H - h) / 2);
+    ctx.fillStyle = i === Math.floor(bars / 2) ? '#E63946' : '#F5C542';
+    ctx.fillRect(x, y, bw, h);
+  }
+  const prog = document.getElementById('proof-prog');
+  if (prog) {
+    const pct = Math.max(0, Math.min(100, (localTimeSec / Math.max(0.1, totalDur)) * 100));
+    prog.style.width = pct.toFixed(1) + '%';
+  }
+  const timer = document.getElementById('proof-timer');
+  if (timer) {
+    const fmt = (s) => {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+    };
+    timer.textContent = `${fmt(localTimeSec)} / ${fmt(totalDur)}`;
+  }
+}
+
+function buildThreeJsMap(cfg) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <canvas id="three-canvas" width="1920" height="1080"></canvas>
+    <div class="map-hud-header" id="map-hud">
+      <div class="gps">${cfg.gps_text}</div>
+      <div class="mtitle">${cfg.map_title}</div>
+    </div>
+    <div class="map-popup-card" id="map-popup">
+      <img src="${cfg.popup_img}" />
+      <div class="pbody">
+        <div class="ploc">${cfg.popup_loc}</div>
+        <div class="phead">${cfg.popup_title}</div>
+        <div class="psub">${cfg.popup_sub}</div>
+      </div>
+    </div>
+  `;
+  const canvas = document.getElementById('three-canvas');
+  threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  threeRenderer.setSize(1920, 1080, false);
+  threeRenderer.setClearColor(0x0B0E14, 1);
+
+  threeScene = new THREE.Scene();
+  threeScene.fog = new THREE.FogExp2(0x0B0E14, 0.045);
+
+  threeCamera = new THREE.PerspectiveCamera(42, 1920 / 1080, 0.1, 100);
+  threeCamera.position.set(0.0, 6.4, 8.2);
+  threeCamera.lookAt(0, 0, 0);
+
+  const amb = new THREE.AmbientLight(0xffffff, 1.05);
+  threeScene.add(amb);
+  const dir = new THREE.DirectionalLight(0xf5c542, 0.95);
+  dir.position.set(5, 10, 6);
+  threeScene.add(dir);
+
+  // Real Esri Satellite plane tilted in 3D WebGL via synchronous RGBA DataTexture (zero decode hang)
+  const binStr = atob(cfg.esri_rgba_b64);
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+  const satTex = new THREE.DataTexture(bytes, cfg.esri_w || 512, cfg.esri_h || 512, THREE.RGBAFormat);
+  satTex.flipY = true;
+  satTex.minFilter = THREE.LinearFilter;
+  satTex.magFilter = THREE.LinearFilter;
+  satTex.needsUpdate = true;
+  const planeGeo = new THREE.PlaneGeometry(14, 14, 32, 32);
+  const planeMat = new THREE.MeshBasicMaterial({ map: satTex });
+  const planeMesh = new THREE.Mesh(planeGeo, planeMat);
+  planeMesh.rotation.x = -Math.PI / 2;
+  threeScene.add(planeMesh);
+
+  // Subtle forensic grid lines over satellite terrain
+  const grid = new THREE.GridHelper(14, 14, 0xF5C542, 0x263248);
+  grid.position.y = 0.02;
+  grid.material.opacity = 0.35;
+  grid.material.transparent = true;
+  threeScene.add(grid);
+
+  // Glowing 3D Bezier Arc connecting Bengaluru -> Mysuru / Chikkaballapur
+  const curve = new THREE.CubicBezierCurve3(
+    new THREE.Vector3(-2.6, 0.12, 1.4),
+    new THREE.Vector3(-1.0, 2.9, 0.4),
+    new THREE.Vector3(1.1, 2.7, -0.8),
+    new THREE.Vector3(2.4, 0.12, -1.6)
+  );
+  const tubeGeo = new THREE.TubeGeometry(curve, 64, 0.065, 12, false);
+  const tubeMat = new THREE.MeshBasicMaterial({ color: 0xF5C542 });
+  threeArcLine = new THREE.Mesh(tubeGeo, tubeMat);
+  threeScene.add(threeArcLine);
+
+  // City Pin Beacons
+  const pinMat = new THREE.MeshBasicMaterial({ color: 0xE63946 });
+  [new THREE.Vector3(-2.6, 0.2, 1.4), new THREE.Vector3(2.4, 0.2, -1.6)].forEach(pos => {
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.04, 0.7, 16), pinMat);
+    pin.position.copy(pos);
+    threeScene.add(pin);
+    threeMarkers.push(pin);
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.from('#map-hud', { x: -60, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.05)
+    .from('#map-popup', { y: 90, scale: 0.88, opacity: 0, duration: 0.65, ease: 'back.out(1.3)' }, 0.35);
+  return tl;
+}
+
+function updateThreeJsCamera(localTimeSec) {
+  if (!threeRenderer || !threeScene || !threeCamera) return;
+  const angle = localTimeSec * 0.14;
+  threeCamera.position.x = Math.sin(angle) * 2.2;
+  threeCamera.position.y = 6.2 - Math.min(1.1, localTimeSec * 0.18);
+  threeCamera.position.z = 8.0 - Math.min(1.4, localTimeSec * 0.22);
+  threeCamera.lookAt(0.2, 0.3, -0.2);
+  threeRenderer.render(threeScene, threeCamera);
+}
+
+function buildParallax25D(cfg) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <div class="parallax-stage">
+      <img class="parallax-plane" id="p-bg" src="${cfg.layer0_bg}" style="z-index:10;" />
+      <img class="parallax-plane" id="p-mid" src="${cfg.layer1_mid}" style="z-index:20;" />
+      <img class="parallax-plane" id="p-fg" src="${cfg.layer2_fg}" style="z-index:30;" />
+      <div class="recon-stamp">VISUAL RECONSTRUCTION • 2.5D PARALLAX</div>
+      <div class="recon-caption-card" id="recon-card">
+        <h2>${cfg.title}</h2>
+        <p>${cfg.card_subtitle || ''}</p>
+      </div>
+    </div>
+  `;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('#p-bg',  { x: -24, y: 0, scale: 1.03 }, { x: 24, y: -10, scale: 1.08, duration: 14.0, ease: 'none' }, 0)
+    .fromTo('#p-mid', { x: -48, y: 4, scale: 1.05 }, { x: 52, y: -18, scale: 1.12, duration: 14.0, ease: 'none' }, 0)
+    .fromTo('#p-fg',  { x: -78, y: 8, scale: 1.07 }, { x: 82, y: -24, scale: 1.18, duration: 14.0, ease: 'none' }, 0)
+    .from('#recon-card', { y: 40, opacity: 0, duration: 0.55, ease: 'power3.out' }, 0.15);
+  return tl;
+}
+
+function buildVisualMath(cfg) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <div class="layer math-stage">
+      <div class="math-kicker">${cfg.kicker}</div>
+      <div class="math-title">${cfg.title}</div>
+      <div class="math-grid">
+        <div class="math-bars-card">
+          ${cfg.bars.map((b, i) => `
+            <div class="bar-row">
+              <div class="bar-head"><span>${b.label}</span><span style="color:${b.color};">${b.display_value}</span></div>
+              <div class="bar-track"><div class="bar-fill" id="bar-${i}" style="background:${b.color};" data-pct="${b.pct}"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="math-equation-card" id="eq-card">
+          <div class="eq-label">${cfg.eq_label}</div>
+          <div class="eq-big">${cfg.eq_big}</div>
+          <div class="eq-note">${cfg.eq_note}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  const tl = gsap.timeline({ paused: true });
+  cfg.bars.forEach((b, i) => {
+    tl.to(`#bar-${i}`, { width: `${b.pct}%`, duration: 0.85, ease: 'power3.out' }, 0.15 + i * 0.18);
+  });
+  tl.from('#eq-card', { y: 50, opacity: 0, duration: 0.55, ease: 'back.out(1.3)' }, 0.35)
+    .to('.math-grid', { scale: 1.035, y: -12, duration: 18.0, ease: 'none' }, 0.8);
+  return tl;
+}
+
+window.renderBeatFrame = async function(cfg, localTimeSec) {
+  const key = cfg.id + ':' + cfg.archetype;
+  if (activeArchetype !== key) {
+    activeArchetype = key;
+    if (cfg.archetype === 'devan_host_proof_wall') activeTimeline = buildDevanHost(cfg);
+    else if (cfg.archetype === 'paper_proof_red_x') activeTimeline = buildPaperProofRedX(cfg);
+    else if (cfg.archetype === 'yunet_proof_clip') activeTimeline = buildYuNetProofClip(cfg);
+    else if (cfg.archetype === 'threejs_3d_map') activeTimeline = buildThreeJsMap(cfg);
+    else if (cfg.archetype === 'parallax_25d_recon') activeTimeline = buildParallax25D(cfg);
+    else if (cfg.archetype === 'visual_math') activeTimeline = buildVisualMath(cfg);
+    // Wait for images to decode
+    const imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })));
+  }
+
+  if (cfg.archetype === 'yunet_proof_clip') {
+    const imgEl = document.getElementById('proof-frame-img');
+    if (imgEl && cfg.frame_img) imgEl.src = cfg.frame_img;
+    drawLiveWaveform(cfg.waveform_envelope || [], localTimeSec, cfg.clip_duration || 7.12);
+  }
+  if (activeTimeline) {
+    activeTimeline.time(localTimeSec, false);
+  }
+  if (cfg.archetype === 'threejs_3d_map') {
+    updateThreeJsCamera(localTimeSec);
+  }
+  setSubtitle(cfg.subtitle || '', Boolean(cfg.is_proof_quote), cfg.speaker_badge || '');
+  return window.__V12_1_ENGINES__;
+};
+</script>
+</body>
+</html>

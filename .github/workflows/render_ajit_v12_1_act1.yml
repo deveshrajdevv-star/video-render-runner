@@ -1,0 +1,111 @@
+name: V12.1 Ajit Hanamakkanavar Act 1 Parallel Render (16 Runners)
+
+on:
+  workflow_dispatch:
+    inputs:
+      time_range:
+        description: 'Time range slice (exact unified engine parity)'
+        required: false
+        default: '0:00-full'
+  push:
+    paths:
+      - 'ajit_v12_1_master/**'
+      - '.github/workflows/render_ajit_v12_1_act1.yml'
+
+jobs:
+  build_breaker_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify V12.1 Anti-Cheat Assets & Workflow Triggers
+        run: |
+          test -f ajit_v12_1_master/v12_1_build_breaker.py
+          test -f ajit_v12_1_master/vendor/three.min.js
+          test -f ajit_v12_1_master/vendor/gsap.min.js
+          test -f ajit_v12_1_master/assets/face_detection_yunet_2023mar.onnx
+          test -f ajit_v12_1_master/assets/audio/lyria_35_score_act1.m4a
+          test -f ajit_v12_1_master/assets/audio/act1_master_audio.m4a
+          ! grep -rnE "\b(edge_tts|edge-tts|gTTS|pyttsx3)\b" ajit_v12_1_master/render_engine.py ajit_v12_1_master/merge_and_qc.py
+          echo "Build-Breaker pre-flight PASS!"
+
+  render_chunks:
+    needs: build_breaker_gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install native 60fps render stack & Kannada fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-knda
+          pip install --quiet playwright opencv-python-headless numpy pillow gdown
+          playwright install chromium
+      - name: Render native 1080p60 chunk shard ${{ matrix.shard }}
+        run: |
+          python3 -u ajit_v12_1_master/render_engine.py \
+            --mode chunk \
+            --range "${{ github.event.inputs.time_range || '0:00-full' }}" \
+            --shard ${{ matrix.shard }} \
+            --num-shards 16 \
+            --clips-dir drive_clips \
+            --out-dir out_chunks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12_1_chunk_${{ matrix.shard }}
+          path: out_chunks/chunk_*.mp4
+
+  merge_qc_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg, rclone, OpenCV & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          pip install --quiet opencv-python-headless numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v12_1_chunk_*
+          path: chunks_in
+      - name: Merge 16 chunks, mux mastered audio (-14.00 LUFS) & run Gate 4 QC
+        run: |
+          python3 -u ajit_v12_1_master/merge_and_qc.py \
+            --chunks-dir chunks_in \
+            --audio ajit_v12_1_master/assets/audio/act1_master_audio.m4a \
+            --out-dir out_master
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12_1_act1_master_bundle
+          path: |
+            out_master/AJIT_HANAMAKKANAVAR_V12_1_ACT1_1080p60.mp4
+            out_master/AJIT_V12_1_ACT1_16FRAME_CONTACT_SHEET.png
+            out_master/v12_1_act1_qc_report.json
+      - name: Upload to Google Drive (Ajit_Doc_Media/v12_1_act1/) if rclone configured
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy out_master/AJIT_HANAMAKKANAVAR_V12_1_ACT1_1080p60.mp4 "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
+              rclone copy out_master/AJIT_V12_1_ACT1_16FRAME_CONTACT_SHEET.png "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
+              rclone copy out_master/v12_1_act1_qc_report.json "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; artifacts uploaded to GitHub Actions."
+          fi
