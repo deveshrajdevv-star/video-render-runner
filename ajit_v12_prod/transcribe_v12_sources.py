@@ -3,6 +3,7 @@
 V12.0 Law #2: Transcribe-Source-First Pipeline (Sharded for 4-Runner Parallel GitHub Actions).
 - Single Kannada word-timestamp pass (language='kn', word_timestamps=True, vad_filter=True).
 - NO redundant 2nd English translation pass.
+- Reads 16kHz mono PCM WAV directly via stdlib wave -> numpy float32 to bypass PyAV API breakage.
 - Slices strictly on complete sentence boundaries: first_word_start - 150ms to last_word_end + 250ms.
 - Measures EBU R128 integrated loudness (LUFS) per clip.
 """
@@ -10,6 +11,7 @@ import argparse
 import json
 import re
 import subprocess
+import wave
 from pathlib import Path
 from typing import Optional
 
@@ -26,6 +28,14 @@ DRIVE_CLIPS = [
     ("clip10_urdu_kannada.mp4", "16RH89VH2Mn4Pf4oBpY8w8CUgULSRzQJr"),
     ("clip11_abdul_razak.mp4", "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-"),
 ]
+
+
+def load_wav_float32(wav_path: Path):
+    import numpy as np
+    with wave.open(str(wav_path), "rb") as wf:
+        assert wf.getnchannels() == 1 and wf.getsampwidth() == 2
+        frames = wf.readframes(wf.getnframes())
+    return np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
 
 
 def probe_clip(path: Path) -> dict:
@@ -98,9 +108,10 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
              "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path)],
             check=True,
         )
+        audio = load_wav_float32(wav_path)
 
         segments_kn, info_kn = model.transcribe(
-            str(wav_path),
+            audio,
             language="kn",
             word_timestamps=True,
             vad_filter=True,
