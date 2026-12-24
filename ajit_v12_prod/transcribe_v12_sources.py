@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 V12.0 Law #2: Transcribe-Source-First Pipeline (Sharded for 4-Runner Parallel GitHub Actions).
-- Single Kannada word-timestamp pass (language='kn', word_timestamps=True, vad_filter=True).
-- NO redundant 2nd English translation pass.
-- Reads 16kHz mono PCM WAV directly via stdlib wave -> numpy float32 to bypass PyAV API breakage.
+- Single Kannada word-timestamp pass using large-v3-turbo (fallback: medium) with vad_filter=False, beam_size=5.
+- Pre-cleans noisy TV studio audio with light bandpass + afftdn before ASR.
+- Reads 16kHz mono PCM WAV via stdlib wave -> numpy float32 (PyAV-free).
 - Slices strictly on complete sentence boundaries: first_word_start - 150ms to last_word_end + 250ms.
 - Measures EBU R128 integrated loudness (LUFS) per clip.
 """
@@ -87,25 +87,37 @@ def download_shard_clips(clips_dir: Path, shard_items: list[tuple[str, str]]) ->
             raise RuntimeError(f"Failed to download valid clip: {fname}")
 
 
-def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, model_size: str) -> None:
+def load_whisper_model(model_size: str):
     from faster_whisper import WhisperModel
+    for cand in [model_size, "large-v3-turbo", "turbo", "medium"]:
+        try:
+            print(f"[ASR] Loading faster-whisper model: {cand}")
+            return WhisperModel(cand, device="cpu", compute_type="int8", cpu_threads=4), cand
+        except Exception as e:
+            print(f"[ASR] Model {cand} unavailable ({e}), trying fallback...")
+    raise RuntimeError("No faster-whisper model could be loaded")
 
+
+def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, model_size: str) -> None:
     shard_items = [item for idx, item in enumerate(DRIVE_CLIPS) if idx % num_shards == shard]
     print(f"=== Shard {shard}/{num_shards}: {[x[0] for x in shard_items]} ===")
     download_shard_clips(clips_dir, shard_items)
 
-    model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
+    model, used_model = load_whisper_model(model_size)
     results = []
 
     for fname, fid in shard_items:
         mp4 = clips_dir / fname
-        print(f"--- Transcribing {fname} (single KN word-timestamp pass) ---")
+        print(f"--- Transcribing {fname} with {used_model} (vad_filter=False, beam_size=5) ---")
         meta = probe_clip(mp4)
         lufs = measure_lufs(mp4)
         wav_path = Path("/tmp") / f"{mp4.stem}_s{shard}.wav"
         subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp4),
-             "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path)],
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp4),
+                "-af", "highpass=f=80,lowpass=f=7500,afftdn=nf=-25,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path),
+            ],
             check=True,
         )
         audio = load_wav_float32(wav_path)
@@ -114,12 +126,16 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
             audio,
             language="kn",
             word_timestamps=True,
-            vad_filter=True,
-            vad_parameters={"min_silence_duration_ms": 300},
-            beam_size=1,
+            vad_filter=False,
+            beam_size=5,
+            condition_on_previous_text=False,
+            no_speech_threshold=0.75,
         )
         segs_list = []
         for seg in segments_kn:
+            text = seg.text.strip()
+            if not text:
+                continue
             words = [
                 {
                     "word": w.word.strip(),
@@ -128,6 +144,7 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
                     "prob": round(w.probability, 3),
                 }
                 for w in (seg.words or [])
+                if w.word.strip()
             ]
             first_start = words[0]["start"] if words else round(seg.start, 3)
             last_end = words[-1]["end"] if words else round(seg.end, 3)
@@ -135,7 +152,7 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
             pad_end = round(min(meta["duration_s"], last_end + 0.250), 3)
             segs_list.append({
                 "id": seg.id,
-                "text_kn": seg.text.strip(),
+                "text_kn": text,
                 "start": round(seg.start, 3),
                 "end": round(seg.end, 3),
                 "first_word_start": first_start,
@@ -150,6 +167,7 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
         results.append({
             "filename": fname,
             "drive_file_id": fid,
+            "asr_model": used_model,
             "meta": meta,
             "measured_lufs": lufs,
             "detected_lang_prob": round(info_kn.language_probability, 3),
@@ -158,19 +176,23 @@ def run_shard(shard: int, num_shards: int, clips_dir: Path, out_file: Path, mode
         print(f"  -> {len(segs_list)} KN segments, dur={meta['duration_s']}s, LUFS={lufs}")
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps({"shard": shard, "clips": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_file.write_text(json.dumps({"shard": shard, "model": used_model, "clips": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved shard JSON: {out_file} ({out_file.stat().st_size} bytes)")
 
 
 def run_merge(shards_dir: Path, out_file: Path) -> None:
     all_clips = []
+    models = set()
     for p in sorted(shards_dir.glob("shard_*.json")):
         data = json.loads(p.read_text(encoding="utf-8"))
+        if data.get("model"):
+            models.add(data["model"])
         all_clips.extend(data.get("clips", []))
     all_clips.sort(key=lambda c: c["filename"])
     merged = {
-        "schema": "v12_whisper_transcripts_v1",
+        "schema": "v12_whisper_transcripts_v2_turbo",
         "language": "kn",
+        "asr_models": sorted(models),
         "sentence_padding_ms": {"pre": 150, "post": 250},
         "total_clips": len(all_clips),
         "clips": all_clips,
@@ -185,7 +207,7 @@ def main() -> None:
     ap.add_argument("--num-shards", type=int, default=4)
     ap.add_argument("--clips-dir", type=Path, default=Path("drive_clips"))
     ap.add_argument("--out", type=Path, default=Path("v12_whisper_transcripts.json"))
-    ap.add_argument("--model", type=str, default="small")
+    ap.add_argument("--model", type=str, default="large-v3-turbo")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--shards-dir", type=Path, default=Path("shards"))
     args = ap.parse_args()

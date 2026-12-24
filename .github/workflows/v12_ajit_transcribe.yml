@@ -10,7 +10,7 @@ on:
 jobs:
   transcribe_shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,7 @@ jobs:
             echo "GDRIVE_RCLONE_CONF not set; script will fetch shard clips via gdown."
           fi
 
-      - name: Run faster-whisper KN word-timestamp pass (shard ${{ matrix.shard }}/4)
+      - name: Run faster-whisper large-v3-turbo KN word-timestamp pass (shard ${{ matrix.shard }}/4)
         run: |
           mkdir -p shards_out
           python3 ajit_v12_prod/transcribe_v12_sources.py \
@@ -52,7 +52,7 @@ jobs:
             --num-shards 4 \
             --clips-dir drive_clips \
             --out "shards_out/shard_${{ matrix.shard }}.json" \
-            --model small
+            --model large-v3-turbo
 
       - name: Upload shard transcript artifact
         uses: actions/upload-artifact@v4
