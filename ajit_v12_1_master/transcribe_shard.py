@@ -29,7 +29,7 @@ def ensure_clip(clips_dir: Path, filename: str, file_id: str) -> Path:
         return path
     clips_dir.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["gdown", "--fuzzy", f"https://drive.google.com/uc?id={file_id}", "-O", str(path)],
+        ["gdown", file_id, "-O", str(path)],
         check=True,
     )
     if not path.exists() or path.stat().st_size < 100_000:
