@@ -167,7 +167,7 @@ def render_chunk(timeline_path: Path, clips_dir: Path, range_str: str, chunk: in
                 "reveal_points": beat.get("reveal_points", []),
                 "equation": beat.get("equation", ""),
                 "sub_metric": beat.get("sub_metric", ""),
-                "bar_pct": 19 if "19%" in beat.get("equation", "") else 72,
+                "bar_pct": beat.get("bar_pct", 19 if "19%" in beat.get("equation", "") else 72),
                 "from_label": beat.get("from_label", ""),
                 "to_label": beat.get("to_label", ""),
                 "gps": beat.get("gps", ""),

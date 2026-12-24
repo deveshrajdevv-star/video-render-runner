@@ -1,5 +1,5 @@
 {
-  "schema": "v12_unified_timeline_v1",
+  "schema": "v12_unified_timeline_v2_autofix",
   "title_kn": "ಅಜಿತ್ ಹನುಮಕ್ಕನವರ — ಫ್ಯಾಕ್ಟ್-ಚೆಕ್ ತನಿಖಾ ಡಾಕ್ಯುಮೆಂಟರಿ",
   "fps": 60,
   "width": 1920,
@@ -68,7 +68,8 @@
       "headline_kn": "ಆಡಿಯೋ ವಾಲ್ಯೂಮ್ ವ್ಯತ್ಯಾಸ",
       "subtitle_kn": "ಕೆಲವು ಚರ್ಚೆಗಳಲ್ಲಿ ಸೌಂಡ್ 12.4 dB ಜಾಸ್ತಿ!",
       "equation": "18.4 dB − 6.0 dB = 12.4 dB",
-      "sub_metric": "ಡಿಬೇಟ್ ವಾಲ್ಯೂಮ್ ಅಂತರ"
+      "sub_metric": "ಡಿಬೇಟ್ ವಾಲ್ಯೂಮ್ ಅಂತರ",
+      "bar_pct": 67
     },
     {
       "beat_id": "b005",
@@ -117,7 +118,7 @@
       "headline_kn": "",
       "subtitle_kn": "ಇದನ್ನ ಸುಮ್ಮನೆ ಆರೋಪ ಅನ್ಬೇಡಿ, ಸಾಕ್ಷಿ ನೋಡಿ.",
       "host_png": "04_surprise.png",
-      "wall_clip": "clip09_urdu_sdpi.mp4",
+      "wall_clip": "clip08_sharia_shafi.mp4",
       "wall_card_kn": "11 ಡಿಬೇಟ್‌ಗಳ ಫೊರೆನ್ಸಿಕ್ ಆಡಿಟ್"
     },
     {
@@ -146,7 +147,7 @@
       "duration_s": 1.6,
       "mood": "obsidian",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip09_urdu_sdpi.mp4@06.0",
+      "unique_asset_key": "clip09_urdu_sdpi.mp4@15.0",
       "motion_spec": "gsap_push_1.07",
       "badge": "STUDIO ARCHIVE • 04",
       "headline_kn": "ಉರ್ದು ಸ್ಥಾನಮಾನ ಡಿಬೇಟ್",
@@ -166,7 +167,8 @@
       "headline_kn": "ಫ್ಯಾಕ್ಟ್-ಚೆಕ್ ವ್ಯಾಪ್ತಿ",
       "subtitle_kn": "11 ಅಧಿಕೃತ ಡಿಬೇಟ್ ಕ್ಲಿಪ್‌ಗಳನ್ನ ಫ್ರೇಮ್-ಬೈ-ಫ್ರೇಮ್ ನೋಡಿದ್ವಿ.",
       "equation": "11 ಕ್ಲಿಪ್ × 60 fps = 100% ಸಾಕ್ಷಿ",
-      "sub_metric": "ಅಧಿಕೃತ ಪ್ರಸಾರ ದಾಖಲೆ"
+      "sub_metric": "ಅಧಿಕೃತ ಪ್ರಸಾರ ದಾಖಲೆ",
+      "bar_pct": 100
     },
     {
       "beat_id": "b011",
@@ -176,10 +178,10 @@
       "duration_s": 1.6,
       "mood": "paper",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip11_abdul_razak.mp4@04.0",
+      "unique_asset_key": "clip08_sharia_shafi.mp4@03.0",
       "motion_spec": "gsap_pan_right_parallax",
       "badge": "STUDIO ARCHIVE • 05",
-      "headline_kn": "ಕಲಬುರಗಿ ಶಾಲಾ ವಿವಾದ",
+      "headline_kn": "5-ಪ್ಯಾನೆಲ್ ಸ್ಟುಡಿಯೋ ಕ್ಲ್ಯಾಶ್",
       "subtitle_kn": "ಸುದ್ದಿಯ ಹಿಂದೆ ಇರೋ ಅಸಲಿ ದಾಖಲೆ ಏನು?"
     },
     {
@@ -244,7 +246,7 @@
       "duration_s": 1.7,
       "mood": "obsidian",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip02_pradeep_rss_2025.mp4@14.0",
+      "unique_asset_key": "clip02_pradeep_rss_2025.mp4@18.0",
       "motion_spec": "gsap_push_1.06",
       "badge": "BROADCAST RECORD • 06",
       "headline_kn": "ಪ್ರೈಮ್-ಟೈಮ್ ಹವಾ",
@@ -284,7 +286,8 @@
       "headline_kn": "ರಾಜ್ಯ ಬಜೆಟ್ vs ಬೇಡಿಕೆ",
       "subtitle_kn": "₹58,000 ಕೋಟಿ ಬೇಡಿಕೆ ಅಂದ್ರೆ ರಾಜ್ಯ ಬಜೆಟ್‌ನ 19%!",
       "equation": "₹58,000 ಕೋಟಿ ÷ ₹3,10,000 ಕೋಟಿ = 19%",
-      "sub_metric": "ಕರ್ನಾಟಕ ಬಜೆಟ್ ಪಾಲು"
+      "sub_metric": "ಕರ್ನಾಟಕ ಬಜೆಟ್ ಪಾಲು",
+      "bar_pct": 19
     },
     {
       "beat_id": "b018",
@@ -314,7 +317,7 @@
       "headline_kn": "",
       "subtitle_kn": "ಆದರೆ ಆ ಅಂಕಿ-ಅಂಶ ಮತ್ತು ಟೋನ್ ನಿಜವಾಗ್ಲೂ ಸಮಾನವಾಗಿದೆಯಾ?",
       "host_png": "07_tense_concern.png",
-      "wall_clip": "clip07_dharma_sankata.mp4",
+      "wall_clip": "clip04_pratap_savarkar.mp4",
       "wall_card_kn": "ಆದರೆ ಫ್ಯಾಕ್ಟ್-ಚೆಕ್ ಏನು ಹೇಳುತ್ತೆ?"
     },
     {
@@ -400,7 +403,8 @@
       "headline_kn": "ಕ್ಲಿಪ್ #1: ಬಜೆಟ್ ಅಂಕಿ-ಅಂಶ",
       "subtitle_kn": "58 ಸಾವಿರ ಕೋಟಿ ಮತ್ತು 3 ಲಕ್ಷ 10 ಸಾವಿರ ಕೋಟಿ ಬಜೆಟ್ ಲೆಕ್ಕ.",
       "equation": "₹58,000 ಕೋಟಿ vs ₹3,10,000 ಕೋಟಿ",
-      "sub_metric": "ನೇರ ಸಂಖ್ಯೆಗಳ ಹೋಲಿಕೆ"
+      "sub_metric": "ನೇರ ಸಂಖ್ಯೆಗಳ ಹೋಲಿಕೆ",
+      "bar_pct": 19
     },
     {
       "beat_id": "b025",
@@ -485,7 +489,8 @@
       "headline_kn": "ಬಜೆಟ್ ಅನುಪಾತದ ಲೆಕ್ಕ",
       "subtitle_kn": "ಗಮನಿಸಿದ್ರಾ? ಇಲ್ಲಿ ನೇರ ಅಂಕಿ-ಅಂಶಗಳ ಮೇಲೆ ತಕ್ಷಣ ಕ್ರಾಸ್ ಪ್ರಶ್ನೆ!",
       "equation": "58,000 ÷ 3,10,000 = 19%",
-      "sub_metric": "ಒಟ್ಟು ರಾಜ್ಯ ಬಜೆಟ್‌ನ 5ನೇ 1 ಭಾಗ"
+      "sub_metric": "ಒಟ್ಟು ರಾಜ್ಯ ಬಜೆಟ್‌ನ 5ನೇ 1 ಭಾಗ",
+      "bar_pct": 19
     },
     {
       "beat_id": "b030",
@@ -587,7 +592,8 @@
       "headline_kn": "ಉಲ್ಲೇಖಿಸಿದ ಇಸವಿಗಳು",
       "subtitle_kn": "ಗಾಂಧೀಜಿ, ಸಾವರ್ಕರ್, ನೆಹರು ಇಸವಿಗಳನ್ನ ನಿರಂತರವಾಗಿ ಹೇಳ್ತಾರೆ.",
       "equation": "1869 → 1883 → 1889",
-      "sub_metric": "ಗಾಂಧೀಜಿ • ಸಾವರ್ಕರ್ • ನೆಹರು"
+      "sub_metric": "ಗಾಂಧೀಜಿ • ಸಾವರ್ಕರ್ • ನೆಹರು",
+      "bar_pct": 100
     },
     {
       "beat_id": "b036",
@@ -620,12 +626,12 @@
       "motion_spec": "gsap_123_cascade",
       "badge": "90s OPEN LOOP",
       "headline_kn": "90 ಸೆಕೆಂಡ್ ಓಪನ್ ಲೂಪ್!",
-      "subtitle_kn": "ಇದು ಬರೀ ಟ್ರೈಲರ್! ಮುಂದಿನ ಕ್ಲಿಪ್‌ನಲ್ಲಿ ಪ್ರಶ್ನೆಯ ತಂತ್ರವೇ ಬಯಲಾಗುತ್ತೆ.",
+      "subtitle_kn": "ಇದು ಬರೀ ಟ್ರೈಲರ್! ಮುಂದಿನ ಕ್ಲಿಪ್‌ನಲ್ಲಿ ಭಾಷಾ ವಿವಾದದ ಅಸಲಿ ರೂಪ ನೋಡಿ.",
       "strike_kn": "ಕೇವಲ ರಾಜಕೀಯ ಚರ್ಚೆ",
       "reveal_points": [
         "1. ಪ್ರದೀಪ್ ಕ್ರಾಸ್-ಎಗ್ಸಾಮ್",
         "2. ಪ್ರತಾಪ್ ಫ್ರೀ ಫ್ಲೋ",
-        "3. ಮುಂದೆ ಉರ್ದು ಬೈನರಿ ಬಲೆ!"
+        "3. ಮುಂದೆ ಭಾಷಾ ವಿವಾದ!"
       ]
     },
     {
@@ -642,8 +648,8 @@
       "headline_kn": "",
       "subtitle_kn": "ಯಾವುದೇ ಚರ್ಚೆಯಲ್ಲಿ ಪ್ರಶ್ನೆಯ ಮೊದಲ ವಾಕ್ಯವೇ ಪ್ರೇಕ್ಷಕರನ್ನ ಹಿಡಿದಿಡುತ್ತೆ.",
       "host_png": "03_stop_warning.png",
-      "wall_clip": "clip09_urdu_sdpi.mp4",
-      "wall_card_kn": "ತಂತ್ರ #2: ಬೈನರಿ ಪ್ರಶ್ನೆಯ ಬಲೆ"
+      "wall_clip": "clip10_urdu_kannada.mp4",
+      "wall_card_kn": "ತಂತ್ರ #2: ಭಾಷಾ ಭಾವನಾತ್ಮಕ ಚೌಕಟ್ಟು"
     },
     {
       "beat_id": "b039",
@@ -653,7 +659,7 @@
       "duration_s": 2.4,
       "mood": "paper",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip10_urdu_kannada.mp4@05.0",
+      "unique_asset_key": "clip10_urdu_kannada.mp4@14.0",
       "motion_spec": "gsap_pan_right_parallax",
       "badge": "STUDIO ARCHIVE • 09",
       "headline_kn": "ಭಾಷಾ ಭಾವನಾತ್ಮಕ ಚರ್ಚೆ",
@@ -671,9 +677,10 @@
       "motion_spec": "gsap_bar_race",
       "badge": "LOUDNESS PROOF",
       "headline_kn": "ಉರ್ದು ಡಿಬೇಟ್ ವಾಲ್ಯೂಮ್",
-      "subtitle_kn": "ಈ ಕ್ಲಿಪ್‌ನ ಆಡಿಯೋ ಮಟ್ಟ -7.6 LUFS — ಸಾಮಾನ್ಯಕ್ಕಿಂತ 10.8 dB ಜಾಸ್ತಿ!",
+      "subtitle_kn": "ಈ ಚರ್ಚೆಯ ಆಡಿಯೋ ಮಟ್ಟ -7.6 LUFS — ಸಾಮಾನ್ಯಕ್ಕಿಂತ 10.8 dB ಜಾಸ್ತಿ!",
       "equation": "-7.6 LUFS vs -18.4 LUFS",
-      "sub_metric": "10.8 dB ಹೆಚ್ಚಿನ ಆಕ್ರಮಣಕಾರಿ ಶಬ್ದ"
+      "sub_metric": "10.8 dB ಹೆಚ್ಚಿನ ಆಕ್ರಮಣಕಾರಿ ಶಬ್ದ",
+      "bar_pct": 85
     },
     {
       "beat_id": "b041",
@@ -705,7 +712,7 @@
       "motion_spec": "gsap_redx_strike_reveal",
       "badge": "FRAMING AUDIT",
       "headline_kn": "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಬಲೆ",
-      "subtitle_kn": "ಉರ್ದು ಸ್ಥಾನಮಾನದ ಪ್ರಶ್ನೆಯ ಮೊದಲ ಸಾಲೇ ಹೇಗಿದೆ ಕೇಳಿ.",
+      "subtitle_kn": "ಉರ್ದು vs ಕನ್ನಡ ಚರ್ಚೆಯಲ್ಲಿ ಹೋರಾಟಗಾರರು ಏನು ಹೇಳಿದ್ರು ಕೇಳಿ.",
       "strike_kn": "ಮುಕ್ತ ಸಂವಾದ",
       "reveal_points": [
         "1. ಭಾವನಾತ್ಮಕ ಹೆಡ್‌ಲೈನ್",
@@ -724,124 +731,124 @@
       "motion_spec": "gsap_3layer_push",
       "badge": "VERBATIM LEAD-IN",
       "headline_kn": "",
-      "subtitle_kn": "ಪ್ರಶ್ನೆಯ ಮೊದಲ ಸಾಲೇ ಹೇಗೆ ಚೌಕಟ್ಟು ಕಟ್ಟುತ್ತೆ ಇಲ್ಲಿ ಕೇಳಿ.",
+      "subtitle_kn": "ಕನ್ನಡ ಪರ ಹೋರಾಟಗಾರರ ನೇರ ಮಾತು ಇಲ್ಲಿದೆ ಕೇಳಿ.",
       "host_png": "07_tense_concern.png",
-      "wall_clip": "clip09_urdu_sdpi.mp4",
-      "wall_card_kn": "ಅಧಿಕೃತ ಕ್ಲಿಪ್ #3 — ಅನ್‌ಕಟ್ ಫ್ರೇಮಿಂಗ್"
+      "wall_clip": "clip10_urdu_kannada.mp4",
+      "wall_card_kn": "ಅಧಿಕೃತ ಕ್ಲಿಪ್ #3 — ಲೈವ್ ಸಂದರ್ಶನ"
     },
     {
       "beat_id": "b044",
       "act": 1,
       "t_start": 95.4,
-      "t_end": 107.08,
-      "duration_s": 11.68,
+      "t_end": 107.33,
+      "duration_s": 11.93,
       "mood": "crimson",
       "archetype": "proof_clip_monitor",
-      "unique_asset_key": "proof_03_urdu_sdpi_framing",
+      "unique_asset_key": "proof_03_urdu_kannada_live",
       "motion_spec": "live_video_waveform_timer",
       "badge": "SOUND • UNCUT PROOF",
       "headline_kn": "",
-      "subtitle_kn": "ಉರ್ದುವಿಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡುವುದರಿಂದ ಕನ್ನಡಕ್ಕೆ ಧಕ್ಕೆಯಿಲ್ವಾ?",
-      "clip_id": "proof_03_urdu_sdpi_framing",
-      "source_file": "clip09_urdu_sdpi.mp4",
-      "slice_start": 4.79,
-      "slice_end": 16.47,
-      "speaker_badge": "ANCHOR FRAMING • URDU DEBATE"
+      "subtitle_kn": "ಅವರು ಈ ದೇಶ ಬಿಟ್ಟವಾಗ ಅವರ ಭಾಷೆ ಇಲ್ಲಿ ಬಿಟ್ಟು ಹೋದ್ರು...",
+      "clip_id": "proof_03_urdu_kannada_live",
+      "source_file": "clip10_urdu_kannada.mp4",
+      "slice_start": 0.0,
+      "slice_end": 11.93,
+      "speaker_badge": "URDU vs KANNADA • LIVE INTERVIEW"
     },
     {
       "beat_id": "b045",
       "act": 1,
-      "t_start": 107.08,
-      "t_end": 109.5,
-      "duration_s": 2.42,
+      "t_start": 107.33,
+      "t_end": 109.8,
+      "duration_s": 2.47,
       "mood": "paper",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip08_sharia_shafi.mp4@14.0",
+      "unique_asset_key": "clip08_sharia_shafi.mp4@08.0",
       "motion_spec": "gsap_push_1.07",
       "badge": "STUDIO ARCHIVE • 10",
-      "headline_kn": "ಬೈನರಿ ಪ್ರಶ್ನೆಯ ಪರಿಣಾಮ",
+      "headline_kn": "5-ಪ್ಯಾನೆಲ್ ಸ್ಟುಡಿಯೋ ಬಲೆ",
       "subtitle_kn": "ಇಂಥ ಪ್ರಶ್ನೆಗೆ ಪ್ಯಾನೆಲಿಸ್ಟ್ ಉತ್ತರ ಕೊಡೋಕೆ ಮೊದಲೇ ಟ್ರೆಂಡ್ ಶುರು!"
     },
     {
       "beat_id": "b046",
       "act": 1,
-      "t_start": 109.5,
-      "t_end": 112.0,
-      "duration_s": 2.5,
+      "t_start": 109.8,
+      "t_end": 112.2,
+      "duration_s": 2.4,
       "mood": "obsidian",
       "archetype": "esri_3d_map",
       "unique_asset_key": "map_05_kalaburagi_exam",
       "motion_spec": "threejs_arc_fly_in",
-      "badge": "CASE 04 • KALABURAGI",
+      "badge": "CASE 04 • REACH",
       "headline_kn": "",
-      "subtitle_kn": "ಈಗ ಕಲಬುರಗಿಯ ಪರೀಕ್ಷಾ ಕೇಂದ್ರದ ವಿವಾದವನ್ನ ನೋಡಿ.",
+      "subtitle_kn": "ಬೆಂಗಳೂರಿನಿಂದ ಕಲಬುರಗಿವರೆಗೆ ಇಂಥ ಡಿಬೇಟ್‌ಗಳೇ ಹಾಟ್ ಟಾಪಿಕ್.",
       "from_label": "ಬೆಂಗಳೂರು ಸ್ಟುಡಿಯೋ",
-      "to_label": "ಕಲಬುರಗಿ ಪ್ರೌಢಶಾಲೆ",
+      "to_label": "ಕಲಬುರಗಿ & ರಾಜ್ಯ",
       "gps": "17.33° N, 76.83° E",
-      "popup_title": "ಕಲಬುರಗಿ ಕನ್ಯಾ ಪ್ರೌಢಶಾಲೆ"
+      "popup_title": "ರಾಜ್ಯವ್ಯಾಪಿ ಚರ್ಚೆಯ ಕೇಂದ್ರ"
     },
     {
       "beat_id": "b047",
       "act": 1,
-      "t_start": 112.0,
-      "t_end": 114.5,
-      "duration_s": 2.5,
+      "t_start": 112.2,
+      "t_end": 114.6,
+      "duration_s": 2.4,
       "mood": "paper",
       "archetype": "paper_proof_redx",
-      "unique_asset_key": "paper_card_10_kalaburagi_facts",
+      "unique_asset_key": "paper_card_10_panel_facts",
       "motion_spec": "gsap_123_cascade",
-      "badge": "DOCUMENT CHECK",
-      "headline_kn": "ಕಲಬುರಗಿ ಶಾಲಾ ಪ್ರಕರಣ",
-      "subtitle_kn": "ಯಾವುದೇ ಲಿಖಿತ ಆದೇಶವಿಲ್ಲದೆ ನಡೆದ ಘಟನೆಯ ವರದಿ ಇಲ್ಲಿದೆ.",
-      "strike_kn": "ಅಧಿಕೃತ ಆದೇಶ",
+      "badge": "STUDIO AUDIT",
+      "headline_kn": "5-ಪ್ಯಾನೆಲ್ ಚರ್ಚೆಯ ನಿಯಮ",
+      "subtitle_kn": "ಲೈವ್ 5-ಪ್ಯಾನೆಲ್ ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಏನಾಗುತ್ತೆ ಈ ಕ್ಲಿಪ್ ನೋಡಿ.",
+      "strike_kn": "ಶಾಂತ ಸಂವಾದ",
       "reveal_points": [
-        "1. ತಾಳಿ ತೆಗೆಸಿದ ಆರೋಪ",
-        "2. ಶೋಕಾಸ್ ನೋಟಿಸ್",
-        "3. ಸ್ಟುಡಿಯೋ ವಿಚಾರಣೆ"
+        "1. ಕಾನೂನು vs ಭಾವನೆ",
+        "2. 5 ಮಂದಿ ಒಟ್ಟಿಗೆ ಮಾತು",
+        "3. ಸ್ಟುಡಿಯೋ ಹೈ-ಡ್ರಾಮಾ"
       ]
     },
     {
       "beat_id": "b048",
       "act": 1,
-      "t_start": 114.5,
+      "t_start": 114.6,
       "t_end": 117.0,
-      "duration_s": 2.5,
+      "duration_s": 2.4,
       "mood": "crimson",
       "archetype": "host_proof_wall",
       "unique_asset_key": "host_11_leadin_clip4",
       "motion_spec": "gsap_3layer_wall_rise",
       "badge": "VERBATIM LEAD-IN",
       "headline_kn": "",
-      "subtitle_kn": "ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಈ ಘಟನೆಯನ್ನ ಹೇಗೆ ವರದಿ ಮಾಡಲಾಯಿತು ಕೇಳಿ.",
+      "subtitle_kn": "ಈ 5-ಪ್ಯಾನೆಲ್ ಸ್ಟುಡಿಯೋ ಕ್ಲ್ಯಾಶ್ ಅನ್ನ ಅನ್‌ಕಟ್ ಕೇಳಿ.",
       "host_png": "02_frustration.png",
-      "wall_clip": "clip11_abdul_razak.mp4",
-      "wall_card_kn": "ಅಧಿಕೃತ ಕ್ಲಿಪ್ #4 — ಕಲಬುರಗಿ ವರದಿ"
+      "wall_clip": "clip08_sharia_shafi.mp4",
+      "wall_card_kn": "ಅಧಿಕೃತ ಕ್ಲಿಪ್ #4 — 5-ಪ್ಯಾನೆಲ್ ಕ್ಲ್ಯಾಶ್"
     },
     {
       "beat_id": "b049",
       "act": 1,
       "t_start": 117.0,
-      "t_end": 127.87,
-      "duration_s": 10.87,
+      "t_end": 123.82,
+      "duration_s": 6.82,
       "mood": "obsidian",
       "archetype": "proof_clip_monitor",
-      "unique_asset_key": "proof_04_kalaburagi_notice",
+      "unique_asset_key": "proof_04_sharia_studio_panel",
       "motion_spec": "live_video_waveform_timer",
       "badge": "SOUND • UNCUT PROOF",
       "headline_kn": "",
-      "subtitle_kn": "ಕಲಬುರಗಿ ಕನ್ಯಾ ಪ್ರೌಢಶಾಲೆಯಲ್ಲಿ ಮುಖ್ಯ ಶಿಕ್ಷಕ ತಾಳಿಯನ್ನ ತೆಗೆಸಿದ್ದ...",
-      "clip_id": "proof_04_kalaburagi_notice",
-      "source_file": "clip11_abdul_razak.mp4",
-      "slice_start": 0.0,
-      "slice_end": 10.87,
-      "speaker_badge": "KALABURAGI ROW • LIVE BROADCAST"
+      "subtitle_kn": "ಮುಸ್ಲಿಂ ಮುಸ್ಲಿಂ ಅಂತ ಕೂತಿರ್ತೀರಾ... ಕಾನೂನಿಗೆ ಸಂಬಂಧಿಸಿದ ಪ್ರಶ್ನೆ...",
+      "clip_id": "proof_04_sharia_studio_panel",
+      "source_file": "clip08_sharia_shafi.mp4",
+      "slice_start": 23.21,
+      "slice_end": 30.03,
+      "speaker_badge": "LIVE 5-PANEL DEBATE • STUDIO CLASH"
     },
     {
       "beat_id": "b050",
       "act": 1,
-      "t_start": 127.87,
-      "t_end": 130.5,
-      "duration_s": 2.63,
+      "t_start": 123.82,
+      "t_end": 127.0,
+      "duration_s": 3.18,
       "mood": "paper",
       "archetype": "visual_math_crimson",
       "unique_asset_key": "math_08_act1_scorecard",
@@ -850,28 +857,29 @@
       "headline_kn": "ಆ್ಯಕ್ಟ್ 1 ಸಾಕ್ಷಿ ಸ್ಕೋರ್‌ಕಾರ್ಡ್",
       "subtitle_kn": "ನಾಲ್ಕು ಅನ್‌ಕಟ್ ಕ್ಲಿಪ್‌ಗಳಲ್ಲೂ ಕಾಣಿಸಿದ್ದು ಒಂದೇ ಸ್ಪಷ್ಟ ಪ್ಯಾಟರ್ನ್.",
       "equation": "4 ಅನ್‌ಕಟ್ ಕ್ಲಿಪ್ + 3 ಜಿಲ್ಲೆ = 1 ಪ್ಯಾಟರ್ನ್",
-      "sub_metric": "100% ಅಧಿಕೃತ ಪ್ರಸಾರ ದಾಖಲೆ"
+      "sub_metric": "100% ಅಧಿಕೃತ ಪ್ರಸಾರ ದಾಖಲೆ",
+      "bar_pct": 100
     },
     {
       "beat_id": "b051",
       "act": 1,
-      "t_start": 130.5,
-      "t_end": 133.0,
-      "duration_s": 2.5,
+      "t_start": 127.0,
+      "t_end": 130.0,
+      "duration_s": 3.0,
       "mood": "obsidian",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip07_dharma_sankata.mp4@13.0",
+      "unique_asset_key": "clip05_kabzaa_clash.mp4@12.0",
       "motion_spec": "gsap_push_1.08",
       "badge": "ACT 2 TEASE • 01",
-      "headline_kn": "ಮುಂದಿನ ಅಧ್ಯಾಯ: ಧರ್ಮಸ್ಥಳ ಪತ್ರ",
-      "subtitle_kn": "ಆದರೆ ನಿಜವಾದ ಬಾಂಬ್‌ಶೆಲ್ ಇರೋದು ಧರ್ಮಸ್ಥಳ ವೈರಲ್ ಪತ್ರದಲ್ಲಿ!"
+      "headline_kn": "ಮುಂದಿನ ಅಧ್ಯಾಯ: ಕಬ್ಜಾ ಶರಣ್ ಕ್ಲ್ಯಾಶ್",
+      "subtitle_kn": "ಆದರೆ ನಿಜವಾದ ಬಾಂಬ್‌ಶೆಲ್ ಇರೋದು ಧರ್ಮಸ್ಥಳ ಮತ್ತು ಕಬ್ಜಾ ಶರಣ್ ಕ್ಲ್ಯಾಶ್‌ನಲ್ಲಿ!"
     },
     {
       "beat_id": "b052",
       "act": 1,
-      "t_start": 133.0,
-      "t_end": 135.5,
-      "duration_s": 2.5,
+      "t_start": 130.0,
+      "t_end": 133.0,
+      "duration_s": 3.0,
       "mood": "crimson",
       "archetype": "paper_proof_redx",
       "unique_asset_key": "paper_card_11_dharmasthala_tease",
@@ -889,23 +897,23 @@
     {
       "beat_id": "b053",
       "act": 1,
-      "t_start": 135.5,
-      "t_end": 138.0,
-      "duration_s": 2.5,
+      "t_start": 133.0,
+      "t_end": 136.0,
+      "duration_s": 3.0,
       "mood": "obsidian",
       "archetype": "face_dominant_cut",
-      "unique_asset_key": "clip05_kabzaa_clash.mp4@18.0",
+      "unique_asset_key": "clip05_kabzaa_clash.mp4@20.0",
       "motion_spec": "gsap_pan_left_parallax",
       "badge": "ACT 2 TEASE • 02",
-      "headline_kn": "ಕಬ್ಜಾ ಶರಣ್ ನೇರ ಘರ್ಷಣೆ",
+      "headline_kn": "ಕ್ಯಾಮೆರಾ ಮುಂದೆ ಹೈ-ವೋಲ್ಟೇಜ್",
       "subtitle_kn": "ಕ್ಯಾಮೆರಾ ಮುಂದೆ ನಡೆದ ಆ ಹೈ-ವೋಲ್ಟೇಜ್ ವಾಗ್ವಾದದ ಸತ್ಯ."
     },
     {
       "beat_id": "b054",
       "act": 1,
-      "t_start": 138.0,
-      "t_end": 140.5,
-      "duration_s": 2.5,
+      "t_start": 136.0,
+      "t_end": 139.0,
+      "duration_s": 3.0,
       "mood": "paper",
       "archetype": "esri_3d_map",
       "unique_asset_key": "map_06_dharmasthala_corridor",
@@ -921,9 +929,9 @@
     {
       "beat_id": "b055",
       "act": 1,
-      "t_start": 140.5,
-      "t_end": 143.0,
-      "duration_s": 2.5,
+      "t_start": 139.0,
+      "t_end": 142.0,
+      "duration_s": 3.0,
       "mood": "crimson",
       "archetype": "visual_math_crimson",
       "unique_asset_key": "math_09_act2_countdown",
@@ -932,14 +940,15 @@
       "headline_kn": "ಮುಂದಿನ ಭಾಗದಲ್ಲಿ ಇನ್ನಷ್ಟು ಸಾಕ್ಷಿ",
       "subtitle_kn": "ಇನ್ನೂ 7 ಅಧಿಕೃತ ಕ್ಲಿಪ್‌ಗಳ ಫೊರೆನ್ಸಿಕ್ ವಿಶ್ಲೇಷಣೆ ಬಾಕಿ ಇದೆ.",
       "equation": "7 ಬಾಕಿ ಕ್ಲಿಪ್ × 100% ಅನ್‌ಕಟ್",
-      "sub_metric": "ಆ್ಯಕ್ಟ್ 2, 3 & 4 ಸಿದ್ಧ"
+      "sub_metric": "ಆ್ಯಕ್ಟ್ 2, 3 & 4 ಸಿದ್ಧ",
+      "bar_pct": 64
     },
     {
       "beat_id": "b056",
       "act": 1,
-      "t_start": 143.0,
-      "t_end": 146.5,
-      "duration_s": 3.5,
+      "t_start": 142.0,
+      "t_end": 146.0,
+      "duration_s": 4.0,
       "mood": "obsidian",
       "archetype": "host_proof_wall",
       "unique_asset_key": "host_12_act1_verdict",
@@ -954,9 +963,9 @@
     {
       "beat_id": "b057",
       "act": 1,
-      "t_start": 146.5,
+      "t_start": 146.0,
       "t_end": 150.0,
-      "duration_s": 3.5,
+      "duration_s": 4.0,
       "mood": "crimson",
       "archetype": "paper_proof_redx",
       "unique_asset_key": "paper_card_12_act1_end_card",

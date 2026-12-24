@@ -120,7 +120,7 @@ jobs:
           needed = {
               "clip01_pradeep_unedited.mp4": "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx",
               "clip04_pratap_savarkar.mp4": "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V",
-              "clip09_urdu_sdpi.mp4": "1IF5n15Fm2jz5A2tNM0CSiVT7wzZfOte-",
+              "clip08_sharia_shafi.mp4": "1TPbBnBnp93x1YxskxHXLwVQokjsm4h4k", "clip10_urdu_kannada.mp4": "16RH89VH2Mn4Pf4oBpY8w8CUgULSRzQJr",
               "clip11_abdul_razak.mp4": "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-",
           }
           for fn, fid in needed.items():
