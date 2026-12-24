@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<title>V12.0 Netflix Fact-Check Cinema Engine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'Anek Kannada', 'Baloo Tamma 2', 'Inter Display', 'Inter', sans-serif;
+    background: #0B0E14; color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  }
+  /* Mood Canvases */
+  .mood-paper {
+    background: radial-gradient(circle at 50% 35%, #FAF8F2 0%, #F5F2EB 62%, #E6DFCE 100%);
+    color: #111318;
+  }
+  .mood-crimson {
+    background: radial-gradient(circle at 50% 40%, #B3121E 0%, #8B0000 55%, #4A0005 100%);
+    color: #FFFFFF;
+  }
+  .mood-obsidian {
+    background: radial-gradient(circle at 50% 38%, #151B28 0%, #0B0E14 68%, #06080C 100%);
+    color: #FFFFFF;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 80;
+    opacity: 0.04;
+    background-image: repeating-radial-gradient(circle at 17% 32%, rgba(0,0,0,0.5) 0, transparent 2px);
+    background-size: 6px 6px;
+  }
+  .top-bar {
+    position: absolute; top: 36px; left: 64px; right: 64px; z-index: 60;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .badge-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 22px; border-radius: 6px;
+    background: #C1121F; color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .mood-crimson .badge-pill { background: #F5C542; color: #111318; }
+  .timecode-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 19px; font-weight: 600; letter-spacing: 1.5px;
+    padding: 9px 18px; border-radius: 6px;
+    background: rgba(11,14,20,0.78); color: #F5C542;
+    border: 1px solid rgba(245,197,66,0.35);
+  }
+  .mood-paper .timecode-pill { background: #111318; color: #F5F2EB; border: none; }
+
+  /* Safe-Zone 1-Line HarfBuzz Kannada Subtitle (y = 88% - 93%) */
+  .subtitle-zone {
+    position: absolute; left: 96px; right: 96px; bottom: 50px; z-index: 90;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  .speaker-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 800; letter-spacing: 1.5px;
+    padding: 4px 16px; border-radius: 4px;
+    background: #F5C542; color: #111318;
+    text-transform: uppercase;
+  }
+  .subtitle-pill {
+    max-width: 1680px;
+    padding: 12px 34px; border-radius: 10px;
+    background: rgba(11, 14, 20, 0.9);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    font-family: 'Anek Kannada', 'Baloo Tamma 2', sans-serif;
+    font-size: 40px; font-weight: 700; line-height: 1.25;
+    color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-align: center;
+  }
+  .subtitle-pill.clip-quote {
+    color: #F5C542; font-style: italic;
+    border: 1.5px solid rgba(245,197,66,0.55);
+  }
+
+  /* === ARCHETYPE 1: HOST PROOF WALL (3-Layer Depth Compositing) === */
+  .host-layer-bg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    object-fit: cover; object-position: center center; z-index: 10;
+  }
+  .host-layer-mid { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+  .wall-monitor {
+    position: absolute; left: 72px; top: 155px; width: 570px; height: 350px;
+    background: #0B0E14; border-radius: 12px; overflow: hidden;
+    border: 3px solid #F5C542; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .wall-monitor img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+    transform: scale(1.34);
+  }
+  .wall-monitor-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 42px;
+    background: rgba(11,14,20,0.94); display: flex; align-items: center;
+    justify-content: space-between; padding: 0 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #F5C542;
+  }
+  .wall-proof-card {
+    position: absolute; right: 74px; top: 175px; width: 540px;
+    background: #F5F2EB; color: #111318; border-radius: 10px;
+    padding: 32px 34px; box-shadow: 0 28px 65px rgba(0,0,0,0.62);
+    border-top: 8px solid #C1121F;
+  }
+  .wall-proof-card .kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800;
+    color: #C1121F; letter-spacing: 1.8px; margin-bottom: 12px;
+  }
+  .wall-proof-card .card-title {
+    font-size: 40px; font-weight: 800; line-height: 1.25; color: #111318;
+  }
+  .host-layer-fg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    object-fit: cover; object-position: center center; z-index: 30;
+  }
+
+  /* === ARCHETYPE 2: PAPER PROOF + ANIMATED RED X + 1-2-3 REVEAL === */
+  .paper-layout {
+    position: absolute; inset: 118px 84px 158px 84px; z-index: 25;
+    display: flex; flex-direction: column; justify-content: center; gap: 44px;
+  }
+  .paper-header {
+    border-bottom: 4px solid #111318; padding-bottom: 18px;
+  }
+  .mood-crimson .paper-header, .mood-obsidian .paper-header {
+    border-bottom: 4px solid rgba(255,255,255,0.3);
+  }
+  .paper-headline { font-size: 74px; font-weight: 800; line-height: 1.12; }
+  .strike-row {
+    display: flex; align-items: center; gap: 36px; margin-top: 22px;
+  }
+  .torn-strike-box {
+    position: relative; display: inline-flex; align-items: center;
+    padding: 20px 44px;
+    background: #FFFFFF; color: #111318;
+    border: 3px solid #111318; border-radius: 4px;
+    box-shadow: 10px 10px 0px #C1121F;
+    font-size: 44px; font-weight: 800;
+  }
+  .debunk-stamp {
+    font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800;
+    padding: 12px 24px; border: 4px solid #C1121F; color: #C1121F;
+    border-radius: 6px; letter-spacing: 2px; transform: rotate(-3deg);
+    background: rgba(193,18,31,0.08);
+  }
+  .mood-crimson .debunk-stamp { border-color: #F5C542; color: #F5C542; background: rgba(245,197,66,0.12); }
+  .red-x-svg {
+    position: absolute; inset: -14px -18px; width: calc(100% + 36px); height: calc(100% + 28px);
+    pointer-events: none;
+  }
+  .cards-123 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .card-item {
+    background: #FFFFFF; color: #111318; border-radius: 10px;
+    padding: 32px 32px; border-left: 10px solid #C1121F;
+    box-shadow: 0 16px 40px rgba(17,19,24,0.16);
+  }
+  .card-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800;
+    color: #C1121F; margin-bottom: 12px;
+  }
+  .card-text { font-size: 36px; font-weight: 700; line-height: 1.28; color: #111318; }
+
+  /* === ARCHETYPE 3: PROOF DIALOGUE CLIP MONITOR + SOUND PILL + TIMER === */
+  .clip-frame-wrap {
+    position: absolute; left: 96px; right: 96px; top: 108px; bottom: 188px; z-index: 25;
+    border-radius: 14px; overflow: hidden;
+    border: 3px solid rgba(245,197,66,0.75);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.65);
+    background: #000;
+  }
+  .clip-frame-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%;
+    /* Aggressive inward crop + upper-third framing removes 100% of TV logos/tickers */
+    transform: scale(1.34);
+  }
+  .clip-bottom-scrim {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 35;
+    background: linear-gradient(180deg, transparent 0%, rgba(11,14,20,0.88) 72%, rgba(11,14,20,0.98) 100%);
+  }
+  .sound-pill-bar {
+    position: absolute; left: 24px; right: 24px; bottom: 20px; height: 52px; z-index: 40;
+    background: rgba(11,14,20,0.94); border-radius: 26px;
+    border: 1.5px solid rgba(245,197,66,0.65);
+    display: flex; align-items: center; padding: 0 22px; gap: 18px;
+  }
+  .sound-label {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 800;
+    color: #F5C542; letter-spacing: 1.5px;
+  }
+  .mini-bars { display: flex; align-items: flex-end; gap: 4px; height: 22px; }
+  .mini-bars span { width: 4px; background: #F5C542; border-radius: 2px; }
+  .progress-track { flex: 1; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #E63946, #F5C542); border-radius: 4px; }
+  .timer-text {
+    font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+    color: #FFFFFF; min-width: 120px; text-align: right;
+  }
+
+  /* === ARCHETYPE 4: TRUE 3D ESRI SATELLITE MAP + BEZIER ARC + POP-UP === */
+  .map-stage {
+    position: absolute; inset: 0; perspective: 1400px; z-index: 15; overflow: hidden;
+  }
+  .map-plane {
+    position: absolute; left: -10%; top: -8%; width: 120%; height: 120%;
+    transform-origin: center 55%;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+  }
+  .map-plane img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: contrast(1.08) saturate(1.12) brightness(0.84);
+  }
+  .map-svg-overlay { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 30; }
+  .map-popup-card {
+    position: absolute; right: 78px; top: 150px; width: 520px; z-index: 45;
+    background: #F5F2EB; color: #111318; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.7); border: 3px solid #F5C542;
+  }
+  .map-popup-photo-wrap { width: 100%; height: 240px; overflow: hidden; background: #0B0E14; }
+  .map-popup-photo {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+    transform: scale(1.32);
+  }
+  .map-popup-body { padding: 22px 26px; }
+  .map-gps {
+    font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+    color: #C1121F; margin-bottom: 8px;
+  }
+  .map-popup-title { font-size: 34px; font-weight: 800; color: #111318; }
+
+  /* === ARCHETYPE 5: ON-SCREEN VISUAL MATH (CRIMSON / OBSIDIAN) === */
+  .math-wrap {
+    position: absolute; inset: 130px 96px 175px 96px; z-index: 25;
+    display: flex; flex-direction: column; justify-content: center; gap: 36px;
+  }
+  .math-title { font-size: 62px; font-weight: 800; letter-spacing: -0.5px; }
+  .math-equation-card {
+    background: rgba(11,14,20,0.84); color: #F5C542;
+    border: 3px solid #F5C542; border-radius: 14px;
+    padding: 44px 52px; box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    font-family: 'Anek Kannada', 'JetBrains Mono', sans-serif;
+    font-size: 68px; font-weight: 800; text-align: center;
+  }
+  .mood-paper .math-equation-card { background: #111318; color: #F5C542; border-color: #C1121F; }
+  .math-bar-box { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 24px 30px; }
+  .mood-paper .math-bar-box { background: rgba(17,19,24,0.08); }
+  .math-bar-label {
+    display: flex; justify-content: space-between; font-size: 28px; font-weight: 700; margin-bottom: 14px;
+  }
+  .math-bar-track { height: 26px; background: rgba(255,255,255,0.22); border-radius: 13px; overflow: hidden; }
+  .mood-paper .math-bar-track { background: rgba(17,19,24,0.18); }
+  .math-bar-fill { height: 100%; background: linear-gradient(90deg, #F5C542, #FFFFFF); border-radius: 13px; }
+  .mood-paper .math-bar-fill { background: linear-gradient(90deg, #C1121F, #8B0000); }
+
+  /* === ARCHETYPE 6: FACE-DOMINANT CUT (75%+ REAL SUBJECT, 0% LOGOS) === */
+  .face-bg-wrap { position: absolute; inset: 0; z-index: 15; overflow: hidden; }
+  .face-bg-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+    filter: contrast(1.06) saturate(1.05);
+  }
+  .face-vignette {
+    position: absolute; inset: 0; z-index: 20;
+    background: linear-gradient(180deg, rgba(11,14,20,0.45) 0%, rgba(11,14,20,0.05) 35%, rgba(11,14,20,0.86) 100%);
+  }
+  .face-headline-card {
+    position: absolute; left: 84px; bottom: 175px; z-index: 35;
+    background: rgba(193,18,31,0.95); color: #FFFFFF;
+    padding: 16px 34px; border-radius: 8px;
+    font-size: 52px; font-weight: 800; box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+  }
+</style>
+</head>
+<body>
+<div id="stage" class="mood-obsidian"></div>
+<script>
+window.renderBeat = function(spec) {
+  const stage = document.getElementById('stage');
+  const mood = spec.mood || 'obsidian';
+  stage.className = 'mood-' + mood;
+  const p = Math.max(0, Math.min(1, spec.progress || 0.55));
+  const easeOut = 1 - Math.pow(1 - p, 3);
+
+  const fmtTime = (s) => {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${String(sec).padStart(2, '0')}`;
+  };
+
+  let bodyHtml = '';
+
+  if (spec.archetype === 'host_proof_wall') {
+    const riseY = Math.round((1 - easeOut) * 55);
+    bodyHtml = `
+      <img class="host-layer-bg" src="${spec.host_bg_uri}" />
+      <div class="host-layer-mid">
+        <div class="wall-monitor" style="transform: perspective(1200px) rotateY(9deg) translateY(${riseY}px);">
+          <img src="${spec.wall_clip_uri}" />
+          <div class="wall-monitor-bar">
+            <span>● ARCHIVE PROOF FEED</span>
+            <span>60 FPS • VERIFIED</span>
+          </div>
+        </div>
+        <div class="wall-proof-card" style="transform: perspective(1200px) rotateY(-8deg) translateY(${Math.round((1 - easeOut) * 70)}px);">
+          <div class="kicker">FORENSIC DOSSIER • VERIFIED</div>
+          <div class="card-title">${spec.wall_card_kn || spec.headline_kn}</div>
+        </div>
+      </div>
+      <img class="host-layer-fg" src="${spec.host_fg_uri}" />
+    `;
+  } else if (spec.archetype === 'paper_proof_redx') {
+    const dashLen = 800;
+    const dashOff = Math.round(dashLen * (1 - Math.min(1, p * 1.4)));
+    const pts = spec.reveal_points || ['1. ಸಾಕ್ಷಿ', '2. ದಾಖಲೆ', '3. ತೀರ್ಪು'];
+    const cardsHtml = pts.map((pt, idx) => {
+      const threshold = idx * 0.2;
+      const localP = Math.max(0, Math.min(1, (p - threshold) / 0.25));
+      const ty = Math.round((1 - localP) * 40);
+      return `
+        <div class="card-item" style="opacity:${0.25 + 0.75 * localP}; transform:translateY(${ty}px);">
+          <div class="card-num">POINT 0${idx + 1}</div>
+          <div class="card-text">${pt}</div>
+        </div>`;
+    }).join('');
+    bodyHtml = `
+      <div class="paper-layout">
+        <div>
+          <div class="paper-header">
+            <div class="paper-headline">${spec.headline_kn}</div>
+          </div>
+          <div class="strike-row">
+            <div class="torn-strike-box">
+              <span>${spec.strike_kn || 'ಸುಳ್ಳು ವಾದ'}</span>
+              <svg class="red-x-svg" viewBox="0 0 400 100" preserveAspectRatio="none">
+                <line x1="12" y1="14" x2="388" y2="86" stroke="#C1121F" stroke-width="11" stroke-linecap="round"
+                      stroke-dasharray="${dashLen}" stroke-dashoffset="${dashOff}" />
+                <line x1="388" y1="14" x2="12" y2="86" stroke="#C1121F" stroke-width="11" stroke-linecap="round"
+                      stroke-dasharray="${dashLen}" stroke-dashoffset="${dashOff}" />
+              </svg>
+            </div>
+            <div class="debunk-stamp">FACT-CHECKED</div>
+          </div>
+        </div>
+        <div class="cards-123">${cardsHtml}</div>
+      </div>
+    `;
+  } else if (spec.archetype === 'proof_clip_monitor') {
+    const dur = spec.duration_s || 8.0;
+    const cur = dur * p;
+    const pct = Math.round(p * 100);
+    const barH = [10, 18, 14, 22, 12, 20, 15, 19].map((h, i) => {
+      const dyn = Math.max(5, Math.round(h * (0.6 + 0.4 * Math.abs(Math.sin(p * 24 + i)))));
+      return `<span style="height:${dyn}px"></span>`;
+    }).join('');
+    bodyHtml = `
+      <div class="clip-frame-wrap">
+        <img class="clip-frame-img" src="${spec.frame_uri}" />
+        <div class="clip-bottom-scrim"></div>
+        <div class="sound-pill-bar">
+          <div class="sound-label">
+            <span>SOUND</span>
+            <div class="mini-bars">${barH}</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="timer-text">${fmtTime(cur)} / ${fmtTime(dur)}</div>
+        </div>
+      </div>
+    `;
+  } else if (spec.archetype === 'esri_3d_map') {
+    const arcLen = 1100;
+    const arcOff = Math.round(arcLen * (1 - easeOut));
+    const popY = Math.round((1 - easeOut) * 45);
+    bodyHtml = `
+      <div class="map-stage">
+        <div class="map-plane" style="transform: rotateX(${44 - easeOut * 4}deg) rotateZ(${-6 + easeOut * 2}deg) scale(${1.06 + easeOut * 0.06});">
+          <img src="${spec.map_sat_uri}" />
+        </div>
+      </div>
+      <svg class="map-svg-overlay" viewBox="0 0 1920 1080">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M 880 740 Q 980 340 1110 470" fill="none" stroke="#F5C542" stroke-width="8"
+              stroke-linecap="round" filter="url(#glow)"
+              stroke-dasharray="${arcLen}" stroke-dashoffset="${arcOff}" />
+        <circle cx="880" cy="740" r="14" fill="#E63946" stroke="#FFFFFF" stroke-width="4" />
+        <circle cx="1110" cy="470" r="16" fill="#F5C542" stroke="#111318" stroke-width="4" />
+        <rect x="735" y="768" width="290" height="48" rx="6" fill="rgba(11,14,20,0.9)" stroke="#F5C542" stroke-width="2"/>
+        <text x="880" y="800" fill="#FFFFFF" font-size="24" font-weight="700" text-anchor="middle">${spec.from_label || 'ಬೆಂಗಳೂರು'}</text>
+        <rect x="955" y="500" width="310" height="48" rx="6" fill="rgba(193,18,31,0.95)" />
+        <text x="1110" y="532" fill="#FFFFFF" font-size="24" font-weight="700" text-anchor="middle">${spec.to_label || 'ಕರ್ನಾಟಕ'}</text>
+      </svg>
+      <div class="map-popup-card" style="transform: translateY(${popY}px);">
+        <div class="map-popup-photo-wrap"><img class="map-popup-photo" src="${spec.popup_photo_uri}" /></div>
+        <div class="map-popup-body">
+          <div class="map-gps">GPS TELEMETRY • ${spec.gps || '12.97° N, 77.59° E'}</div>
+          <div class="map-popup-title">${spec.popup_title || spec.headline_kn}</div>
+        </div>
+      </div>
+    `;
+  } else if (spec.archetype === 'visual_math_crimson') {
+    const targetPct = spec.bar_pct || 68;
+    const barW = Math.max(8, Math.round(targetPct * easeOut));
+    bodyHtml = `
+      <div class="math-wrap">
+        <div class="math-title">${spec.headline_kn}</div>
+        <div class="math-equation-card" style="transform: scale(${0.94 + 0.06 * easeOut});">
+          ${spec.equation}
+        </div>
+        <div class="math-bar-box">
+          <div class="math-bar-label">
+            <span>${spec.sub_metric || 'ಅಧಿಕೃತ ಅಂಕಿ-ಅಂಶ'}</span>
+            <span>${targetPct}% • VERIFIED</span>
+          </div>
+          <div class="math-bar-track"><div class="math-bar-fill" style="width:${barW}%"></div></div>
+        </div>
+      </div>
+    `;
+  } else {
+    const zoom = 1.32 + 0.08 * easeOut;
+    const panX = Math.round((easeOut - 0.5) * 28);
+    bodyHtml = `
+      <div class="face-bg-wrap">
+        <img class="face-bg-img" src="${spec.frame_uri}" style="transform: scale(${zoom}) translateX(${panX}px);" />
+      </div>
+      <div class="face-vignette"></div>
+      <div class="face-headline-card" style="transform: translateY(${Math.round((1 - easeOut) * 32)}px);">${spec.headline_kn}</div>
+    `;
+  }
+
+  const isClip = spec.archetype === 'proof_clip_monitor';
+  const speakerHtml = isClip && spec.speaker_badge
+    ? `<div class="speaker-tag">${spec.speaker_badge}</div>` : '';
+
+  stage.innerHTML = `
+    <div class="grain"></div>
+    <div class="top-bar">
+      <div class="badge-pill">${spec.badge || 'V12.0 FACT-CHECK'}</div>
+      <div class="timecode-pill">${fmtTime(spec.global_t || 0)} • 1080p60</div>
+    </div>
+    ${bodyHtml}
+    <div class="subtitle-zone">
+      ${speakerHtml}
+      <div class="subtitle-pill ${isClip ? 'clip-quote' : ''}">${spec.subtitle_kn || ''}</div>
+    </div>
+  `;
+};
+</script>
+</body>
+</html>

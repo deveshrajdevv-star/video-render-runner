@@ -1,0 +1,117 @@
+{
+  "schema": "v12_clip_dialogue_manifest_v1",
+  "source_transcript": "v12_whisper_transcripts.json",
+  "asr_model": "large-v3-turbo",
+  "audio_mastering": {
+    "target_lufs": -15.0,
+    "denoise": "afftdn=nf=-24",
+    "crossfade_ms": 120,
+    "vo_gain_during_clip": 0.0,
+    "bgm_duck_db_during_clip": -22.0,
+    "vo_resume_delay_ms": 200
+  },
+  "clips": [
+    {
+      "clip_id": "proof_01_pradeep_budget",
+      "source_file": "clip01_pradeep_unedited.mp4",
+      "drive_file_id": "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx",
+      "speaker": "ಅಜಿತ್ & ಪ್ರದೀಪ್ ಈಶ್ವರ್",
+      "speaker_badge": "PRADEEP ESHWAR • LIVE DEBATE",
+      "measured_lufs": -16.51,
+      "first_word_start": 11.900,
+      "last_word_end": 20.120,
+      "slice_start": 11.750,
+      "slice_end": 20.370,
+      "duration_s": 8.620,
+      "verbatim_kn": "ಈ ಸ್ಟೈಲ್ ಆಫ್ ಪಾಲಿಟಿಕ್ಸ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಏನು? — ಸರ್, ಅವರು 58 ಸಾವಿರ ಕೋಟಿ ಬೇಕು ಅಂದ್ರು, ನಮ್ಮ ಬಜೆಟ್ ಹತ್ರ ಮೂರು ಲಕ್ಷದ ಹತ್ತು ಸಾವಿರ ಕೋಟಿ...",
+      "subtitle_lines_kn": [
+        {"t0": 0.0, "t1": 2.4, "text": "ಈ ಸ್ಟೈಲ್ ಆಫ್ ಪಾಲಿಟಿಕ್ಸ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಏನು?"},
+        {"t0": 2.4, "t1": 5.7, "text": "ಸರ್, ಅವರು 58 ಸಾವಿರ ಕೋಟಿ ಬೇಕು ಅಂದ್ರು..."},
+        {"t0": 5.7, "t1": 8.62, "text": "ನಮ್ಮ ಬಜೆಟ್ ಹತ್ರ ಮೂರು ಲಕ್ಷದ ಹತ್ತು ಸಾವಿರ ಕೋಟಿ..."}
+      ],
+      "narrator_leadin_kn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಶಾಸಕ ಪ್ರದೀಪ್ ಈಶ್ವರ್ ಅವರಿಗೆ ಅಜಿತ್ ನೇರವಾಗಿ ಬಜೆಟ್ ಪ್ರಶ್ನೆ ಕೇಳಿದಾಗ, ಸ್ಟುಡಿಯೋದಲ್ಲಿ ನಡೆದದ್ದು ಇದೇ ನೋಡಿ.",
+      "verified_whisper": true
+    },
+    {
+      "clip_id": "proof_02_pratap_savarkar",
+      "source_file": "clip04_pratap_savarkar.mp4",
+      "drive_file_id": "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V",
+      "speaker": "ಪ್ರತಾಪ್ ಸಿಂಹ",
+      "speaker_badge": "PRATAP SIMHA • UNINTERRUPTED",
+      "measured_lufs": -14.36,
+      "first_word_start": 6.000,
+      "last_word_end": 15.120,
+      "slice_start": 5.850,
+      "slice_end": 15.370,
+      "duration_s": 9.520,
+      "verbatim_kn": "ಗಾಂಧೀಜಿ ಹುಟ್ಟಿದ್ದು 1869, ಸಾವರ್ಕರ್ ಹುಟ್ಟಿದ್ದು 1883, ನೆಹರು ಹುಟ್ಟಿದ್ದು 1889...",
+      "subtitle_lines_kn": [
+        {"t0": 0.0, "t1": 3.0, "text": "ಗಾಂಧೀಜಿ ಹುಟ್ಟಿದ್ದು 1869..."},
+        {"t0": 3.0, "t1": 6.2, "text": "ಸಾವರ್ಕರ್ ಹುಟ್ಟಿದ್ದು 1883..."},
+        {"t0": 6.2, "t1": 9.52, "text": "ನೆಹರು ಹುಟ್ಟಿದ್ದು 1889..."}
+      ],
+      "narrator_leadin_kn": "ಇದೇ ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಪ್ರತಾಪ್ ಸಿಂಹ ಇತಿಹಾಸದ ಇಸವಿಗಳನ್ನು ಹೇಳುವಾಗ ಒಂದೇ ಒಂದು ಬ್ರೇಕ್ ಕೂಡ ಹಾಕದೆ ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಾರೆ.",
+      "verified_whisper": true
+    },
+    {
+      "clip_id": "proof_03_urdu_sdpi_framing",
+      "source_file": "clip09_urdu_sdpi.mp4",
+      "drive_file_id": "1IF5n15Fm2jz5A2tNM0CSiVT7wzZfOte-",
+      "speaker": "ಅಜಿತ್ ಹನುಮಕ್ಕನವರ",
+      "speaker_badge": "ANCHOR FRAMING • URDU DEBATE",
+      "measured_lufs": -7.62,
+      "first_word_start": 4.940,
+      "last_word_end": 16.220,
+      "slice_start": 4.790,
+      "slice_end": 16.470,
+      "duration_s": 11.680,
+      "verbatim_kn": "ಉರ್ದುವಿಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡುವುದರಿಂದ ಕನ್ನಡಕ್ಕೆ ಧಕ್ಕೆಯಿಲ್ವಾ? ಉರ್ದು ಭಾಷೆಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡಬೇಕು ಅಂತ SDPI ಒತ್ತಾಯಿಸಿದೆ.",
+      "subtitle_lines_kn": [
+        {"t0": 0.0, "t1": 4.68, "text": "ಉರ್ದುವಿಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡುವುದರಿಂದ ಕನ್ನಡಕ್ಕೆ ಧಕ್ಕೆಯಿಲ್ವಾ?"},
+        {"t0": 4.68, "t1": 11.68, "text": "ಉರ್ದು ಭಾಷೆಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡಬೇಕು ಅಂತ SDPI ಒತ್ತಾಯಿಸಿದೆ."}
+      ],
+      "narrator_leadin_kn": "ಉರ್ದು ಸ್ಥಾನಮಾನದ ಚರ್ಚೆಯಲ್ಲಿ ಪ್ರಶ್ನೆಯ ಮೊದಲ ಸಾಲೇ ಹೇಗೆ ಭಾವನಾತ್ಮಕ ಚೌಕಟ್ಟು ಕಟ್ಟುತ್ತದೆ ಅನ್ನೋದನ್ನ ಇಲ್ಲಿ ಕೇಳಿ.",
+      "verified_whisper": true
+    },
+    {
+      "clip_id": "proof_04_kalaburagi_notice",
+      "source_file": "clip11_abdul_razak.mp4",
+      "drive_file_id": "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-",
+      "speaker": "ಅಜಿತ್ ಹನುಮಕ್ಕನವರ",
+      "speaker_badge": "KALABURAGI ROW • LIVE BROADCAST",
+      "measured_lufs": -9.53,
+      "first_word_start": 0.150,
+      "last_word_end": 10.620,
+      "slice_start": 0.000,
+      "slice_end": 10.870,
+      "duration_s": 10.870,
+      "verbatim_kn": "ಕಲಬುರಗಿ ಕನ್ಯಾ ಪ್ರೌಢಶಾಲೆಯಲ್ಲಿ ಮುಖ್ಯ ಶಿಕ್ಷಕ ಅಭ್ಯರ್ಥಿ ಹಾಕಿಕೊಂಡು ಬಂದಿದ್ದ ತಾಳಿಯನ್ನ ತೆಗೆಸಿದ್ದ...",
+      "subtitle_lines_kn": [
+        {"t0": 0.0, "t1": 5.4, "text": "ಕಲಬುರಗಿ ಕನ್ಯಾ ಪ್ರೌಢಶಾಲೆಯಲ್ಲಿ ಮುಖ್ಯ ಶಿಕ್ಷಕ..."},
+        {"t0": 5.4, "t1": 10.87, "text": "ಅಭ್ಯರ್ಥಿ ಹಾಕಿಕೊಂಡು ಬಂದಿದ್ದ ತಾಳಿಯನ್ನ ತೆಗೆಸಿದ್ದ..."}
+      ],
+      "narrator_leadin_kn": "ಕಲಬುರಗಿಯ ಪರೀಕ್ಷಾ ಕೇಂದ್ರದ ಘಟನೆಯನ್ನು ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಹೇಗೆ ವರದಿ ಮಾಡಲಾಯಿತು, ಈ ಅಧಿಕೃತ ಕ್ಲಿಪ್ ನೋಡಿ.",
+      "verified_whisper": true
+    },
+    {
+      "clip_id": "proof_05_pradeep_dialogue_clash",
+      "source_file": "clip02_pradeep_rss_2025.mp4",
+      "drive_file_id": "1p-vnI3xrN7e6EI0LSDMMDKcnsKvS5QY0",
+      "speaker": "ಪ್ರದೀಪ್ ಈಶ್ವರ್",
+      "speaker_badge": "PRADEEP ESHWAR • COUNTER PUNCH",
+      "measured_lufs": -14.03,
+      "first_word_start": 11.940,
+      "last_word_end": 18.080,
+      "slice_start": 11.790,
+      "slice_end": 18.330,
+      "duration_s": 6.540,
+      "verbatim_kn": "ಈ ತರ ಡೈಲಾಗ್ ಕೇಳೋಕೆ ಚಂದ ಸರ್, ನಮ್ಮ ಅಪ್ಪ ಅಲ್ಲಿಗೆ ಬಂದಿದ್ರು ನಿಮ್ಮ ಅಪ್ಪ ಇಲ್ಲಿಗೆ ಬಂದಿದ್ರು ಅಂತ...",
+      "subtitle_lines_kn": [
+        {"t0": 0.0, "t1": 3.2, "text": "ಈ ತರ ಡೈಲಾಗ್ ಕೇಳೋಕೆ ಚಂದ ಸರ್..."},
+        {"t0": 3.2, "t1": 6.54, "text": "ನಮ್ಮ ಅಪ್ಪ ಅಲ್ಲಿಗೆ, ನಿಮ್ಮ ಅಪ್ಪ ಇಲ್ಲಿಗೆ ಅಂತ..."}
+      ],
+      "narrator_leadin_kn": "ರಾಜಕೀಯ ಡೈಲಾಗ್‌ಗಳ ಬಗ್ಗೆ ಪ್ರದೀಪ್ ಈಶ್ವರ್ ಕೊಟ್ಟ ನೇರ ಕೌಂಟರ್ ಇಲ್ಲಿದೆ.",
+      "verified_whisper": true
+    }
+  ]
+}

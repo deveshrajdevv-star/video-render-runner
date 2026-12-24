@@ -1,0 +1,171 @@
+name: Render Ajit Hanamakkanavar V12.0 Act 1 (16-Runner Parallel 1080p60)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ajit_v12_prod/**'
+      - '.github/workflows/render_ajit_v12_act1.yml'
+
+jobs:
+  build_breaker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ajit_v12_prod
+      - name: Run V12.0 Build-Breaker Assertions
+        run: |
+          python3 ajit_v12_prod/v12_build_breaker.py
+
+  render_chunks:
+    needs: build_breaker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ajit_v12_prod
+
+      - name: Install ffmpeg, Kannada fonts, Playwright Chromium & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone fontconfig fonts-noto-core fonts-noto-extra fonts-lohit-knda
+          mkdir -p ~/.local/share/fonts
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/anekkannada/AnekKannada%5Bwdth%2Cwght%5D.ttf" -o ~/.local/share/fonts/AnekKannada.ttf || true
+          curl -sL "https://github.com/google/fonts/raw/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf" -o ~/.local/share/fonts/JetBrainsMono.ttf || true
+          fc-cache -f
+          pip install -q playwright opencv-python-headless numpy pillow gdown
+          playwright install chromium
+
+      - name: Pull Drive clips (rclone if configured, else gdown on-demand)
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          mkdir -p drive_clips
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress || true
+            fi
+          fi
+
+      - name: Render V12.0 Act 1 (--range 0:00-2:30) chunk ${{ matrix.chunk }}/16
+        run: |
+          mkdir -p out_chunks
+          printf -v CID "%02d" "${{ matrix.chunk }}"
+          python3 ajit_v12_prod/v12_engine.py \
+            --timeline ajit_v12_prod/timeline_v12_master.json \
+            --clips-dir drive_clips \
+            --range 0:00-2:30 \
+            --chunk ${{ matrix.chunk }} \
+            --num-chunks 16 \
+            --out-mp4 "out_chunks/chunk_${CID}.mp4"
+
+      - name: Upload rendered 1080p60 chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: v12-act1-chunk-${{ matrix.chunk }}
+          path: out_chunks/*.mp4
+          retention-days: 1
+
+  merge_qc_and_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ajit_v12_prod
+
+      - name: Install ffmpeg, rclone, edge-tts & QC libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          pip install -q opencv-python-headless numpy pillow gdown edge-tts
+
+      - name: Download all 16 rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v12-act1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Pull Drive source clips for Proof Dialogue Clip audio extraction
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          mkdir -p drive_clips
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress || true
+            fi
+          fi
+          python3 - << 'EOF'
+          import subprocess
+          from pathlib import Path
+          needed = {
+              "clip01_pradeep_unedited.mp4": "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx",
+              "clip04_pratap_savarkar.mp4": "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V",
+              "clip09_urdu_sdpi.mp4": "1IF5n15Fm2jz5A2tNM0CSiVT7wzZfOte-",
+              "clip11_abdul_razak.mp4": "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-",
+          }
+          for fn, fid in needed.items():
+              p = Path("drive_clips") / fn
+              if not p.exists() or p.stat().st_size < 100000:
+                  subprocess.run(["gdown", fid, "-O", str(p), "-q"], check=True)
+          EOF
+
+      - name: Master 48kHz Audio (-14.00 LUFS), Merge 1080p60 CFR BT.709, Frame-Diff QC & 16-Frame Contact Sheet
+        run: |
+          ls -lh chunks/
+          python3 ajit_v12_prod/v12_engine.py \
+            --merge-and-qc \
+            --timeline ajit_v12_prod/timeline_v12_master.json \
+            --chunks-dir chunks \
+            --clips-dir drive_clips \
+            --num-chunks 16 \
+            --range 0:00-2:30 \
+            --out-dir out_master
+          ls -lh out_master/
+
+      - name: Upload V12.0 Act 1 to Google Drive (Ajit_Doc_Media/v12_act1)
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              echo "Uploading to ${REMOTE}Ajit_Doc_Media/v12_act1/"
+              rclone copy out_master/AJIT_HANAMAKKANAVAR_V12_ACT1_1080p60.mp4 "${REMOTE}Ajit_Doc_Media/v12_act1/" --progress
+              rclone copy out_master/AJIT_V12_ACT1_16FRAME_CONTACT_SHEET.png "${REMOTE}Ajit_Doc_Media/v12_act1/" --progress
+              rclone copy out_master/v12_act1_qc_report.json "${REMOTE}Ajit_Doc_Media/v12_act1/" --progress
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; artifacts available via GitHub Actions."
+          fi
+
+      - name: Upload GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v12-act1-master-1080p60
+          path: |
+            out_master/AJIT_HANAMAKKANAVAR_V12_ACT1_1080p60.mp4
+            out_master/AJIT_V12_ACT1_16FRAME_CONTACT_SHEET.png
+            out_master/v12_act1_qc_report.json
+          retention-days: 5
