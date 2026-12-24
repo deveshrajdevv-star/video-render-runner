@@ -1,0 +1,90 @@
+name: V12.1 Ajit Transcribe Source Clips (4-Shard Whisper)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ajit_v12_1_master/transcribe_shard.py'
+      - 'ajit_v12_1_master/merge_transcripts.py'
+      - '.github/workflows/v12_1_ajit_transcribe.yml'
+
+jobs:
+  transcribe_shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg, rclone, faster-whisper
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          pip install --quiet faster-whisper
+
+      - name: Pull Drive debate clips via rclone
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          mkdir -p ~/.config/rclone drive_clips
+          echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          REMOTE=$(rclone listremotes | head -n 1)
+          rclone copy "${REMOTE}Ajit_Doc_Media/clips_ready/debates/" drive_clips/ --progress
+          ls -lh drive_clips/
+
+      - name: Run faster-whisper large-v3-turbo (kn, vad_filter=False, beam_size=5)
+        run: |
+          python3 ajit_v12_1_master/transcribe_shard.py \
+            --clips-dir drive_clips \
+            --shard ${{ matrix.shard }} \
+            --num-shards 4 \
+            --out out/shard_${{ matrix.shard }}.json
+
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v12_1_whisper_shard_${{ matrix.shard }}
+          path: out/shard_${{ matrix.shard }}.json
+
+  merge_manifest:
+    needs: transcribe_shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v12_1_whisper_shard_*
+          path: shards_in
+
+      - name: Merge into clip_dialogue_manifest.json
+        run: |
+          python3 ajit_v12_1_master/merge_transcripts.py \
+            --shards-dir shards_in \
+            --out out/clip_dialogue_manifest.json
+
+      - name: Upload merged manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v12_1_clip_dialogue_manifest
+          path: out/clip_dialogue_manifest.json
+
+      - name: Upload manifest to Google Drive (Ajit_Doc_Media/v12_1_act1/)
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+          mkdir -p ~/.config/rclone
+          echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          REMOTE=$(rclone listremotes | head -n 1)
+          rclone copy out/clip_dialogue_manifest.json "${REMOTE}Ajit_Doc_Media/v12_1_act1/" --progress
