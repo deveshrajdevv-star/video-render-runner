@@ -1,0 +1,119 @@
+{
+  "version": "V11.2",
+  "project": "Ajit_Hanamakkanavar_Act1_Preview_Fresh",
+  "act_duration_s": 150.0,
+  "verified_clips": [
+    {
+      "clip_id": "P4",
+      "act1_placement": "0:05.4–0:09.5",
+      "drive_file": "debates/08_b6vkZsHYVrw.mp4",
+      "drive_file_id": "1Ib01RAuCnLus7850GvqyLFgfugS1cyWX",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "ಲೈವ್ ಡಿಬೇಟ್‌ನಲ್ಲಿ ಅಜಿತ್ ಎಸೆದ ಆ ಒಂದೇ ಪ್ರಶ್ನೆ ನೋಡಿ —",
+      "speech_start": "03:49.90",
+      "speech_end": "03:53.60",
+      "slice_start": "03:49.75",
+      "slice_end": "03:53.85",
+      "duration_s": 4.1,
+      "verbatim_quote": "ಶಫೀ ಸಾದಿ ಅವರೇ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಶರಿಯಾ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಸಂವಿಧಾನ!",
+      "complete_sentence": true,
+      "visual_verification": "2-way split (Shafi Sa-adi left, Ajit right pointing emphatically). YuNet upper-third crop locks Ajit cleanly; 0% logo/ticker.",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    },
+    {
+      "clip_id": "P1",
+      "act1_placement": "0:49.8–0:55.2",
+      "drive_file": "clips_ready/debates/clip01_pradeep_unedited.mp4",
+      "drive_file_id": "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "ಕಾಂಗ್ರೆಸ್ ಶಾಸಕ ಪ್ರದೀಪ್ ಈಶ್ವರ್ ಮುಂದೆಯೇ ಉಚಿತ ಭಾಗ್ಯಗಳ ಬಗ್ಗೆ ಅಜಿತ್ ನೇರವಾಗಿ ಕೇಳಿದ್ದೇನು?",
+      "speech_start": "00:08.85",
+      "speech_end": "00:13.85",
+      "slice_start": "00:08.70",
+      "slice_end": "00:14.10",
+      "duration_s": 5.4,
+      "verbatim_quote": "ಕಾಕಾ ಸಾಹೇಬ ನಿಂಗೂ ಫ್ರೀ, ಬಾಳಾ ಸಾಹೇಬ ನಿಮಗೂ ಫ್ರೀ... ಈ ಸ್ಟೈಲ್ ಆಫ್ ಪಾಲಿಟಿಕ್ಸ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಏನು?",
+      "complete_sentence": true,
+      "visual_verification": "3-way split (Pradeep Eshwar left, Ajit center in dark grey blazer, audience right). 50ms RMS confirms -45.4 dB at 8.70s & -41.5 dB at 14.10s.",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    },
+    {
+      "clip_id": "P2",
+      "act1_placement": "1:04.4–1:10.9",
+      "drive_file": "debates/03_y7kZI4qPtoY.mp4",
+      "drive_file_id": "1K-mKIdCVfFS3ls8mQfQcz__ED3im3NmP",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "ಬಿಜೆಪಿ ಮಾಜಿ ಸಂಸದ ಪ್ರತಾಪ್ ಸಿಂಹ ಮುಂದೆ ಕುಳಿತಾಗ ಅಜಿತ್ ಸುಮ್ಮನಿದ್ದರಾ? ನೀವೇ ಕೇಳಿ —",
+      "speech_start": "04:22.00",
+      "speech_end": "04:28.10",
+      "slice_start": "04:21.85",
+      "slice_end": "04:28.35",
+      "duration_s": 6.5,
+      "verbatim_quote": "ಮಸೀದಿ ಮುಂದೇನೆ ಮೆರವಣಿಗೆ ಹೋಗಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಡಿಜೆ ಹಾಕಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಪಟಾಕಿ ಹೊಡಿಬೇಕು — ಯಾಕದು?",
+      "complete_sentence": true,
+      "visual_verification": "2-way split (Pratap Simha left in yellow shirt, Ajit right in navy blazer). Zero bumper/cutaway; bottom red URL ticker cropped cleanly.",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    },
+    {
+      "clip_id": "P6",
+      "act1_placement": "1:35.8–1:43.3",
+      "drive_file": "debates/04_d1VSlLYid8I.mp4",
+      "drive_file_id": "1lturW8gI_hzJZu9RrWVuGI5xspoz7hkH",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "2022ರ ಸಾವರ್ಕರ್ ಚರ್ಚೆಯಲ್ಲೂ ಪ್ರತಾಪ್ ಸಿಂಹಗೆ ಅಜಿತ್ ಕೇಳಿದ ಕಠಿಣ ಪ್ರಶ್ನೆ ಇದು —",
+      "speech_start": "04:22.40",
+      "speech_end": "04:29.50",
+      "slice_start": "04:22.25",
+      "slice_end": "04:29.75",
+      "duration_s": 7.5,
+      "verbatim_quote": "ಪ್ರಶ್ನೆ ಮಾಡೋದಕ್ಕೆ ಆಗದೇ ಇರುವಂತಹ ಒಂದು ವಿಷಯ ಅಂದ್ರೆ ಸಾವರ್ಕರ್ ಕ್ಷಮಾಪಣೆ ಕೋರಿದ್ರು ಬ್ರಿಟಿಷರ ಹತ್ರ ಅಂತ — ಹಂಗಂದ ಮೇಲೆ ಅದೆಂಥ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರ?",
+      "complete_sentence": true,
+      "visual_verification": "2-way split (Pratap Simha left in white shirt, Ajit right in grey blazer). Clean studio audio & framing.",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    },
+    {
+      "clip_id": "P3",
+      "act1_placement": "1:53.0–1:59.2",
+      "drive_file": "debates/08_b6vkZsHYVrw.mp4",
+      "drive_file_id": "1Ib01RAuCnLus7850GvqyLFgfugS1cyWX",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "ಮತಾಂತರ ಚರ್ಚೆಯಲ್ಲಿ ಪ್ಯಾನೆಲಿಸ್ಟ್‌ಗೆ ಅಜಿತ್ ನೇರವಾಗಿ ಕೇಳಿದ ಆ ಪ್ರಶ್ನೆ ಗಮನಿಸಿ —",
+      "speech_start": "02:06.10",
+      "speech_end": "02:11.90",
+      "slice_start": "02:05.95",
+      "slice_end": "02:12.15",
+      "duration_s": 6.2,
+      "verbatim_quote": "ಮುಸ್ಲಿಂ ಆಗಿ ಹುಟ್ಟಿ ಬೆಳೆದಂತಹ ಒಬ್ಬ ಹುಡುಗ ಅಥವಾ ಹುಡುಗಿ, ನಾನು ಕ್ರಿಶ್ಚಿಯನ್ನೋ ಹಿಂದೂನೋ ಆಗ್ತೀನಿ ಅಂದ್ರೆ ಇಸ್ಲಾಂ ಅದಕ್ಕೆ ಅವಕಾಶ ಕೊಡುತ್ತಾ?",
+      "complete_sentence": true,
+      "visual_verification": "5-panel studio shot (V.S. Hegde, Shafi Sa-adi, Fr. Bittu, Ajit standing pointing right toward panelist Haider).",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    },
+    {
+      "clip_id": "P5",
+      "act1_placement": "2:11.2–2:17.4",
+      "drive_file": "debates/11_kTItz8c4ITU.mp4",
+      "drive_file_id": "1c8Zx53hhP4-usRnnrJ8M8kPKFp7sLlCJ",
+      "speaker": "Ajit Hanamakkanavar",
+      "narrator_lead_in": "2023ರ KEA ಪರೀಕ್ಷೆ ವಿವಾದದಲ್ಲಿ ಅಜಿತ್ ತಮ್ಮ ನಿಲುವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿದ್ದು ಹೀಗೆ —",
+      "speech_start": "31:19.00",
+      "speech_end": "31:24.80",
+      "slice_start": "31:18.85",
+      "slice_end": "31:25.05",
+      "duration_s": 6.2,
+      "verbatim_quote": "ಈ ದೇಶದಲ್ಲಿ ಭಾರತೀಯನಾಗಿ ಬದುಕಬೇಕು ಅಂದ್ರೆ ನನಗೆ ಸಂವಿಧಾನ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ, ನ್ಯಾಯಾಂಗ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ!",
+      "complete_sentence": true,
+      "visual_verification": "Multi-panel studio shot (Ajit left panel gesturing firmly, Ivan D'Souza, M.G. Mahesh, Abdul Razak). YuNet upper-third crop removes news tickers.",
+      "audio_mastering": "-15.0 LUFS + afftdn denoise + 120ms fade-in/out; VO paused 100%, BGM -22 dB, VO resumes +200ms"
+    }
+  ],
+  "rejected_precuts": [
+    {
+      "drive_file": "clips_ready/debates/clip09_urdu_sdpi.mp4",
+      "reason": "0-15s is full-screen BREAKING NEWS text slide (no Ajit face); 19-25s cuts SDPI speaker mid-sentence at 25.0s. Rejected for dialogue under Law #2."
+    },
+    {
+      "drive_file": "clips_ready/debates/clip11_abdul_razak.mp4",
+      "reason": "Full-screen purple BREAKING NEWS text slide with Ajit VO only. Replaced by full studio talking-head video debates/11_kTItz8c4ITU.mp4."
+    }
+  ]
+}

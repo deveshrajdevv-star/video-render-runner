@@ -1,0 +1,1119 @@
+[
+  {
+    "uid": "B001",
+    "start_s": 0.0,
+    "end_s": 3.8121,
+    "duration_s": 3.8121,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಕರ್ನಾಟಕದ ಪ್ರೈಮ್-ಟೈಮ್ ಟಿವಿ ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಒಂದೇ ಹೆಸರು...",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_03_pratap.mkv",
+      "tag": "PRIME-TIME STUDIO // BENGALURU"
+    }
+  },
+  {
+    "uid": "B002",
+    "start_s": 3.8121,
+    "end_s": 6.4014,
+    "duration_s": 2.5893,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಒಬ್ಬರಿಗೆ ಅದು 'ನಿರ್ಭೀತ ಸತ್ಯದ ಧ್ವನಿ' —",
+    "is_proof_clip": false,
+    "params": {
+      "title": "PUBLIC IMAGE: SIDE A",
+      "body": "SUPPORTERS CALL HIM FEARLESS TRUTH-TELLER",
+      "stamp": "CLAIM A",
+      "stamp_col": "gold",
+      "photo": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B003",
+    "start_s": 6.4014,
+    "end_s": 9.3503,
+    "duration_s": 2.949,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಇನ್ನೊಬ್ಬರಿಗೆ 'ಪಕ್ಷಪಾತಿ ಪತ್ರಿಕೋದ್ಯಮದ ಮುಖ'!",
+    "is_proof_clip": false,
+    "params": {
+      "title": "PUBLIC IMAGE: SIDE B",
+      "body": "CRITICS ALLEGE PARTISAN STUDIO BIAS",
+      "stamp": "ALLEGED BIAS",
+      "stamp_col": "crimson",
+      "photo": "P4_sharia.mkv"
+    }
+  },
+  {
+    "uid": "B004",
+    "start_s": 9.3503,
+    "end_s": 12.587,
+    "duration_s": 3.2367,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಲೈವ್ ಡಿಬೇಟ್‌ನಲ್ಲಿ ಅಜಿತ್ ಎಸೆದ ಆ ಪ್ರಶ್ನೆ ನೋಡಿ —",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "04_surprise",
+      "card_title": "ARCHIVE EXHIBIT // LIVE DEBATE",
+      "card_sub": "DEC 17, 2026 — SHARIA VS CONSTITUTION",
+      "wall_clip": "P4_sharia.mkv"
+    }
+  },
+  {
+    "uid": "B005",
+    "start_s": 12.587,
+    "end_s": 16.887,
+    "duration_s": 4.3,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಶಫೀ ಸಾದಿ ಅವರೇ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಶರಿಯಾ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಸಂವಿಧಾನ!",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P4_sharia.mkv",
+      "clip_id": "P4",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "03:49.75–03:53.85"
+    }
+  },
+  {
+    "uid": "B006",
+    "start_s": 16.887,
+    "end_s": 18.0558,
+    "duration_s": 1.1688,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಇದು ಒಂದು ಮುಖ...",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_08_5panel.mkv",
+      "tag": "ARCHIVE FOOTAGE // DEC 17, 2026"
+    }
+  },
+  {
+    "uid": "B007",
+    "start_s": 18.0558,
+    "end_s": 20.9387,
+    "duration_s": 2.883,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಆದರೆ ಇನ್ನೊಂದು ದಿನ ಅದೇ ಸ್ಟುಡಿಯೋದಲ್ಲಿ —",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_03_pratap.mkv",
+      "tag": "ARCHIVE FOOTAGE // SEP 22, 2026"
+    }
+  },
+  {
+    "uid": "B008",
+    "start_s": 20.9387,
+    "end_s": 25.2242,
+    "duration_s": 4.2855,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಬಿಜೆಪಿ ನಾಯಕರನ್ನೇ ನೇರವಾಗಿ ತರಾಟೆಗೆ ತೆಗೆದುಕೊಂಡಿದ್ದು ನಿಜವಾ?",
+    "is_proof_clip": false,
+    "params": {
+      "title": "CONTRADICTION CHECK",
+      "body": "BJP EX-MP PRATAP SIMHA GRILLED ON LIVE TV",
+      "stamp": "CHECK THIS",
+      "stamp_col": "crimson",
+      "photo": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B009",
+    "start_s": 25.2242,
+    "end_s": 28.5747,
+    "duration_s": 3.3505,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಹಾಗಾದ್ರೆ ಅಜಿತ್ ಹನುಮಕ್ಕನವರ ನಿಜವಾಗ್ಲೂ ಯಾರ ಪರ?",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "09_thinking",
+      "card_title": "CASE FILE: AJIT HANAMAKKANAVAR",
+      "card_sub": "PRO-RIGHT ANCHOR OR EQUAL INTERROGATOR?",
+      "wall_img": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B010",
+    "start_s": 28.5747,
+    "end_s": 31.5356,
+    "duration_s": 2.9609,
+    "archetype": "RED_YARN",
+    "subtitle": "ಬಲಪಂಥೀಯ ಮುಖವಾಣಿನಾ? ಅಥವಾ ಕಠಿಣ ಸಂಪಾದಕನಾ?",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "4 ARCHIVE DEBATES // 1 ANCHOR",
+      "photos": [
+        "P1_pradeep.mkv",
+        "P2_ganesh.mkv",
+        "P6_savarkar.mkv",
+        "P5_constitution.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B011",
+    "start_s": 31.5356,
+    "end_s": 34.029,
+    "duration_s": 2.4934,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ ಟ್ರೋಲ್‌ಗಳನ್ನಲ್ಲ —",
+    "is_proof_clip": false,
+    "params": {
+      "title": "METHODOLOGY // ZERO RUMORS",
+      "body": "IGNORING EDITED CLIPS & SOCIAL MEDIA TROLLS",
+      "stamp": "RAW ARCHIVE",
+      "stamp_col": "gold",
+      "photo": "broll_11_notes.mkv"
+    }
+  },
+  {
+    "uid": "B012",
+    "start_s": 34.029,
+    "end_s": 36.1327,
+    "duration_s": 2.1038,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಇವತ್ತು ನಾವೇ ಮೂಲ ವಿಡಿಯೋಗಳನ್ನ",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_04_savarkar.mkv",
+      "tag": "RAW STUDIO RECORDING // SEP 7, 2022"
+    }
+  },
+  {
+    "uid": "B013",
+    "start_s": 36.1327,
+    "end_s": 39.6391,
+    "duration_s": 3.5063,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಒಂದೊಂದೇ ಫ್ರೇಮ್-ಬೈ-ಫ್ರೇಮ್ ಫ್ಯಾಕ್ಟ್-ಚೆಕ್ ಮಾಡೋಣ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ACT 1 EVIDENCE INDEX",
+      "body": "1. FREEBIES  2. GANESH ROW  3. SAVARKAR  4. KEA",
+      "stamp": "FACT-CHECK",
+      "stamp_col": "crimson",
+      "photo": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B014",
+    "start_s": 39.6391,
+    "end_s": 42.4441,
+    "duration_s": 2.805,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಸಾಕ್ಷಿ ಏನು ಹೇಳುತ್ತೆ ನೀವೇ ತೀರ್ಮಾನಿಸಿ.",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "05_confident",
+      "card_title": "VERDICT BY PRIMARY FOOTAGE",
+      "card_sub": "NO OPINIONS — ONLY VERBATIM QUOTES",
+      "wall_img": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B015",
+    "start_s": 42.4441,
+    "end_s": 45.8725,
+    "duration_s": 3.4284,
+    "archetype": "ESRI_MAP",
+    "subtitle": "ಈ ಕಥೆ ಶುರುವಾಗೋದು ಬೆಂಗಳೂರಿನ ನ್ಯೂಸ್ ರೂಮ್‌ನಿಂದ.",
+    "is_proof_clip": false,
+    "params": {
+      "map": "bengaluru",
+      "place": "BENGALURU, KARNATAKA",
+      "coords": "12.9716° N, 77.5946° E",
+      "popup": "bengaluru",
+      "caption": "BENGALURU BROADCAST HUB"
+    }
+  },
+  {
+    "uid": "B016",
+    "start_s": 45.8725,
+    "end_s": 49.3009,
+    "duration_s": 3.4284,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಏಷ್ಯಾನೆಟ್ ಸುವರ್ಣ ನ್ಯೂಸ್‌ನ ಪ್ರೈಮ್-ಟೈಮ್ ಎಡಿಟರ್",
+    "is_proof_clip": false,
+    "params": {
+      "title": "SUBJECT PROFILE // VERIFIED",
+      "body": "AJIT HANAMAKKANAVAR — ASIANET SUVARNA NEWS",
+      "stamp": "VERIFIED",
+      "stamp_col": "gold",
+      "photo": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B017",
+    "start_s": 49.3009,
+    "end_s": 50.6255,
+    "duration_s": 1.3246,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಅಜಿತ್ ಹನುಮಕ್ಕನವರ.",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_11_notes.mkv",
+      "tag": "EDITOR // ASIANET SUVARNA NEWS"
+    }
+  },
+  {
+    "uid": "B018",
+    "start_s": 50.6255,
+    "end_s": 54.8331,
+    "duration_s": 4.2076,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ನ್ಯೂಸ್ ಅವರ್ ಸ್ಪೆಷಲ್ ಮತ್ತು ಲೆಫ್ಟ್ ರೈಟ್ ಅಂಡ್ ಸೆಂಟರ್ ಮೂಲಕ",
+    "is_proof_clip": false,
+    "params": {
+      "title": "FLAGSHIP PRIME-TIME SHOWS",
+      "body": "NEWS HOUR SPECIAL  &  LEFT RIGHT & CENTRE",
+      "stamp": "PRIME TIME",
+      "stamp_col": "gold",
+      "photo": "P3_conversion.mkv"
+    }
+  },
+  {
+    "uid": "B019",
+    "start_s": 54.8331,
+    "end_s": 58.651,
+    "duration_s": 3.818,
+    "archetype": "RECON_25D",
+    "subtitle": "ಲಕ್ಷಾಂತರ ಕನ್ನಡಿಗರ ಮನೆ-ಮನೆಗೆ ತಲುಪಿದ ಧ್ವನಿ ಇವರದ್ದು.",
+    "is_proof_clip": false,
+    "params": {
+      "img": "livingroom",
+      "caption": "PRIME-TIME REACH ACROSS KARNATAKA"
+    }
+  },
+  {
+    "uid": "B020",
+    "start_s": 58.651,
+    "end_s": 61.3782,
+    "duration_s": 2.7271,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಆದರೆ ಟಿವಿ ಸ್ಟುಡಿಯೋಗೆ ಬರೋದಕ್ಕೂ ಮುಂಚೆ",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EARLY JOURNALISM TIMELINE",
+      "body": "BEFORE TELEVISION: BENGALURU PRINT MEDIA",
+      "stamp": "ARCHIVE",
+      "stamp_col": "gold",
+      "photo": "bengaluru"
+    }
+  },
+  {
+    "uid": "B021",
+    "start_s": 61.3782,
+    "end_s": 63.1703,
+    "duration_s": 1.7921,
+    "archetype": "RECON_25D",
+    "subtitle": "ಇವರ ಪತ್ರಿಕೋದ್ಯಮದ ಅಡಿಪಾಯ",
+    "is_proof_clip": false,
+    "params": {
+      "img": "newsroom",
+      "caption": "PRINT JOURNALISM ROOTS // BENGALURU"
+    }
+  },
+  {
+    "uid": "B022",
+    "start_s": 63.1703,
+    "end_s": 66.8324,
+    "duration_s": 3.6621,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ದಿವಂಗತ ರವಿ ಬೆಳಗೆರೆಯವರ 'ಹಾಯ್ ಬೆಂಗಳೂರು' ಬಳಗದಲ್ಲಿ!",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EARLY MENTORSHIP RECORD",
+      "body": "MENTORED BY RAVI BELAGERE AT HAI BANGALORE",
+      "stamp": "VERIFIED",
+      "stamp_col": "crimson",
+      "photo": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B023",
+    "start_s": 66.8324,
+    "end_s": 70.3387,
+    "duration_s": 3.5063,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಅಲ್ಲಿ ಕಲಿತ ಆ ನೇರ, ಕಟು ಮತ್ತು ಆಕ್ರಮಣಕಾರಿ ಶೈಲಿಯೇ",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_08_5panel.mkv",
+      "tag": "STUDIO INTERROGATION STYLE"
+    }
+  },
+  {
+    "uid": "B024",
+    "start_s": 70.3387,
+    "end_s": 74.2346,
+    "duration_s": 3.8959,
+    "archetype": "RED_YARN",
+    "subtitle": "ಇವತ್ತು ಅವರನ್ನ ಕರ್ನಾಟಕದ ಅತ್ಯಂತ ಚರ್ಚಿತ ಆಂಕರ್ ಮಾಡಿದೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "POLARIZING PRIME-TIME IMPACT",
+      "photos": [
+        "ajit_desk",
+        "P4_sharia.mkv",
+        "P1_pradeep.mkv",
+        "P2_ganesh.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B025",
+    "start_s": 74.2346,
+    "end_s": 77.5851,
+    "duration_s": 3.3505,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಇವರ ಮೇಲೆ ಬರೋ ಮೊದಲ ಅತಿದೊಡ್ಡ ಆರೋಪ ಏನು ಗೊತ್ತಾ?",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "06_neutral",
+      "card_title": "CLAIM #1 UNDER INVESTIGATION",
+      "card_sub": "DOES HE ONLY TARGET ONE POLITICAL PARTY?",
+      "wall_img": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B026",
+    "start_s": 77.5851,
+    "end_s": 82.1823,
+    "duration_s": 4.5972,
+    "archetype": "PAPER_CARD",
+    "subtitle": "'ಅಜಿತ್ ಕೇವಲ ಕಾಂಗ್ರೆಸ್ ಮತ್ತು ವಿಪಕ್ಷಗಳನ್ನೇ ಟಾರ್ಗೆಟ್ ಮಾಡ್ತಾರೆ'",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ALLEGATION #1 (CRITICS)",
+      "body": "TARGETS CONGRESS & OPPOSITION LEADERS ONLY",
+      "stamp": "UNDER TEST",
+      "stamp_col": "crimson",
+      "photo": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B027",
+    "start_s": 82.1823,
+    "end_s": 85.5328,
+    "duration_s": 3.3505,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಇನ್ನೊಂದು ಕಡೆ ಅವರ ಅಭಿಮಾನಿಗಳು ಹೇಳೋದು ಬೇರೆನೇ —",
+    "is_proof_clip": false,
+    "params": {
+      "title": "COUNTER-CLAIM (SUPPORTERS)",
+      "body": "CHALLENGES EVERY PARTY WITHOUT FEAR",
+      "stamp": "CLAIM B",
+      "stamp_col": "gold",
+      "photo": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B028",
+    "start_s": 85.5328,
+    "end_s": 89.5845,
+    "duration_s": 4.0517,
+    "archetype": "BROLL_MON",
+    "subtitle": "'ಅಜಿತ್ ಯಾರ ಮುಲಾಜೂ ನೋಡಲ್ಲ, ಯಾರನ್ನಾದ್ರೂ ಕೇಳ್ತಾರೆ' ಅಂತ.",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_03_pratap.mkv",
+      "tag": "LIVE STUDIO CONFRONTATION"
+    }
+  },
+  {
+    "uid": "B029",
+    "start_s": 89.5845,
+    "end_s": 92.3116,
+    "duration_s": 2.7271,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಯಾರು ಸರಿ? ಇದನ್ನ ಅಭಿಪ್ರಾಯದಿಂದ ಅಲ್ಲ —",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "05_confident",
+      "card_title": "PRIMARY SOURCE AUDIT",
+      "card_sub": "4 FULL DEBATE TAPES — ZERO EDITS",
+      "wall_img": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B030",
+    "start_s": 92.3116,
+    "end_s": 95.3504,
+    "duration_s": 3.0388,
+    "archetype": "RED_YARN",
+    "subtitle": "ನಾಲ್ಕು ದೊಡ್ಡ ಡಿಬೇಟ್‌ಗಳ ಮೂಲ ಕ್ಲಿಪ್‌ಗಳಿಂದ",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "2022 → 2026 CHRONOLOGICAL DOSSIER",
+      "photos": [
+        "P6_savarkar.mkv",
+        "P5_constitution.mkv",
+        "P2_ganesh.mkv",
+        "P3_conversion.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B031",
+    "start_s": 95.3504,
+    "end_s": 97.2205,
+    "duration_s": 1.87,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಒಂದೊಂದೇ ಪರೀಕ್ಷಿಸಿ ನೋಡೋಣ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT A // OPENING FILE",
+      "body": "FREEBIES POLITICS DEBATE — MLA PRADEEP ESHWAR",
+      "stamp": "EXHIBIT A",
+      "stamp_col": "crimson",
+      "photo": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B032",
+    "start_s": 97.2205,
+    "end_s": 101.0384,
+    "duration_s": 3.818,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಮೊದಲ ಸಾಕ್ಷಿ — ರಾಜ್ಯದ ಉಚಿತ ಗ್ಯಾರಂಟಿ ಯೋಜನೆಗಳ ಚರ್ಚೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "GUARANTEE SCHEMES DEBATE",
+      "body": "RULING PARTY MLA QUESTIONED ON FREEBIES",
+      "stamp": "LIVE PANEL",
+      "stamp_col": "gold",
+      "photo": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B033",
+    "start_s": 101.0384,
+    "end_s": 103.9214,
+    "duration_s": 2.883,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಕಾಂಗ್ರೆಸ್ ಶಾಸಕ ಪ್ರದೀಪ್ ಈಶ್ವರ್ ಮುಂದೆಯೇ",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "P1_pradeep.mkv",
+      "tag": "CONGRESS MLA PRADEEP ESHWAR PANEL"
+    }
+  },
+  {
+    "uid": "B034",
+    "start_s": 103.9214,
+    "end_s": 107.3498,
+    "duration_s": 3.4284,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಉಚಿತ ಭಾಗ್ಯಗಳ ಬಗ್ಗೆ ಅಜಿತ್ ನೇರವಾಗಿ ಕೇಳಿದ್ದೇನು?",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "07_tense_concern",
+      "card_title": "PLAYING EXHIBIT A // ORIGINAL AUDIO",
+      "card_sub": "PRADEEP ESHWAR FREEBIES CONFRONTATION",
+      "wall_clip": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B035",
+    "start_s": 107.3498,
+    "end_s": 112.9498,
+    "duration_s": 5.6,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಕಾಕಾ ಸಾಹೇಬ ನಿಂಗೂ ಫ್ರೀ, ಬಾಳಾ ಸಾಹೇಬ ನಿಮಗೂ ಫ್ರೀ... ಈ ಸ್ಟೈಲ್ ಆಫ್ ಪಾಲಿಟಿಕ್ಸ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಏನು?",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P1_pradeep.mkv",
+      "clip_id": "P1",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "00:08.70–00:14.10"
+    }
+  },
+  {
+    "uid": "B036",
+    "start_s": 112.9498,
+    "end_s": 117.3889,
+    "duration_s": 4.4391,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಇಲ್ಲಿ ಪ್ರಶ್ನೆ ನೇರವಾಗಿತ್ತು, ಶೈಲಿ ವ್ಯಂಗ್ಯಭರಿತವಾಗಿತ್ತು.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT A ANALYSIS",
+      "body": "TARGET: CONGRESS MLA // TONE: SATIRICAL CHALLENGE",
+      "stamp": "VERIFIED",
+      "stamp_col": "crimson",
+      "photo": "P1_pradeep.mkv"
+    }
+  },
+  {
+    "uid": "B037",
+    "start_s": 117.3889,
+    "end_s": 120.0353,
+    "duration_s": 2.6464,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಆಡಳಿತ ಪಕ್ಷದ ಶಾಸಕರಿಗೇ ನೇರ ಸವಾಲು.",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "P1_pradeep.mkv",
+      "tag": "EXHIBIT A // DIRECT CHALLENGE"
+    }
+  },
+  {
+    "uid": "B038",
+    "start_s": 120.0353,
+    "end_s": 124.1329,
+    "duration_s": 4.0976,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಇಷ್ಟನ್ನೇ ನೋಡಿದ್ರೆ ವಿಮರ್ಶಕರ ಮಾತು ನಿಜ ಅನ್ನಿಸಬಹುದು.",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "09_thinking",
+      "card_title": "WAIT — CHECK THE OTHER SIDE",
+      "card_sub": "WHAT HAPPENS WHEN A BJP LEADER SITS ON THE PANEL?",
+      "wall_img": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B039",
+    "start_s": 124.1329,
+    "end_s": 126.3525,
+    "duration_s": 2.2195,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಆದರೆ ಈಗ ಎರಡನೇ ಸಾಕ್ಷಿ ನೋಡಿ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT B // SEP 22, 2026",
+      "body": "T. NARASIPURA GANESH PROCESSION CONTROVERSY",
+      "stamp": "EXHIBIT B",
+      "stamp_col": "crimson",
+      "photo": "t_narasipura"
+    }
+  },
+  {
+    "uid": "B040",
+    "start_s": 126.3525,
+    "end_s": 130.1086,
+    "duration_s": 3.7562,
+    "archetype": "ESRI_MAP",
+    "subtitle": "ಸ್ಥಳ: ಮೈಸೂರು ಜಿಲ್ಲೆಯ ಟಿ. ನರಸೀಪುರ ಗಣೇಶ ವಿವಾದ.",
+    "is_proof_clip": false,
+    "params": {
+      "map": "t_narasipura",
+      "place": "T. NARASIPURA, MYSURU",
+      "coords": "12.2124° N, 76.9037° E",
+      "popup": "t_narasipura",
+      "caption": "T. NARASIPURA // MYSURU DISTRICT"
+    }
+  },
+  {
+    "uid": "B041",
+    "start_s": 130.1086,
+    "end_s": 133.7794,
+    "duration_s": 3.6708,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಬಿಜೆಪಿ ಮಾಜಿ ಸಂಸದ ಪ್ರತಾಪ್ ಸಿಂಹ ಮುಂದೆ ಕುಳಿತಾಗ",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_03_pratap.mkv",
+      "tag": "EX-BJP MP PRATAP SIMHA ON LIVE PANEL"
+    }
+  },
+  {
+    "uid": "B042",
+    "start_s": 133.7794,
+    "end_s": 136.4258,
+    "duration_s": 2.6464,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಅಜಿತ್ ಸುಮ್ಮನಿದ್ದರಾ? ನೀವೇ ಕೇಳಿ —",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "04_surprise",
+      "card_title": "PLAYING EXHIBIT B // ORIGINAL AUDIO",
+      "card_sub": "AJIT CONFRONTS PRATAP SIMHA LIVE",
+      "wall_clip": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B043",
+    "start_s": 136.4258,
+    "end_s": 143.1258,
+    "duration_s": 6.7,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಮಸೀದಿ ಮುಂದೇನೆ ಮೆರವಣಿಗೆ ಹೋಗಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಡಿಜೆ ಹಾಕಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಪಟಾಕಿ ಹೊಡಿಬೇಕು — ಯಾಕದು?",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P2_ganesh.mkv",
+      "clip_id": "P2",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "04:21.85–04:28.35"
+    }
+  },
+  {
+    "uid": "B044",
+    "start_s": 143.1258,
+    "end_s": 147.5915,
+    "duration_s": 4.4657,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಗಮನಿಸಿ — ಈ ಪ್ರಶ್ನೆ ಕೇಳಿದ್ದು ವಿಪಕ್ಷ ನಾಯಕನಿಗಲ್ಲ,",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "P2_ganesh.mkv",
+      "tag": "TARGET: EX-BJP MP PRATAP SIMHA"
+    }
+  },
+  {
+    "uid": "B045",
+    "start_s": 147.5915,
+    "end_s": 151.1835,
+    "duration_s": 3.592,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಹಿಂದುತ್ವದ ಪ್ರಬಲ ಧ್ವನಿ ಪ್ರತಾಪ್ ಸಿಂಹಗೆ!",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT B VERDICT",
+      "body": "DIRECTLY QUESTIONED BJP LEADER ON PROCESSION ROUTE",
+      "stamp": "VERIFIED",
+      "stamp_col": "crimson",
+      "photo": "P2_ganesh.mkv"
+    }
+  },
+  {
+    "uid": "B046",
+    "start_s": 151.1835,
+    "end_s": 156.3288,
+    "duration_s": 5.1453,
+    "archetype": "RED_YARN",
+    "subtitle": "'ಬಿಜೆಪಿ ನಾಯಕರನ್ನ ಕೇಳಲ್ಲ' ಅನ್ನೋ ಆರೋಪ ಇಲ್ಲಿ ಕುಸಿಯುತ್ತೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "BOTH PARTIES GRILLED ON LIVE TV",
+      "photos": [
+        "P1_pradeep.mkv",
+        "P2_ganesh.mkv",
+        "ajit_desk",
+        "P6_savarkar.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B047",
+    "start_s": 156.3288,
+    "end_s": 160.4062,
+    "duration_s": 4.0774,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಆದರೆ ನಿಲ್ಲಿ — ಇದು ಬರೀ ಒಂದೇ ಘಟನೆ ಅನ್ನಬಹುದು.",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "03_stop_warning",
+      "card_title": "90-SECOND OPEN LOOP",
+      "card_sub": "WAS SEP 2026 A ONE-OFF? CHECK 2022 & 2023 TAPES",
+      "wall_img": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B048",
+    "start_s": 160.4062,
+    "end_s": 164.6777,
+    "duration_s": 4.2715,
+    "archetype": "PAPER_CARD",
+    "subtitle": "2022ರ ಸಾವರ್ಕರ್ ವಿವಾದದಲ್ಲೂ ಇದೇ ಪ್ರತಾಪ್ ಸಿಂಹಗೆ",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ARCHIVE PREVIEW // EXHIBIT C",
+      "body": "SEP 7, 2022 — SAVARKAR MERCY PETITION DEBATE",
+      "stamp": "SEP 2022",
+      "stamp_col": "gold",
+      "photo": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B049",
+    "start_s": 164.6777,
+    "end_s": 169.4347,
+    "duration_s": 4.757,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಮತ್ತು 2023ರ KEA ಪರೀಕ್ಷೆ ವಿವಾದದಲ್ಲಿ ಸಂವಿಧಾನದ ಬಗ್ಗೆ",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ARCHIVE PREVIEW // EXHIBIT D",
+      "body": "NOV 15, 2023 — KEA EXAM & CONSTITUTION STAND",
+      "stamp": "NOV 2023",
+      "stamp_col": "gold",
+      "photo": "P5_constitution.mkv"
+    }
+  },
+  {
+    "uid": "B050",
+    "start_s": 169.4347,
+    "end_s": 171.8617,
+    "duration_s": 2.427,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಅಜಿತ್ ಹೇಳಿದ ಆ ಒಂದು ಮಾತು —",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_11_notes.mkv",
+      "tag": "NOV 15, 2023 // CONSTITUTION STATEMENT"
+    }
+  },
+  {
+    "uid": "B051",
+    "start_s": 171.8617,
+    "end_s": 176.3274,
+    "duration_s": 4.4657,
+    "archetype": "RED_YARN",
+    "subtitle": "ಅವರ ನಿಜವಾದ ಸೈದ್ಧಾಂತಿಕ ರೇಖೆ ಎಲ್ಲಿದೆ ತೋರಿಸುತ್ತೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "MAPPING AJIT'S IDEOLOGICAL LINE",
+      "photos": [
+        "P6_savarkar.mkv",
+        "P5_constitution.mkv",
+        "P3_conversion.mkv",
+        "P2_ganesh.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B052",
+    "start_s": 176.3274,
+    "end_s": 181.0843,
+    "duration_s": 4.757,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಮೊದಲು 4 ವರ್ಷ ಹಿಂದಕ್ಕೆ ಹೋಗೋಣ — ಸೆಪ್ಟೆಂಬರ್ 7, 2022.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "FLASHBACK // SEPTEMBER 7, 2022",
+      "body": "KARNATAKA SAVARKAR FLEX & HISTORY ROW",
+      "stamp": "ARCHIVE 2022",
+      "stamp_col": "crimson",
+      "photo": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B053",
+    "start_s": 181.0843,
+    "end_s": 186.4238,
+    "duration_s": 5.3394,
+    "archetype": "RECON_25D",
+    "subtitle": "ರಾಜ್ಯದಲ್ಲಿ ಸಾವರ್ಕರ್ ಇತಿಹಾಸದ ಬಗ್ಗೆ ಭಾರೀ ಗದ್ದಲ ನಡೀತಿತ್ತು.",
+    "is_proof_clip": false,
+    "params": {
+      "img": "street",
+      "caption": "KARNATAKA POLITICAL FLASHPOINT // 2022"
+    }
+  },
+  {
+    "uid": "B054",
+    "start_s": 186.4238,
+    "end_s": 189.9187,
+    "duration_s": 3.4949,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಆ ಸಾವರ್ಕರ್ ಚರ್ಚೆಯಲ್ಲೂ ಪ್ರತಾಪ್ ಸಿಂಹಗೆ",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_04_savarkar.mkv",
+      "tag": "SEP 7, 2022 // SAVARKAR LIVE DEBATE"
+    }
+  },
+  {
+    "uid": "B055",
+    "start_s": 189.9187,
+    "end_s": 192.8311,
+    "duration_s": 2.9124,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಅಜಿತ್ ಕೇಳಿದ ಕಠಿಣ ಪ್ರಶ್ನೆ ಇದು —",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "07_tense_concern",
+      "card_title": "PLAYING EXHIBIT C // ORIGINAL AUDIO",
+      "card_sub": "SEP 7, 2022 — SAVARKAR QUESTION TO PRATAP SIMHA",
+      "wall_clip": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B056",
+    "start_s": 192.8311,
+    "end_s": 200.5311,
+    "duration_s": 7.7,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಪ್ರಶ್ನೆ ಮಾಡೋದಕ್ಕೆ ಆಗದೇ ಇರುವಂತಹ ಒಂದು ವಿಷಯ ಅಂದ್ರೆ ಸಾವರ್ಕರ್ ಕ್ಷಮಾಪಣೆ ಕೋರಿದ್ರು ಬ್ರಿಟಿಷರ ಹತ್ರ ಅಂತ — ಹಂಗಂದ ಮೇಲೆ ಅದೆಂಥ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರ?",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P6_savarkar.mkv",
+      "clip_id": "P6",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "04:22.25–04:29.75"
+    }
+  },
+  {
+    "uid": "B057",
+    "start_s": 200.5311,
+    "end_s": 204.0253,
+    "duration_s": 3.4942,
+    "archetype": "PAPER_CARD",
+    "subtitle": "2022ರಿಂದ 2026ರವರೆಗೆ — ಒಂದೇ ನಾಯಕನಿಗೆ",
+    "is_proof_clip": false,
+    "params": {
+      "title": "4-YEAR PATTERN VERIFIED",
+      "body": "SEP 2022 (SAVARKAR)  <->  SEP 2026 (GANESH ROW)",
+      "stamp": "VERIFIED",
+      "stamp_col": "crimson",
+      "photo": "P6_savarkar.mkv"
+    }
+  },
+  {
+    "uid": "B058",
+    "start_s": 204.0253,
+    "end_s": 207.4196,
+    "duration_s": 3.3943,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಎರಡು ಸೂಕ್ಷ್ಮ ವಿಷಯಗಳಲ್ಲಿ ನೇರ ಸವಾಲು.",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "P2_ganesh.mkv",
+      "tag": "CONSISTENT HARD QUESTIONING"
+    }
+  },
+  {
+    "uid": "B059",
+    "start_s": 207.4196,
+    "end_s": 212.8106,
+    "duration_s": 5.391,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಹಾಗಾದ್ರೆ 'ಕೋಮುವಾದಿ' ಟೀಕೆ ಯಾಕೆ ಇಷ್ಟೊಂದು ಜೋರಾಗಿ ಬರುತ್ತೆ?",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "09_thinking",
+      "card_title": "CLAIM #2 // COMMUNAL FRAMING?",
+      "card_sub": "WHY DO CRITICS CALL HIS DEBATES POLARIZING?",
+      "wall_img": "P3_conversion.mkv"
+    }
+  },
+  {
+    "uid": "B060",
+    "start_s": 212.8106,
+    "end_s": 218.4012,
+    "duration_s": 5.5907,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಅದಕ್ಕೆ ಉತ್ತರ ಇರೋದು ಧರ್ಮ, ಮತಾಂತರ ಮತ್ತು ಶರಿಯಾ ಚರ್ಚೆಗಳಲ್ಲಿ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT D // DEC 17, 2026",
+      "body": "RELIGIOUS CONVERSION & SHARIA LAW PANEL",
+      "stamp": "EXHIBIT D",
+      "stamp_col": "crimson",
+      "photo": "P3_conversion.mkv"
+    }
+  },
+  {
+    "uid": "B061",
+    "start_s": 218.4012,
+    "end_s": 224.5909,
+    "duration_s": 6.1897,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಮತಾಂತರ ಚರ್ಚೆಯಲ್ಲಿ ಪ್ಯಾನೆಲಿಸ್ಟ್‌ಗೆ ಅಜಿತ್ ಕೇಳಿದ ಪ್ರಶ್ನೆ ಗಮನಿಸಿ —",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_08_5panel.mkv",
+      "tag": "5-PANEL STUDIO // DEC 17, 2026"
+    }
+  },
+  {
+    "uid": "B062",
+    "start_s": 224.5909,
+    "end_s": 230.9909,
+    "duration_s": 6.4,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಮುಸ್ಲಿಂ ಆಗಿ ಹುಟ್ಟಿ ಬೆಳೆದಂತಹ ಒಬ್ಬ ಹುಡುಗ ಅಥವಾ ಹುಡುಗಿ, ನಾನು ಕ್ರಿಶ್ಚಿಯನ್ನೋ ಹಿಂದೂನೋ ಆಗ್ತೀನಿ ಅಂದ್ರೆ ಇಸ್ಲಾಂ ಅದಕ್ಕೆ ಅವಕಾಶ ಕೊಡುತ್ತಾ?",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P3_conversion.mkv",
+      "clip_id": "P3",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "02:05.95–02:12.15"
+    }
+  },
+  {
+    "uid": "B063",
+    "start_s": 230.9909,
+    "end_s": 236.6895,
+    "duration_s": 5.6986,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಈ ನೇರ ಧಾರ್ಮಿಕ ಪ್ರಶ್ನೆಗಳೇ ಒಂದು ವರ್ಗಕ್ಕೆ 'ಧೈರ್ಯ' ಅನ್ನಿಸಿದ್ರೆ,",
+    "is_proof_clip": false,
+    "params": {
+      "title": "VIEWER SPLIT // PERSPECTIVE A",
+      "body": "SUPPORTERS: UNFILTERED, DIRECT QUESTIONING",
+      "stamp": "BOLD",
+      "stamp_col": "gold",
+      "photo": "P3_conversion.mkv"
+    }
+  },
+  {
+    "uid": "B064",
+    "start_s": 236.6895,
+    "end_s": 241.0359,
+    "duration_s": 4.3464,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಇನ್ನೊಂದು ವರ್ಗಕ್ಕೆ 'ಧ್ರುವೀಕರಣ' ಅಂತ ಕಾಣಿಸುತ್ತೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "VIEWER SPLIT // PERSPECTIVE B",
+      "body": "CRITICS: POLARIZING PRIME-TIME FRAMING",
+      "stamp": "POLARIZING",
+      "stamp_col": "crimson",
+      "photo": "P4_sharia.mkv"
+    }
+  },
+  {
+    "uid": "B065",
+    "start_s": 241.0359,
+    "end_s": 246.6379,
+    "duration_s": 5.602,
+    "archetype": "ESRI_MAP",
+    "subtitle": "ಇದಕ್ಕೆ ಇನ್ನೊಂದು ದೊಡ್ಡ ಉದಾಹರಣೆ — ಕಲಬುರಗಿ KEA ಪರೀಕ್ಷೆ ವಿವಾದ.",
+    "is_proof_clip": false,
+    "params": {
+      "map": "kalaburagi",
+      "place": "KALABURAGI, KARNATAKA",
+      "coords": "17.3297° N, 76.8343° E",
+      "popup": "kalaburagi",
+      "caption": "KALABURAGI // NOV 2023 KEA ROW"
+    }
+  },
+  {
+    "uid": "B066",
+    "start_s": 246.6379,
+    "end_s": 251.9502,
+    "duration_s": 5.3123,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಪರೀಕ್ಷಾ ಕೊಠಡಿಯಲ್ಲಿ ತಾಳಿ ಮತ್ತು ಹಿಜಾಬ್ ನಿಯಮದ ಬಗ್ಗೆ ಚರ್ಚೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "EXHIBIT E // NOV 15, 2023",
+      "body": "KEA EXAM HALL DRESS CODE CONTROVERSY",
+      "stamp": "NOV 2023",
+      "stamp_col": "gold",
+      "photo": "P5_constitution.mkv"
+    }
+  },
+  {
+    "uid": "B067",
+    "start_s": 251.9502,
+    "end_s": 257.7454,
+    "duration_s": 5.7952,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಆ ವಿವಾದದಲ್ಲಿ ಅಜಿತ್ ತಮ್ಮ ನಿಲುವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿದ್ದು ಹೀಗೆ —",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "05_confident",
+      "card_title": "PLAYING EXHIBIT E // ORIGINAL AUDIO",
+      "card_sub": "AJIT'S CONSTITUTION & JUDICIARY STATEMENT",
+      "wall_clip": "P5_constitution.mkv"
+    }
+  },
+  {
+    "uid": "B068",
+    "start_s": 257.7454,
+    "end_s": 264.1454,
+    "duration_s": 6.4,
+    "archetype": "PROOF_CLIP",
+    "subtitle": "ಈ ದೇಶದಲ್ಲಿ ಭಾರತೀಯನಾಗಿ ಬದುಕಬೇಕು ಅಂದ್ರೆ ನನಗೆ ಸಂವಿಧಾನ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ, ನ್ಯಾಯಾಂಗ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ!",
+    "is_proof_clip": true,
+    "params": {
+      "clip": "P5_constitution.mkv",
+      "clip_id": "P5",
+      "speaker": "Ajit Hanamakkanavar",
+      "source_tc": "31:18.85–31:25.05"
+    }
+  },
+  {
+    "uid": "B069",
+    "start_s": 264.1454,
+    "end_s": 267.886,
+    "duration_s": 3.7406,
+    "archetype": "RED_YARN",
+    "subtitle": "ಕೇಳಿದ್ರಾ? ಒಂದೇ ಆಂಕರ್ — ಒಂದೇ ಸ್ಟುಡಿಯೋ —",
+    "is_proof_clip": false,
+    "params": {
+      "headline": "ACT 1 ARCHIVE SUMMARY // 6 VERIFIED CLIPS",
+      "photos": [
+        "P1_pradeep.mkv",
+        "P2_ganesh.mkv",
+        "P6_savarkar.mkv",
+        "P5_constitution.mkv"
+      ]
+    }
+  },
+  {
+    "uid": "B070",
+    "start_s": 267.886,
+    "end_s": 271.1344,
+    "duration_s": 3.2484,
+    "archetype": "BROLL_MON",
+    "subtitle": "ಆದರೆ ಎರಡು ಸಂಪೂರ್ಣ ಭಿನ್ನ ಚಿತ್ರಗಳು.",
+    "is_proof_clip": false,
+    "params": {
+      "clip": "broll_11_notes.mkv",
+      "tag": "DUAL PERCEPTION // ONE ANCHOR"
+    }
+  },
+  {
+    "uid": "B071",
+    "start_s": 271.1344,
+    "end_s": 277.336,
+    "duration_s": 6.2015,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ಅಜಿತ್ ಕೇವಲ ಒಂದೇ ಪಕ್ಷದ ಪರವಾಗಿದ್ದಾರಾ? ಸಾಕ್ಷಿ ಅದನ್ನ ಅಲ್ಲಗಳೆಯುತ್ತೆ.",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ACT 1 FACT-CHECK SCORECARD",
+      "body": "SINGLE-PARTY LOYALTY CLAIM: DISPROVED BY ARCHIVE",
+      "stamp": "FACT-CHECKED",
+      "stamp_col": "crimson",
+      "photo": "ajit_desk"
+    }
+  },
+  {
+    "uid": "B072",
+    "start_s": 277.336,
+    "end_s": 282.9469,
+    "duration_s": 5.6109,
+    "archetype": "DEVAN_WALL",
+    "subtitle": "ಆದರೆ ಅವರ ಡಿಬೇಟ್ ಶೈಲಿ, ಟೈಟಲ್‌ಗಳು ಮತ್ತು ಪ್ಯಾನೆಲ್ ಆಯ್ಕೆಯಲ್ಲಿ",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "09_thinking",
+      "card_title": "NEXT IN ACT 2 // DEEP DATA AUDIT",
+      "card_sub": "HEADLINE FRAMING, PANEL BALANCE & TRP METRICS",
+      "wall_img": "P4_sharia.mkv"
+    }
+  },
+  {
+    "uid": "B073",
+    "start_s": 282.9469,
+    "end_s": 285.0141,
+    "duration_s": 2.0672,
+    "archetype": "PAPER_CARD",
+    "subtitle": "ನಿಜವಾದ ಪಕ್ಷಪಾತ ಇದೆಯಾ?",
+    "is_proof_clip": false,
+    "params": {
+      "title": "ACT 2 INVESTIGATION",
+      "body": "DOES STUDIO FRAMING CREATE HIDDEN BIAS?",
+      "stamp": "NEXT PART",
+      "stamp_col": "gold",
+      "photo": "P3_conversion.mkv"
+    }
+  },
+  {
+    "uid": "B074",
+    "start_s": 285.0141,
+    "end_s": 290.1906,
+    "duration_s": 5.1765,
+    "archetype": "CLIMAX_PUSH",
+    "subtitle": "ಆ ಅಂಕಿ-ಅಂಶಗಳ ಅಸಲಿ ಸತ್ಯವೇ ಈ ತನಿಖೆಯ ಮುಂದಿನ ಭಾಗ...",
+    "is_proof_clip": false,
+    "params": {
+      "emo": "05_confident",
+      "headline": "ACT 2: THE DATA AUDIT"
+    }
+  }
+]

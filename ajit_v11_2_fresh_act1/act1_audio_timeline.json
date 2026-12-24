@@ -1,0 +1,204 @@
+{
+  "total_duration_s": 290.1906,
+  "sample_rate": 48000,
+  "segments": [
+    {
+      "kind": "nar",
+      "id": "nar_01_hook_open",
+      "start_s": 0.0,
+      "end_s": 12.587,
+      "duration_s": 12.587
+    },
+    {
+      "kind": "clip",
+      "id": "P4",
+      "start_s": 12.587,
+      "end_s": 16.687,
+      "duration_s": 4.1
+    },
+    {
+      "kind": "breath",
+      "id": "post_P4",
+      "start_s": 16.687,
+      "end_s": 16.887,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_02_hook_bg_to_p1",
+      "start_s": 16.887,
+      "end_s": 107.3498,
+      "duration_s": 90.4628
+    },
+    {
+      "kind": "clip",
+      "id": "P1",
+      "start_s": 107.3498,
+      "end_s": 112.7498,
+      "duration_s": 5.4
+    },
+    {
+      "kind": "breath",
+      "id": "post_P1",
+      "start_s": 112.7498,
+      "end_s": 112.9498,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_03_p1_to_p2",
+      "start_s": 112.9498,
+      "end_s": 136.4258,
+      "duration_s": 23.476
+    },
+    {
+      "kind": "clip",
+      "id": "P2",
+      "start_s": 136.4258,
+      "end_s": 142.9258,
+      "duration_s": 6.5
+    },
+    {
+      "kind": "breath",
+      "id": "post_P2",
+      "start_s": 142.9258,
+      "end_s": 143.1258,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_04_p2_openloop_to_p6",
+      "start_s": 143.1258,
+      "end_s": 192.8311,
+      "duration_s": 49.7053
+    },
+    {
+      "kind": "clip",
+      "id": "P6",
+      "start_s": 192.8311,
+      "end_s": 200.3311,
+      "duration_s": 7.5
+    },
+    {
+      "kind": "breath",
+      "id": "post_P6",
+      "start_s": 200.3311,
+      "end_s": 200.5311,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_05_p6_to_p3",
+      "start_s": 200.5311,
+      "end_s": 224.5909,
+      "duration_s": 24.0597
+    },
+    {
+      "kind": "clip",
+      "id": "P3",
+      "start_s": 224.5909,
+      "end_s": 230.7909,
+      "duration_s": 6.2
+    },
+    {
+      "kind": "breath",
+      "id": "post_P3",
+      "start_s": 230.7909,
+      "end_s": 230.9909,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_06_p3_to_p5",
+      "start_s": 230.9909,
+      "end_s": 257.7454,
+      "duration_s": 26.7546
+    },
+    {
+      "kind": "clip",
+      "id": "P5",
+      "start_s": 257.7454,
+      "end_s": 263.9454,
+      "duration_s": 6.2
+    },
+    {
+      "kind": "breath",
+      "id": "post_P5",
+      "start_s": 263.9454,
+      "end_s": 264.1454,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "nar",
+      "id": "nar_07_act1_close",
+      "start_s": 264.1454,
+      "end_s": 289.6406,
+      "duration_s": 25.4951
+    },
+    {
+      "kind": "climax_silence",
+      "id": "climax_breath",
+      "start_s": 289.6406,
+      "end_s": 290.1906,
+      "duration_s": 0.55
+    }
+  ],
+  "proof_clips": {
+    "P4": {
+      "clip_id": "P4",
+      "mkv": "P4_sharia.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P4_master.wav",
+      "duration_s": 4.1,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಶಫೀ ಸಾದಿ ಅವರೇ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಶರಿಯಾ, ನಿಮಗೆ ಬೇಕಾದಾಗ ಸಂವಿಧಾನ!",
+      "source_tc": "03:49.75–03:53.85"
+    },
+    "P1": {
+      "clip_id": "P1",
+      "mkv": "P1_pradeep.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P1_master.wav",
+      "duration_s": 5.4,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಕಾಕಾ ಸಾಹೇಬ ನಿಂಗೂ ಫ್ರೀ, ಬಾಳಾ ಸಾಹೇಬ ನಿಮಗೂ ಫ್ರೀ... ಈ ಸ್ಟೈಲ್ ಆಫ್ ಪಾಲಿಟಿಕ್ಸ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಏನು?",
+      "source_tc": "00:08.70–00:14.10"
+    },
+    "P2": {
+      "clip_id": "P2",
+      "mkv": "P2_ganesh.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P2_master.wav",
+      "duration_s": 6.5,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಮಸೀದಿ ಮುಂದೇನೆ ಮೆರವಣಿಗೆ ಹೋಗಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಡಿಜೆ ಹಾಕಬೇಕು, ಮಸೀದಿ ಮುಂದೇನೆ ಪಟಾಕಿ ಹೊಡಿಬೇಕು — ಯಾಕದು?",
+      "source_tc": "04:21.85–04:28.35"
+    },
+    "P6": {
+      "clip_id": "P6",
+      "mkv": "P6_savarkar.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P6_master.wav",
+      "duration_s": 7.5,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಪ್ರಶ್ನೆ ಮಾಡೋದಕ್ಕೆ ಆಗದೇ ಇರುವಂತಹ ಒಂದು ವಿಷಯ ಅಂದ್ರೆ ಸಾವರ್ಕರ್ ಕ್ಷಮಾಪಣೆ ಕೋರಿದ್ರು ಬ್ರಿಟಿಷರ ಹತ್ರ ಅಂತ — ಹಂಗಂದ ಮೇಲೆ ಅದೆಂಥ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರ?",
+      "source_tc": "04:22.25–04:29.75"
+    },
+    "P3": {
+      "clip_id": "P3",
+      "mkv": "P3_conversion.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P3_master.wav",
+      "duration_s": 6.2,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಮುಸ್ಲಿಂ ಆಗಿ ಹುಟ್ಟಿ ಬೆಳೆದಂತಹ ಒಬ್ಬ ಹುಡುಗ ಅಥವಾ ಹುಡುಗಿ, ನಾನು ಕ್ರಿಶ್ಚಿಯನ್ನೋ ಹಿಂದೂನೋ ಆಗ್ತೀನಿ ಅಂದ್ರೆ ಇಸ್ಲಾಂ ಅದಕ್ಕೆ ಅವಕಾಶ ಕೊಡುತ್ತಾ?",
+      "source_tc": "02:05.95–02:12.15"
+    },
+    "P5": {
+      "clip_id": "P5",
+      "mkv": "P5_constitution.mkv",
+      "wav": "/working_dir/c_d8e1bc0e51e2d036/work/proof_clips_master/P5_master.wav",
+      "duration_s": 6.2,
+      "speaker": "Ajit Hanamakkanavar",
+      "quote": "ಈ ದೇಶದಲ್ಲಿ ಭಾರತೀಯನಾಗಿ ಬದುಕಬೇಕು ಅಂದ್ರೆ ನನಗೆ ಸಂವಿಧಾನ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ, ನ್ಯಾಯಾಂಗ ಎಲ್ಲಕ್ಕಿಂತಲೂ ಶ್ರೇಷ್ಠ!",
+      "source_tc": "31:18.85–31:25.05"
+    }
+  },
+  "sfx_events_count": 69,
+  "earshot_measure": "act1_master_audio.wav: 290.191 s, peak -1.5 dBFS (true peak -1.5 dBTP); -14.0 LUFS, LRA 2.7 LU; noise floor -33.5 dBFS, attack 4 ms, decay 1604 ms, brightness 1376 Hz, bandwidth 16254 Hz; bands sub -20.3 low -4.0 lowmid -3.3 mid -10.1 presence -16.7 air -20.1 top -50.3 dB."
+}

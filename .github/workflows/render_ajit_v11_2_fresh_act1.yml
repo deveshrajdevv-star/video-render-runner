@@ -1,0 +1,99 @@
+name: Render Ajit Hanamakkanavar V11.2 Fresh Act 1 (1080p60)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ajit_v11_2_fresh_act1/**'
+      - '.github/workflows/render_ajit_v11_2_fresh_act1.yml'
+
+jobs:
+  render_chunks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, OpenCV & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q opencv-python-headless numpy pillow
+
+      - name: Render V11.2 Fresh Act 1 chunk ${{ matrix.chunk }}
+        run: |
+          mkdir -p out_chunks
+          printf -v CID "%02d" "${{ matrix.chunk }}"
+          python3 ajit_v11_2_fresh_act1/render_github_v11_2.py \
+            --chunk ${{ matrix.chunk }} \
+            --num-chunks 15 \
+            --out-mp4 "out_chunks/chunk_${CID}.mp4"
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: v11-2-fresh-act1-chunk-${{ matrix.chunk }}
+          path: out_chunks/*.mp4
+          retention-days: 1
+
+  merge_qc_and_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, OpenCV, Pillow & rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+          pip install -q opencv-python-headless numpy pillow
+
+      - name: Download all 15 chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v11-2-fresh-act1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Merge 1080p60 CFR BT.709 Master, Frame-Diff QC & 16-Frame Contact Sheet
+        run: |
+          ls -lh chunks/
+          python3 ajit_v11_2_fresh_act1/render_github_v11_2.py \
+            --merge-and-qc \
+            --chunks-dir chunks \
+            --num-chunks 15 \
+            --out-dir out_master
+          ls -lh out_master/
+
+      - name: Upload V11.2 Fresh Act 1 to Google Drive (Ajit_Doc_Media)
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              echo "Uploading to ${REMOTE}Ajit_Doc_Media/v11_2_fresh_act1/"
+              rclone copy out_master/AJIT_HANAMAKKANAVAR_V11_2_FRESH_ACT1_1080p60.mp4 "${REMOTE}Ajit_Doc_Media/v11_2_fresh_act1/" --progress
+              rclone copy out_master/AJIT_V11_2_ACT1_16FRAME_CONTACT_SHEET.png "${REMOTE}Ajit_Doc_Media/v11_2_fresh_act1/" --progress
+              rclone copy out_master/v11_2_act1_qc_report.json "${REMOTE}Ajit_Doc_Media/v11_2_fresh_act1/" --progress
+            fi
+          else
+            echo "GDRIVE_RCLONE_CONF not set; artifacts available via GitHub Actions."
+          fi
+
+      - name: Upload GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v11-2-fresh-act1-master-1080p60
+          path: |
+            out_master/AJIT_HANAMAKKANAVAR_V11_2_FRESH_ACT1_1080p60.mp4
+            out_master/AJIT_V11_2_ACT1_16FRAME_CONTACT_SHEET.png
+            out_master/v11_2_act1_qc_report.json
+          retention-days: 5
