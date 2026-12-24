@@ -235,7 +235,7 @@ def merge_and_qc(timeline_path: Path, chunks_dir: Path, clips_dir: Path, num_chu
             "-i", str(master_wav),
             "-map", "0:v:0", "-map", "1:a:0",
             "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2",
             "-shortest", "-movflags", "+faststart",
             str(final_mp4),
         ],

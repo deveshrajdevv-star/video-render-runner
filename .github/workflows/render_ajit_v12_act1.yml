@@ -59,14 +59,14 @@ jobs:
             fi
           fi
 
-      - name: Render V12.0 Act 1 (--range 0:00-2:30) chunk ${{ matrix.chunk }}/16
+      - name: Render V12.0 Act 1 (--range 0:00-3:51.58) chunk ${{ matrix.chunk }}/16
         run: |
           mkdir -p out_chunks
           printf -v CID "%02d" "${{ matrix.chunk }}"
           python3 ajit_v12_prod/v12_engine.py \
             --timeline ajit_v12_prod/timeline_v12_master.json \
             --clips-dir drive_clips \
-            --range 0:00-2:30 \
+            --range 0:00-3:51.58 \
             --chunk ${{ matrix.chunk }} \
             --num-chunks 16 \
             --out-mp4 "out_chunks/chunk_${CID}.mp4"
@@ -88,11 +88,11 @@ jobs:
           sparse-checkout: |
             ajit_v12_prod
 
-      - name: Install ffmpeg, rclone, edge-tts & QC libs
+      - name: Install ffmpeg, rclone, & QC libs
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg rclone
-          pip install -q opencv-python-headless numpy pillow gdown edge-tts
+          pip install -q opencv-python-headless numpy pillow gdown
 
       - name: Download all 16 rendered chunks
         uses: actions/download-artifact@v4
@@ -121,7 +121,6 @@ jobs:
               "clip01_pradeep_unedited.mp4": "1BDcq4aLsGiqM2nglM32mUhL5xbWMlfCx",
               "clip04_pratap_savarkar.mp4": "19sRZf08kYilQVFb82-_2hFCCU1NOdM8V",
               "clip08_sharia_shafi.mp4": "1TPbBnBnp93x1YxskxHXLwVQokjsm4h4k", "clip10_urdu_kannada.mp4": "16RH89VH2Mn4Pf4oBpY8w8CUgULSRzQJr",
-              "clip11_abdul_razak.mp4": "1O2yeG5fjAqaQRP-Np7k2G0uj_EoHnaU-",
           }
           for fn, fid in needed.items():
               p = Path("drive_clips") / fn
@@ -138,7 +137,7 @@ jobs:
             --chunks-dir chunks \
             --clips-dir drive_clips \
             --num-chunks 16 \
-            --range 0:00-2:30 \
+            --range 0:00-3:51.58 \
             --out-dir out_master
           ls -lh out_master/
 

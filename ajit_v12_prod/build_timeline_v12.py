@@ -223,12 +223,66 @@ BEATS_SPEC = [
 
 
 def main():
+    align_path = Path(__file__).resolve().parent / "assets" / "audio" / "vo_segment_alignment.json"
+    align = json.loads(align_path.read_text(encoding="utf-8"))
+
+    # Map the 6 VO segments to beat ranges in BEATS_SPEC
+    seg_order = [
+        ("v12_vo_01_hook_dna.wav", "v12_vo_01_hook_dna.m4a", 13),
+        ("v12_vo_02_setup_case1_dna.wav", "v12_vo_02_setup_case1_dna.m4a", 14),
+        ("v12_vo_03_case1_to_case2_dna.wav", "v12_vo_03_case1_to_case2_dna.m4a", 7),
+        ("v12_vo_04_openloop_case3_dna.wav", "v12_vo_04_openloop_case3_dna.m4a", 7),
+        ("v12_vo_05_case4_leadin_dna.wav", "v12_vo_05_case4_leadin_dna.m4a", 4),
+        ("v12_vo_06_synthesis_cliffhanger_dna.wav", "v12_vo_06_synthesis_cliffhanger_dna.m4a", 8),
+    ]
+
+    # Flatten aligned beat durations for non-clip beats
+    aligned_durs = []
+    for wav_k, _, cnt in seg_order:
+        durs = align[wav_k]["beat_durs"]
+        assert len(durs) == cnt
+        aligned_durs.extend(durs)
+
     beats = []
+    vo_segments = []
     t = 0.0
+    vo_idx = 0
+    seg_cursor = 0
+    seg_beats_remaining = seg_order[0][2]
+    current_seg_start = 0.0
+    prev_was_clip = False
+
     for i, b in enumerate(BEATS_SPEC, 1):
-        t0 = round(t, 3)
-        t1 = round(t + b["dur"], 3)
-        t = t1
+        if b["arch"] == "proof_clip_monitor":
+            dur = b["dur"]
+            t0 = round(t, 3)
+            t1 = round(t + dur, 3)
+            t = t1
+            prev_was_clip = True
+        else:
+            # Add +0.25s natural breathing cushion after a Proof Clip before resuming Charon VO
+            lead_gap = 0.25 if prev_was_clip else 0.0
+            if seg_beats_remaining == seg_order[seg_cursor][2]:
+                current_seg_start = round(t + lead_gap, 3)
+            dur = round(aligned_durs[vo_idx] + lead_gap, 3)
+            vo_idx += 1
+            t0 = round(t, 3)
+            t1 = round(t + dur, 3)
+            t = t1
+            prev_was_clip = False
+            seg_beats_remaining -= 1
+            if seg_beats_remaining == 0:
+                wav_k, m4a_name, _ = seg_order[seg_cursor]
+                vo_segments.append({
+                    "file": m4a_name,
+                    "t_start": current_seg_start,
+                    "t_end": round(current_seg_start + align[wav_k]["duration_s"], 3),
+                    "duration_s": align[wav_k]["duration_s"],
+                })
+                seg_cursor += 1
+                if seg_cursor < len(seg_order):
+                    seg_beats_remaining = seg_order[seg_cursor][2]
+
         entry = {
             "beat_id": f"b{i:03d}",
             "act": 1,
@@ -252,17 +306,23 @@ def main():
         beats.append(entry)
 
     out = {
-        "schema": "v12_unified_timeline_v2_autofix",
-        "title_kn": "ಅಜಿತ್ ಹನುಮಕ್ಕನವರ — ಫ್ಯಾಕ್ಟ್-ಚೆಕ್ ತನಿಖಾ ಡಾಕ್ಯುಮೆಂಟರಿ",
+        "schema": "v12_master_timeline_v2_charon_synced",
+        "project": "Ajit_Hanamakkanavar_V12_FactCheck",
         "fps": 60,
-        "width": 1920,
-        "height": 1080,
-        "act1_duration_s": round(t, 3),
+        "resolution": "1920x1080",
+        "total_duration_s": round(t, 3),
+        "act1_range": f"0:00-{int(t//60)}:{t%60:05.2f}",
+        "vo_engine": "Studio Charon (kn-IN) + Proprietary Vocal-DNA DSP",
+        "score_engine": "Google Lyria 3.5",
+        "sfx_engine": "Real Recorded CC0 SFX",
+        "vo_segments": vo_segments,
         "beats": beats,
     }
-    p = Path(__file__).parent / "timeline_v12_master.json"
-    p.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Wrote {p}: {len(beats)} beats, total duration = {t:.3f}s")
+    out_path = Path(__file__).resolve().parent / "timeline_v12_master.json"
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Wrote {out_path} ({len(beats)} beats, total={out['total_duration_s']}s, range={out['act1_range']})")
+    for s in vo_segments:
+        print("  VO SEG:", s)
 
 
 if __name__ == "__main__":
