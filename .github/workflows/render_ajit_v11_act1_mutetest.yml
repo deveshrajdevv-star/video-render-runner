@@ -1,0 +1,142 @@
+name: Render Ajit Hanamakkanavar V11 Mute-Test Act 1 (1080p60)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch_media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, gdown, yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q gdown yt-dlp
+
+      - name: Fetch real Drive debate clips & optional YouTube sections
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          mkdir -p media_pack
+          python3 - << 'PY'
+          import json, os, base64, subprocess
+          from pathlib import Path
+
+          m = json.loads(Path("ajit_v9/drive_manifest.json").read_text())
+          for fname, fid in m["debates"].items():
+              dst = Path("media_pack") / fname
+              print(f"Downloading Drive real clip: {fname}")
+              subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=False)
+
+          # Optional yt-dlp slices for Prakash Raj (2.3M) & Israel Live Ground Reports
+          yt_ck = os.environ.get("YT_COOKIES", "").strip()
+          if yt_ck:
+              Path("/tmp/cookies.txt").write_bytes(base64.b64decode(yt_ck))
+              targets = [
+                  ("yt_prakash_23m.mp4", "https://www.youtube.com/watch?v=mFfBL0tDfAY", "*00:01:00-00:04:30"),
+                  ("yt_israel_live.mp4", "https://www.youtube.com/watch?v=ZOPDN2Jinws", "*00:00:10-00:02:00"),
+                  ("yt_israel_recount.mp4", "https://www.youtube.com/watch?v=zr0NxiDvHg4", "*00:00:30-00:03:00"),
+              ]
+              for out_name, url, sec in targets:
+                  cmd = [
+                      "yt-dlp", "--cookies", "/tmp/cookies.txt",
+                      "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]",
+                      "--download-sections", sec, "--merge-output-format", "mp4",
+                      "-o", f"media_pack/{out_name}", url
+                  ]
+                  subprocess.run(cmd, check=False)
+              Path("/tmp/cookies.txt").unlink(missing_ok=True)
+          PY
+          ls -lh media_pack/
+
+      - name: Upload V11 Act 1 media pack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v11-act1-media-pack
+          path: media_pack/*.mp4
+          retention-days: 1
+
+  render_chunks:
+    needs: fetch_media
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, pango-view, Kannada fonts & OpenCV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg pango1.0-tools fonts-noto-core fonts-noto-extra
+          pip install -q opencv-python-headless numpy
+
+      - name: Download real media pack
+        uses: actions/download-artifact@v4
+        with:
+          name: v11-act1-media-pack
+          path: media_pack
+
+      - name: Render V11 Mute-Test chunk ${{ matrix.chunk }}
+        run: |
+          mkdir -p out_chunks
+          printf -v CID "%02d" "${{ matrix.chunk }}"
+          python3 ajit_v11_act1/render_v11_act1_github.py \
+            --timeline ajit_v11_act1/act1_v11_timeline.json \
+            --assets-dir ajit_v11_act1/assets \
+            --media-dir media_pack \
+            --chunk-idx ${{ matrix.chunk }} \
+            --num-chunks 13 \
+            --out-mp4 "out_chunks/chunk_${CID}.mp4"
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: v11-act1-chunk-${{ matrix.chunk }}
+          path: out_chunks/*.mp4
+          retention-days: 1
+
+  merge_and_qc:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg & OpenCV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q opencv-python-headless numpy
+
+      - name: Download all 13 chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v11-act1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Merge 1080p60 CFR Master, Run QC & Generate 16-Frame Mute-Test Contact Sheet
+        run: |
+          ls -lh chunks/
+          python3 ajit_v11_act1/render_v11_act1_github.py \
+            --merge-and-qc \
+            --timeline ajit_v11_act1/act1_v11_timeline.json \
+            --chunks-dir chunks \
+            --audio-m4a ajit_v11_act1/assets/act1_master_audio.m4a \
+            --out-dir out_master
+
+      - name: Upload V11 Act 1 Master & Decoded Mute-Test Contact Sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v11-mutetest-act1-master
+          path: |
+            out_master/AJIT_V11_MUTE_TEST_ACT1_1080p60.mp4
+            out_master/AJIT_V11_MUTE_TEST_ACT1_CONTACT_SHEET.png
+            out_master/v11_act1_qc_report.json
+          retention-days: 5
