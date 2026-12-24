@@ -1,0 +1,190 @@
+name: Render Ajit Hanamakkanavar V10 YPP-Safe Premium 1080p60
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_rerender_all:
+        description: "Re-render all 34 segments including VO segments"
+        type: boolean
+        default: false
+
+jobs:
+  render_segments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: "01"
+            segs: "s01_hook_kabzaa,s02_hook_pradeep"
+          - id: "02"
+            segs: "s03_vo_01_intro,s04_hook_pratap"
+          - id: "03"
+            segs: "s05_vo_02_pradeep_setup,s06_deb_pradeep1"
+          - id: "04"
+            segs: "s07_vo_03_pradeep_react,s08_deb_pradeep2"
+          - id: "05"
+            segs: "s09_vo_04_pradeep_2025,s10_deb_pradeep_rss"
+          - id: "06"
+            segs: "s11_vo_05_pratap_setup,s12_deb_pratap_savarkar"
+          - id: "07"
+            segs: "s13_vo_06_pratap_react,s14_deb_pratap_ganesh1"
+          - id: "08"
+            segs: "s15_deb_pratap_ganesh2,s16_vo_07_kabzaa_setup"
+          - id: "09"
+            segs: "s17_deb_kabzaa_1,s18_vo_08_kabzaa_react1"
+          - id: "10"
+            segs: "s19_deb_kabzaa_2,s20_vo_09_kabzaa_react2"
+          - id: "11"
+            segs: "s21_deb_kabzaa_3,s22_deb_kabzaa_4"
+          - id: "12"
+            segs: "s23_vo_10_urdu_setup,s24_deb_sharia"
+          - id: "13"
+            segs: "s25_vo_11_urdu_react1,s26_deb_urdu_sdpi"
+          - id: "14"
+            segs: "s27_deb_urdu_kannada,s28_vo_12_urdu_react2"
+          - id: "15"
+            segs: "s29_vo_13_fir_2024,s30_deb_abdul_razak"
+          - id: "16"
+            segs: "s31_vo_14_fir_2025,s32_deb_dharma_sankata"
+          - id: "17"
+            segs: "s33_vo_15_verdict,s34_vo_16_outro"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg & gdown
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q gdown
+
+      - name: Reuse already-verified VO editorial segments & queue fresh YPP-safe debate trims
+        id: check
+        env:
+          SEGS: ${{ matrix.segs }}
+          FORCE_ALL: ${{ inputs.force_rerender_all }}
+        run: |
+          mkdir -p drive_data/v10_ypp_segments out_segs
+          python3 - << 'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+
+          m = json.loads(Path("ajit_v9/drive_manifest.json").read_text())
+          segs = [s.strip() for s in os.environ["SEGS"].split(",") if s.strip()]
+          force = os.environ.get("FORCE_ALL") == "true"
+          need_render = False
+          for seg in segs:
+              fname = f"{seg}.mp4"
+              dst = Path("drive_data/v10_ypp_segments") / fname
+              fid = m["v9_segments"].get(fname)
+              # Only reuse VO segments from Drive; ALWAYS freshly render DEB segments with tight 10-15s YPP-safe trims & cinema grade!
+              if not force and "_vo_" in seg and fid:
+                  subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=False)
+                  ok = subprocess.run([
+                      "python3", "ajit_v9/render_master_v10_ypp_safe_1080p60.py",
+                      "--verify-segment", str(dst)
+                  ]).returncode == 0
+                  if ok:
+                      print(f"[REUSE VO OK] {fname}")
+                      shutil.copy2(dst, Path("out_segs") / fname)
+                      continue
+                  dst.unlink(missing_ok=True)
+              print(f"[RENDER V10 YPP-SAFE] {fname}")
+              need_render = True
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"need_render={'1' if need_render else '0'}\n")
+          PY
+
+      - name: Install Chromium, Kannada fonts & Python deps
+        if: steps.check.outputs.need_render == '1'
+        run: |
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra libraqm0 libfribidi0 libharfbuzz0b
+          pip install -q playwright numpy pillow scipy
+          python3 -m playwright install chromium
+
+      - name: Pull render_pack & required debate files from Drive
+        if: steps.check.outputs.need_render == '1'
+        env:
+          SEGS: ${{ matrix.segs }}
+        run: |
+          mkdir -p drive_data/render_pack drive_data/debates
+          python3 - << 'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          m = json.loads(Path("ajit_v9/drive_manifest.json").read_text())
+          for fname, fid in m["render_pack"].items():
+              dst = Path("drive_data/render_pack") / fname
+              subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=True)
+
+          deps = subprocess.check_output([
+              "python3", "ajit_v9/render_master_v10_ypp_safe_1080p60.py",
+              "--print-deps", "--only-segments", os.environ["SEGS"]
+          ], text=True).strip().splitlines()
+          for fname in [d.strip() for d in deps if d.strip()]:
+              fid = m["debates"][fname]
+              dst = Path("drive_data/debates") / fname
+              print(f"Downloading debates/{fname}...")
+              subprocess.run(["gdown", fid, "-O", str(dst), "-q"], check=True)
+          PY
+
+      - name: Render V10 YPP-Safe segments (${{ matrix.segs }})
+        if: steps.check.outputs.need_render == '1'
+        env:
+          SEGS: ${{ matrix.segs }}
+        run: |
+          python3 ajit_v9/render_master_v10_ypp_safe_1080p60.py \
+            --drive-root drive_data \
+            --work-dir work_tmp \
+            --only-segments "$SEGS"
+          IFS=',' read -ra ARR <<< "$SEGS"
+          for seg in "${ARR[@]}"; do
+            python3 ajit_v9/render_master_v10_ypp_safe_1080p60.py --verify-segment "drive_data/v10_ypp_segments/${seg}.mp4"
+            cp "drive_data/v10_ypp_segments/${seg}.mp4" "out_segs/${seg}.mp4"
+          done
+
+      - name: Upload verified V10 segment artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v10-ypp-batch-${{ matrix.id }}
+          path: out_segs/*.mp4
+          retention-days: 3
+
+  merge_and_master:
+    needs: render_segments
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg & PIL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow
+
+      - name: Download all 34 verified V10 segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ajit-v10-ypp-batch-*
+          path: drive_data/v10_ypp_segments
+          merge-multiple: true
+
+      - name: Normalize 48kHz PCM WAV, Concat, Two-Pass EBU R128 (-14 LUFS) & shot-qc
+        run: |
+          ls -lh drive_data/v10_ypp_segments/*.mp4 | wc -l
+          python3 ajit_v9/render_master_v10_ypp_safe_1080p60.py \
+            --drive-root drive_data \
+            --work-dir work_tmp \
+            --merge-only
+
+      - name: Upload Final V10 YPP-Safe Master & QC Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ajit-v10-ypp-safe-master-1080p60
+          path: |
+            drive_data/AJIT_HANAMAKKANAVAR_V10_YPP_SAFE_PREMIUM_1080p60.mp4
+            drive_data/QC_CONTACT_SHEET_V10_YPP_SAFE.png
+            drive_data/shot_qc_report.json
+          retention-days: 5
