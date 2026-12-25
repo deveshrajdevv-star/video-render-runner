@@ -1,0 +1,108 @@
+{
+  "schema": "v13_0_act1_audio_segments",
+  "total_duration": 193.861,
+  "fps": 60,
+  "total_frames": 11632,
+  "integrated_lufs": -14.0,
+  "true_peak_dbfs": -1.5,
+  "segments": [
+    {
+      "type": "vo",
+      "id": "v13_vo1_hook",
+      "start": 0.0,
+      "end": 29.117,
+      "dur": 29.117,
+      "word_count": 57
+    },
+    {
+      "type": "vo",
+      "id": "v13_vo2_setup_p1lead",
+      "start": 29.267,
+      "end": 65.017,
+      "dur": 35.75,
+      "word_count": 64
+    },
+    {
+      "type": "proof",
+      "id": "P1",
+      "clip": "clip02_pradeep_rss_2025.mp4",
+      "clip_start": 11.75,
+      "clip_end": 18.87,
+      "badge": "ಪ್ರದೀಪ್ ಈಶ್ವರ್ • ನೇರ ಚರ್ಚೆಯ ದಾಖಲೆ",
+      "quote": "“ಇತರ ಡೈಲಾಗ್ ಕೇಳೋಕೆ ಚಂದ ಸಾರ್... ನಾನು ಅಂದಿದ್ದೀನಾ?”",
+      "start": 65.137,
+      "end": 72.257,
+      "dur": 7.12
+    },
+    {
+      "type": "vo",
+      "id": "v13_vo3_math_p2lead",
+      "start": 72.457,
+      "end": 99.122,
+      "dur": 26.666,
+      "word_count": 57
+    },
+    {
+      "type": "proof",
+      "id": "P2",
+      "clip": "clip03_pratap_ganesh.mp4",
+      "clip_start": 0.0,
+      "clip_end": 7.21,
+      "badge": "ಪ್ರತಾಪ್ ಸಿಂಹ • ನೇರ ಚರ್ಚೆಯ ದಾಖಲೆ",
+      "quote": "“ಕ್ಯಾಕರಾರಗಳನ್ನ ಇಡಬಾರದು ಅಂತ ವಿರೋಧಿಸಿದ್ದು, ಹಾಡನ್ನ ನಿಲ್ಲಿಸಿಲ್ಲ.”",
+      "start": 99.242,
+      "end": 106.452,
+      "dur": 7.21
+    },
+    {
+      "type": "vo",
+      "id": "v13_vo4_flag_p3lead",
+      "start": 106.652,
+      "end": 138.119,
+      "dur": 31.467,
+      "word_count": 63
+    },
+    {
+      "type": "proof",
+      "id": "P3",
+      "clip": "clip11_abdul_razak.mp4",
+      "clip_start": 1.37,
+      "clip_end": 10.41,
+      "badge": "ಕಲಬುರಗಿ ಶಾಲಾ ಪ್ರಕರಣ • ಪ್ರಸಾರ ದಾಖಲೆ",
+      "quote": "“ಕಲಬುರಗಿ ಕನ್ಯಾ ಪ್ರೌಢಶಾಲೆಯಲ್ಲಿ ಮುಖ್ಯ ಶಿಕ್ಷಕ, ಅಭ್ಯರ್ಥಿ ಹಾಕಿಕೊಂಡು ಬಂದಿದ್ದ ತಾಳಿಯನ್ನ ತೆಗೆಸಿ...”",
+      "start": 138.239,
+      "end": 147.279,
+      "dur": 9.04
+    },
+    {
+      "type": "vo",
+      "id": "v13_vo5_map_p4lead",
+      "start": 147.479,
+      "end": 162.573,
+      "dur": 15.094,
+      "word_count": 25
+    },
+    {
+      "type": "proof",
+      "id": "P4",
+      "clip": "clip09_urdu_sdpi.mp4",
+      "clip_start": 9.11,
+      "clip_end": 16.31,
+      "badge": "ಉರ್ದು ಸ್ಥಾನಮಾನ ವಿವಾದ • ಪ್ರಸಾರ ದಾಖಲೆ",
+      "quote": "“ಉರ್ದು ಭಾಷೆಗೆ ಅಧಿಕೃತ ಸ್ಥಾನಮಾನ ನೀಡಬೇಕು ಅಂತ ಎಸ್‌ಡಿಪಿಐ ಒತ್ತಾಯಿಸಿದೆ.”",
+      "start": 162.693,
+      "end": 169.893,
+      "dur": 7.2
+    },
+    {
+      "type": "vo",
+      "id": "v13_vo6_cliffhanger",
+      "start": 170.143,
+      "end": 193.261,
+      "dur": 23.117,
+      "word_count": 53
+    }
+  ],
+  "sfx_cues_count": 17,
+  "distinct_cc0_sfx_used": 13
+}
