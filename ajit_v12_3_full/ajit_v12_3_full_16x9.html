@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face {
+    font-family: 'AnekKannada';
+    src: local('Noto Sans Kannada Bold'), local('Noto Sans Kannada'), local('Anek Kannada');
+    font-weight: 700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #090B10; color: #F4EFE6;
+    font-family: 'Noto Sans Kannada', 'AnekKannada', 'Inter', sans-serif;
+  }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #090B10; }
+  .layer { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  /* 2.5D Photorealistic Backplate */
+  #backplate-wrap { z-index: 1; overflow: hidden; }
+  #backplate-img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.50) contrast(1.10) saturate(0.85) blur(2.2px);
+    transform-origin: center center;
+  }
+  #backplate-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(9,11,16,0.22) 0%, rgba(9,11,16,0.88) 100%);
+  }
+
+  /* Three.js 3D Canvas (Golden Dust + Real HD 3D Satellite Map) */
+  #three-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 2; pointer-events: none; }
+
+  /* UPGRADED V12.3 3-LAYER DEVAN A-ROLL */
+  #aroll-layer { z-index: 3; display: none; }
+  #devan-bg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    object-fit: cover; z-index: 1;
+  }
+  /* z=2: Physically BEHIND Devan's shoulders/torso, strictly below NAME IS DEVAN neon sign */
+  #behind-host-stage {
+    position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none;
+  }
+  .behind-card {
+    position: absolute; top: 325px; width: 525px;
+    background: linear-gradient(155deg, rgba(16,20,30,0.93) 0%, rgba(9,11,16,0.95) 100%);
+    border: 1.5px solid rgba(229,169,60,0.65);
+    border-radius: 14px;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+  #behind-proof-card {
+    left: 115px; padding: 22px 24px;
+    transform-origin: right center;
+  }
+  #behind-clip-card {
+    right: 115px; padding: 14px;
+    border-color: rgba(217,38,56,0.75);
+    transform-origin: left center;
+  }
+  .bc-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    color: #E5A93C; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px;
+    background: rgba(229,169,60,0.14); border: 1px solid rgba(229,169,60,0.4);
+    margin-bottom: 12px;
+  }
+  .bc-tag.red { color: #FF4D5E; background: rgba(217,38,56,0.18); border-color: rgba(217,38,56,0.55); }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #D92638; box-shadow: 0 0 10px #D92638; }
+  .bc-title { font-size: 27px; font-weight: 800; color: #F4EFE6; line-height: 1.28; margin-bottom: 12px; }
+  .bc-line {
+    font-size: 19px; color: rgba(244,239,230,0.88); line-height: 1.45;
+    padding: 8px 12px; margin-bottom: 8px;
+    background: rgba(255,255,255,0.04); border-left: 3px solid #E5A93C; border-radius: 4px;
+  }
+  .bc-line.crimson { border-left-color: #D92638; color: #FFE5E8; }
+  #behind-clip-img {
+    width: 100%; height: 268px; object-fit: cover; border-radius: 8px;
+    border: 1px solid rgba(229,169,60,0.35); display: block;
+  }
+  .bc-clip-cap {
+    margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 700; color: #E5A93C; letter-spacing: 1px;
+  }
+  /* z=3: Devan full-hair foreground matte IN FRONT of behind-host cards */
+  #devan-fg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    object-fit: cover; z-index: 3;
+    filter: drop-shadow(0 0 28px rgba(0,0,0,0.65));
+  }
+
+  /* B-ROLL KINETIC SCENE */
+  #broll-layer { z-index: 4; display: none; align-items: center; justify-content: center; }
+  .broll-frame {
+    position: relative; width: 1520px; height: 790px; margin-top: -28px;
+    border-radius: 14px; overflow: hidden;
+    border: 1.5px solid rgba(229,169,60,0.58);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.85);
+    background: #090B10;
+  }
+  #broll-img { width: 100%; height: 100%; object-fit: cover; }
+  .broll-tag {
+    position: absolute; top: 20px; left: 22px;
+    background: rgba(9,11,16,0.86); border: 1px solid #E5A93C;
+    padding: 7px 14px; border-radius: 6px; font-size: 15px; font-weight: 800;
+    letter-spacing: 2px; color: #E5A93C;
+  }
+
+  /* BLOOMBERG SMOKED-GLASS TELEMETRY */
+  #telemetry-layer { z-index: 5; display: none; align-items: center; justify-content: center; }
+  .tele-panel {
+    width: 1380px; padding: 48px 56px;
+    background: linear-gradient(155deg, rgba(14,18,27,0.92) 0%, rgba(9,11,16,0.95) 100%);
+    border: 1.5px solid rgba(229,169,60,0.55); border-radius: 16px;
+    box-shadow: 0 34px 90px rgba(0,0,0,0.85);
+  }
+  .tele-kicker { font-size: 14px; letter-spacing: 3px; color: #E5A93C; font-weight: 800; margin-bottom: 10px; }
+  .tele-title { font-size: 38px; font-weight: 800; color: #F4EFE6; margin-bottom: 36px; }
+  .tele-row { margin-bottom: 30px; }
+  .tele-row-head { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+  .tele-val { color: #E5A93C; font-family: monospace; font-size: 26px; }
+  .tele-track {
+    position: relative; width: 100%; height: 22px; border-radius: 4px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(229,169,60,0.22); overflow: hidden;
+  }
+  .tele-fill { height: 100%; border-radius: 3px; position: relative; }
+  .tele-fill::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px;
+    background: #FFF7E0; box-shadow: 0 0 18px #E5A93C;
+  }
+  .tele-ruler {
+    display: flex; justify-content: space-between; margin-top: 22px; padding-top: 14px;
+    border-top: 1px solid rgba(229,169,60,0.24); font-family: monospace; font-size: 14px; color: rgba(244,239,230,0.45);
+  }
+
+  /* EDITORIAL IVORY PAPER DOSSIER */
+  #dossier-layer { z-index: 6; display: none; align-items: center; justify-content: center; }
+  .paper-sheet {
+    position: relative; width: 1240px; padding: 54px 64px;
+    background: linear-gradient(160deg, #F7F3EA 0%, #EAE2D3 100%);
+    color: #16181F; border-radius: 8px;
+    border-top: 8px solid #D92638;
+    box-shadow: 0 38px 95px rgba(0,0,0,0.88);
+  }
+  .paper-kicker { font-family: monospace; font-size: 15px; font-weight: 800; letter-spacing: 2.5px; color: #8B1A24; margin-bottom: 14px; }
+  .paper-head { font-size: 40px; font-weight: 900; color: #0F1218; line-height: 1.25; margin-bottom: 24px; }
+  .paper-body { font-size: 28px; line-height: 1.6; color: #242834; font-weight: 600; }
+  .paper-highlight {
+    display: inline; padding: 2px 8px;
+    background: linear-gradient(90deg, rgba(229,169,60,0.48) 0%, rgba(229,169,60,0.48) 100%);
+    background-repeat: no-repeat;
+  }
+  .paper-stamp {
+    position: absolute; right: 54px; bottom: 38px;
+    border: 4px solid #D92638; color: #D92638;
+    font-family: monospace; font-size: 28px; font-weight: 900; letter-spacing: 4px;
+    padding: 10px 22px; border-radius: 6px; transform: rotate(-7deg);
+    background: rgba(217,38,56,0.06);
+  }
+
+  /* MAP OVERLAY CARD */
+  #map-overlay { z-index: 7; display: none; pointer-events: none; }
+  .map-card {
+    position: absolute; left: 68px; top: 108px; width: 670px; padding: 24px 30px;
+    background: rgba(12,15,23,0.92); border: 1.5px solid #E5A93C; border-left: 6px solid #D92638;
+    border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+  }
+  .map-kicker { font-family: monospace; font-size: 14px; letter-spacing: 2.5px; color: #E5A93C; margin-bottom: 8px; }
+  .map-title { font-size: 32px; font-weight: 800; color: #F4EFE6; margin-bottom: 6px; }
+  .map-sub { font-family: monospace; font-size: 15px; color: rgba(244,239,230,0.72); }
+
+  /* LAW #2 FULL-SCREEN LIVE PROOF CLIP PLAYBACK */
+  #proof-layer { z-index: 8; display: none; align-items: center; justify-content: center; }
+  .proof-shell {
+    position: relative; width: 1620px; padding: 22px 24px 20px;
+    background: linear-gradient(160deg, rgba(14,18,27,0.95) 0%, rgba(9,11,16,0.98) 100%);
+    border: 1.5px solid rgba(217,38,56,0.75); border-radius: 16px;
+    box-shadow: 0 36px 96px rgba(0,0,0,0.92);
+  }
+  .proof-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; font-family: monospace;
+  }
+  .proof-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #FF5566;
+  }
+  .proof-timer { font-size: 20px; font-weight: 800; color: #E5A93C; letter-spacing: 1.5px; }
+  #proof-video-img {
+    width: 100%; height: 735px; object-fit: cover; border-radius: 10px;
+    border: 1px solid rgba(229,169,60,0.35); display: block;
+  }
+  .proof-foot {
+    margin-top: 14px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .proof-speaker { font-size: 22px; font-weight: 800; color: #F4EFE6; }
+  .proof-wave { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+  .pw-bar { width: 5px; border-radius: 2px; background: linear-gradient(180deg, #E5A93C, #D92638); }
+
+  /* ACT OPENER CARD */
+  #opener-layer { z-index: 9; display: none; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+  .op-kicker {
+    font-family: monospace; font-size: 20px; letter-spacing: 5px; color: #E5A93C;
+    padding: 8px 22px; border: 1px solid rgba(229,169,60,0.55); border-radius: 4px;
+    background: rgba(9,11,16,0.78); margin-bottom: 24px;
+  }
+  .op-title {
+    max-width: 1460px; font-size: 56px; font-weight: 900; color: #F4EFE6;
+    line-height: 1.3; text-shadow: 0 12px 40px rgba(0,0,0,0.9);
+  }
+  .op-line { width: 220px; height: 4px; background: linear-gradient(90deg, #E5A93C, #D92638); margin-top: 28px; border-radius: 2px; }
+
+  /* SUBTITLE BAR (Clean Broadcast Bottom Third) */
+  #sub-wrap {
+    position: absolute; left: 160px; right: 160px; bottom: 68px; z-index: 15;
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  #sub-box {
+    max-width: 1480px; padding: 12px 28px; border-radius: 8px;
+    background: rgba(9,11,16,0.84); border-bottom: 2.5px solid #E5A93C;
+    font-size: 29px; font-weight: 700; color: #F4EFE6; text-align: center; line-height: 1.42;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.75);
+  }
+
+  /* PERSISTENT BRANDED EDITORIAL CHROME (z=20) */
+  #chrome { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+  .chrome-frame {
+    position: absolute; inset: 22px;
+    border: 1px solid rgba(229,169,60,0.36); border-radius: 4px;
+  }
+  .ch-tl {
+    position: absolute; top: 34px; left: 42px;
+    display: flex; align-items: center; gap: 14px;
+    font-family: monospace; font-size: 14px; font-weight: 800; letter-spacing: 2px;
+    background: rgba(9,11,16,0.78); padding: 6px 14px; border-radius: 4px;
+    border-left: 3px solid #E5A93C;
+  }
+  .ch-act { color: #E5A93C; }
+  .ch-tr {
+    position: absolute; top: 34px; right: 42px;
+    font-family: monospace; font-size: 15px; font-weight: 800; letter-spacing: 2px;
+    color: rgba(244,239,230,0.86); background: rgba(9,11,16,0.78);
+    padding: 6px 14px; border-radius: 4px; border-right: 3px solid #D92638;
+  }
+  .ch-bl {
+    position: absolute; bottom: 34px; left: 42px; width: 320px;
+  }
+  .ch-prog-track { width: 100%; height: 3px; background: rgba(255,255,255,0.16); border-radius: 2px; overflow: hidden; }
+  .ch-prog-fill { height: 100%; background: linear-gradient(90deg, #E5A93C, #D92638); width: 0%; }
+  .ch-br {
+    position: absolute; bottom: 30px; right: 42px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(9,11,16,0.78); padding: 5px 12px; border-radius: 4px;
+  }
+  #ch-audio-lbl { font-family: monospace; font-size: 12px; font-weight: 800; letter-spacing: 1.8px; color: #E5A93C; }
+  #ch-wave { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+  .cw-bar { width: 3.5px; border-radius: 2px; background: #E5A93C; }
+
+  /* Warm Anamorphic Cut Flash */
+  #flash {
+    position: absolute; inset: 0; z-index: 25; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(229,169,60,0.45) 0%, rgba(217,38,56,0.18) 55%, rgba(9,11,16,0) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="backplate-wrap" class="layer">
+    <img id="backplate-img" src="backplates/pcr_newsroom_bg.png">
+    <div id="backplate-vignette"></div>
+  </div>
+  <canvas id="three-canvas" width="1920" height="1080"></canvas>
+
+  <!-- UPGRADED 3-LAYER DEVAN A-ROLL -->
+  <div id="aroll-layer" class="layer">
+    <img id="devan-bg" src="devan/09_thinking.png">
+    <div id="behind-host-stage">
+      <div id="behind-proof-card" class="behind-card">
+        <div class="bc-tag" id="bp-tag">CASE DOSSIER</div>
+        <div class="bc-title" id="bp-title"></div>
+        <div class="bc-line" id="bp-l1"></div>
+        <div class="bc-line crimson" id="bp-l2"></div>
+      </div>
+      <div id="behind-clip-card" class="behind-card">
+        <div class="bc-tag red"><span class="live-dot"></span><span id="bc-badge">LIVE EVIDENCE CLIP</span></div>
+        <img id="behind-clip-img" src="">
+        <div class="bc-clip-cap"><span id="bc-cap-l">EXHIBIT ARCHIVE</span><span id="bc-cap-r">0% LOGO • HD</span></div>
+      </div>
+    </div>
+    <img id="devan-fg" src="devan/09_thinking_matte.png">
+  </div>
+
+  <!-- B-ROLL KINETIC -->
+  <div id="broll-layer" class="layer">
+    <div class="broll-frame">
+      <img id="broll-img" src="">
+      <div class="broll-tag" id="broll-tag">ARCHIVE FOOTAGE</div>
+    </div>
+  </div>
+
+  <!-- BLOOMBERG SMOKED-GLASS TELEMETRY -->
+  <div id="telemetry-layer" class="layer">
+    <div class="tele-panel">
+      <div class="tele-kicker">BLOOMBERG-GRADE STUDIO TELEMETRY</div>
+      <div class="tele-title" id="tele-title"></div>
+      <div id="tele-rows"></div>
+      <div class="tele-ruler"><span>00</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL IVORY PAPER DOSSIER -->
+  <div id="dossier-layer" class="layer">
+    <div class="paper-sheet" id="paper-sheet">
+      <div class="paper-kicker" id="p-kicker"></div>
+      <div class="paper-head" id="p-head"></div>
+      <div class="paper-body"><span class="paper-highlight" id="p-body"></span></div>
+      <div class="paper-stamp" id="p-stamp"></div>
+    </div>
+  </div>
+
+  <!-- MAP OVERLAY -->
+  <div id="map-overlay" class="layer">
+    <div class="map-card" id="map-card">
+      <div class="map-kicker">REAL HD 3D SATELLITE • ESRI IMAGERY + ROADS</div>
+      <div class="map-title" id="map-title"></div>
+      <div class="map-sub" id="map-sub"></div>
+    </div>
+  </div>
+
+  <!-- LAW #2 FULL-SCREEN LIVE PROOF PLAYBACK -->
+  <div id="proof-layer" class="layer">
+    <div class="proof-shell">
+      <div class="proof-topbar">
+        <div class="proof-badge"><span class="live-dot"></span><span id="pf-badge">EXHIBIT</span></div>
+        <div class="proof-timer" id="pf-timer">-00:00.0</div>
+      </div>
+      <img id="proof-video-img" src="">
+      <div class="proof-foot">
+        <div class="proof-speaker" id="pf-speaker"></div>
+        <div class="proof-wave" id="pf-wave"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT OPENER -->
+  <div id="opener-layer" class="layer">
+    <div class="op-kicker" id="op-kicker"></div>
+    <div class="op-title" id="op-title"></div>
+    <div class="op-line"></div>
+  </div>
+
+  <!-- SUBTITLES -->
+  <div id="sub-wrap"><div id="sub-box"></div></div>
+
+  <!-- BRANDED CHROME -->
+  <div id="chrome">
+    <div class="chrome-frame"></div>
+    <div class="ch-tl"><span>CASE FILE</span><span class="ch-act" id="ch-act">ACT 01</span></div>
+    <div class="ch-tr" id="ch-tc">TC 00:00:00:00</div>
+    <div class="ch-bl"><div class="ch-prog-track"><div class="ch-prog-fill" id="ch-prog"></div></div></div>
+    <div class="ch-br"><span id="ch-audio-lbl">AUDIO</span><div id="ch-wave"></div></div>
+  </div>
+  <div id="flash"></div>
+</div>
+
+<script src="beats_v12_3.js"></script>
+<script src="voice_env_v12_3.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+// Pre-build waveform bars
+const chWave = document.getElementById('ch-wave');
+const chBars = [];
+for (let i = 0; i < 16; i++) {
+  const d = document.createElement('div'); d.className = 'cw-bar'; d.style.height = '4px';
+  chWave.appendChild(d); chBars.push(d);
+}
+const pfWave = document.getElementById('pf-wave');
+const pfBars = [];
+for (let i = 0; i < 28; i++) {
+  const d = document.createElement('div'); d.className = 'pw-bar'; d.style.height = '6px';
+  pfWave.appendChild(d); pfBars.push(d);
+}
+
+// Three.js Scene: Subtle Golden Dust + Real HD 3D Satellite Map Plane
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(1920, 1080, false);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1920/1080, 0.1, 100);
+camera.position.set(0, 1.8, 5.2);
+
+// Deterministic golden dust particles (zero Math.random!)
+const dustGeo = new THREE.BufferGeometry();
+const dustCount = 140;
+const dustPos = new Float32Array(dustCount * 3);
+for (let i = 0; i < dustCount; i++) {
+  const s1 = Math.sin(i * 12.9898) * 43758.5453;
+  const s2 = Math.sin(i * 78.233) * 43758.5453;
+  const s3 = Math.sin(i * 39.425) * 43758.5453;
+  dustPos[i*3] = ((s1 - Math.floor(s1)) - 0.5) * 10;
+  dustPos[i*3+1] = ((s2 - Math.floor(s2)) - 0.5) * 5.5;
+  dustPos[i*3+2] = ((s3 - Math.floor(s3)) - 0.5) * 4;
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({ color: 0xE5A93C, size: 0.032, transparent: true, opacity: 0.42 });
+const dustPts = new THREE.Points(dustGeo, dustMat);
+scene.add(dustPts);
+
+// 3D Satellite Map Group
+const mapGroup = new THREE.Group();
+const texLoader = new THREE.TextureLoader();
+const mapTextures = {
+  'bengaluru_real_hd_sat.jpg': texLoader.load('backplates/bengaluru_real_hd_sat.jpg'),
+  'kalaburagi_real_hd_sat.jpg': texLoader.load('backplates/kalaburagi_real_hd_sat.jpg'),
+};
+Object.values(mapTextures).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+
+const mapMat = new THREE.MeshBasicMaterial({ map: mapTextures['bengaluru_real_hd_sat.jpg'] });
+const mapMesh = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 4.8), mapMat);
+mapMesh.rotation.x = -0.62;
+mapGroup.add(mapMesh);
+
+// 3D Golden Pin + Crimson Radar Ring
+const pinShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.01, 0.55, 16), new THREE.MeshBasicMaterial({ color: 0xE5A93C }));
+pinShaft.position.set(0, 0.28, 0);
+const pinHead = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 20), new THREE.MeshBasicMaterial({ color: 0xD92638 }));
+pinHead.position.set(0, 0.58, 0);
+const radarRing = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.24, 48), new THREE.MeshBasicMaterial({ color: 0xE5A93C, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
+radarRing.rotation.x = -Math.PI / 2;
+radarRing.position.set(0, 0.04, 0);
+const pinHolder = new THREE.Group();
+pinHolder.rotation.x = -0.62 + Math.PI / 2;
+pinHolder.add(pinShaft, pinHead, radarRing);
+mapGroup.add(pinHolder);
+mapGroup.visible = false;
+scene.add(mapGroup);
+
+function pad2(n) { return String(Math.floor(n)).padStart(2, '0'); }
+function formatTC(t) {
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const s = Math.floor(t % 60);
+  const f = Math.floor((t - Math.floor(t)) * 60);
+  return `TC ${pad2(h)}:${pad2(m)}:${pad2(s)}:${pad2(f)}`;
+}
+
+function getClipFramePath(cid, localT, fps=15) {
+  const maxF = (window.CLIP_FRAME_COUNTS && window.CLIP_FRAME_COUNTS[cid]) || 1;
+  const idx = (Math.floor(Math.max(0, localT) * fps) % maxF) + 1;
+  return `clip_frames/${cid}/f_${String(idx).padStart(4, '0')}.jpg`;
+}
+
+function easeOutCubic(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); }
+function easeOutBack(x) {
+  const c = Math.min(1, Math.max(0, x));
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+}
+
+let lastBeatIdx = -1;
+let lastTeleKey = '';
+
+window.seek = function(t) {
+  const beats = window.BEATS || [];
+  let bi = 0;
+  for (let i = 0; i < beats.length; i++) {
+    if (t >= beats[i].start && t < beats[i].end) { bi = i; break; }
+    if (t >= beats[i].end) bi = i;
+  }
+  const b = beats[bi] || beats[0];
+  const localT = Math.max(0, t - b.start);
+  const bDur = Math.max(0.1, b.end - b.start);
+  const prog = Math.min(1, localT / bDur);
+
+  // Persistent chrome updates
+  document.getElementById('ch-act').textContent = b.label || `ACT 0${b.act}`;
+  document.getElementById('ch-tc').textContent = formatTC(t);
+  document.getElementById('ch-prog').style.width = `${Math.min(100, (t / window.TOTAL_DUR) * 100).toFixed(2)}%`;
+
+  // Audio waveform driven by real VOICE_ENV
+  const envArr = window.VOICE_ENV || [0.3];
+  const eIdx = Math.min(envArr.length - 1, Math.floor(t * 10));
+  const amp = envArr[eIdx] || 0.15;
+  const isProof = b.type === 'proof_clip';
+  document.getElementById('ch-audio-lbl').textContent = isProof ? 'LIVE CLIP' : 'AUDIO';
+  document.getElementById('ch-audio-lbl').style.color = isProof ? '#FF4D5E' : '#E5A93C';
+  for (let i = 0; i < chBars.length; i++) {
+    const wv = 0.35 + 0.65 * Math.abs(Math.sin(t * 11 + i * 0.72));
+    chBars[i].style.height = `${Math.max(3, Math.round(amp * wv * 22))}px`;
+    chBars[i].style.background = isProof ? '#D92638' : '#E5A93C';
+  }
+
+  // Backplate parallax
+  const bpImg = document.getElementById('backplate-img');
+  const bpSrc = `backplates/${b.bg || 'pcr_newsroom_bg.png'}`;
+  if (!bpImg.src.endsWith(bpSrc)) bpImg.src = bpSrc;
+  const bpScale = 1.03 + prog * 0.05;
+  const bpTx = (prog - 0.5) * -28;
+  bpImg.style.transform = `scale(${bpScale.toFixed(4)}) translateX(${bpTx.toFixed(1)}px)`;
+
+  // Cut flash (warm anamorphic light-leak on beat entry)
+  const flashEl = document.getElementById('flash');
+  flashEl.style.opacity = localT < 0.22 ? ((1 - localT / 0.22) * 0.55).toFixed(3) : '0';
+
+  // Hide all scene layers
+  ['aroll-layer','broll-layer','telemetry-layer','dossier-layer','map-overlay','proof-layer','opener-layer']
+    .forEach(id => document.getElementById(id).style.display = 'none');
+  mapGroup.visible = false;
+
+  // Subtitles (hide on act_opener & proof_clip)
+  const subWrap = document.getElementById('sub-wrap');
+  if (b.subtitle && b.type !== 'act_opener' && b.type !== 'proof_clip') {
+    subWrap.style.display = 'flex';
+    document.getElementById('sub-box').textContent = b.subtitle;
+  } else {
+    subWrap.style.display = 'none';
+  }
+
+  // Three.js golden dust gentle drift
+  dustPts.rotation.y = t * 0.035;
+  dustPts.position.y = Math.sin(t * 0.4) * 0.12;
+
+  // Render active scene type
+  if (b.type === 'act_opener') {
+    const el = document.getElementById('opener-layer');
+    el.style.display = 'flex';
+    document.getElementById('op-kicker').textContent = b.label;
+    document.getElementById('op-title').textContent = b.title;
+    const sc = 0.94 + easeOutCubic(localT / 0.65) * 0.06;
+    el.style.transform = `scale(${sc.toFixed(4)})`;
+    el.style.opacity = Math.min(1, localT / 0.35).toFixed(3);
+  }
+  else if (b.type.startsWith('aroll_behind')) {
+    const el = document.getElementById('aroll-layer');
+    el.style.display = 'block';
+    const emo = b.emotion || '09_thinking';
+    const bgEl = document.getElementById('devan-bg');
+    const fgEl = document.getElementById('devan-fg');
+    if (!bgEl.src.endsWith(`devan/${emo}.png`)) bgEl.src = `devan/${emo}.png`;
+    if (!fgEl.src.endsWith(`devan/${emo}_matte.png`)) fgEl.src = `devan/${emo}_matte.png`;
+
+    // Smoothly slide cards OUT from behind Devan's shoulders (z=2, strictly behind z=3 matte!)
+    const eSlide = easeOutBack(Math.min(1, localT / 0.65));
+    const pCard = document.getElementById('behind-proof-card');
+    const cCard = document.getElementById('behind-clip-card');
+    const showProof = (b.type === 'aroll_behind_both' || b.type === 'aroll_behind_proof');
+    const showClip = (b.type === 'aroll_behind_both' || b.type === 'aroll_behind_clip');
+
+    pCard.style.display = showProof ? 'block' : 'none';
+    if (showProof && b.proof_card) {
+      document.getElementById('bp-tag').textContent = b.proof_card.tag;
+      document.getElementById('bp-title').textContent = b.proof_card.title;
+      document.getElementById('bp-l1').textContent = b.proof_card.line1;
+      document.getElementById('bp-l2').textContent = b.proof_card.line2;
+      const tx = (1 - eSlide) * 260;
+      const ty = Math.sin(t * 1.4) * 5;
+      pCard.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateY(10deg)`;
+      pCard.style.opacity = Math.min(1, localT / 0.3).toFixed(3);
+    }
+
+    cCard.style.display = showClip ? 'block' : 'none';
+    if (showClip && b.clip_ref) {
+      document.getElementById('behind-clip-img').src = getClipFramePath(b.clip_ref, t * 0.8, 15);
+      const tx = (1 - eSlide) * -260;
+      const ty = Math.cos(t * 1.3) * 5;
+      cCard.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateY(-10deg)`;
+      cCard.style.opacity = Math.min(1, localT / 0.3).toFixed(3);
+    }
+  }
+  else if (b.type === 'broll_kinetic') {
+    const el = document.getElementById('broll-layer');
+    el.style.display = 'flex';
+    const img = document.getElementById('broll-img');
+    img.src = getClipFramePath(b.clip_ref || 'proof_01_pradeep_budget', localT, 15);
+    img.style.transform = `scale(${(1.0 + prog * 0.06).toFixed(4)})`;
+    document.getElementById('broll-tag').textContent = `ARCHIVE EXHIBIT • ${b.label}`;
+  }
+  else if (b.type === 'telemetry' && b.telemetry) {
+    const el = document.getElementById('telemetry-layer');
+    el.style.display = 'flex';
+    document.getElementById('tele-title').textContent = b.telemetry.title;
+    const tKey = b.telemetry.title;
+    const rowsEl = document.getElementById('tele-rows');
+    if (lastTeleKey !== tKey) {
+      rowsEl.innerHTML = '';
+      b.telemetry.bars.forEach((bar, idx) => {
+        rowsEl.innerHTML += `
+          <div class="tele-row">
+            <div class="tele-row-head"><span>${bar.label}</span><span class="tele-val" id="tv-${idx}">0</span></div>
+            <div class="tele-track"><div class="tele-fill" id="tf-${idx}" style="width:0%;background:linear-gradient(90deg, ${bar.color}99, ${bar.color});"></div></div>
+          </div>`;
+      });
+      lastTeleKey = tKey;
+    }
+    const grow = easeOutCubic(Math.min(1, localT / 1.1));
+    b.telemetry.bars.forEach((bar, idx) => {
+      const pct = bar.val * grow;
+      const fill = document.getElementById(`tf-${idx}`);
+      const val = document.getElementById(`tv-${idx}`);
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+      if (val) val.textContent = `${Math.round(pct)} ${bar.unit}`;
+    });
+  }
+  else if (b.type === 'dossier' && b.dossier) {
+    const el = document.getElementById('dossier-layer');
+    el.style.display = 'flex';
+    document.getElementById('p-kicker').textContent = b.dossier.tag;
+    document.getElementById('p-head').textContent = b.dossier.head;
+    const bodyEl = document.getElementById('p-body');
+    bodyEl.textContent = b.dossier.body;
+    const hl = Math.min(100, Math.round(easeOutCubic(localT / 1.4) * 100));
+    bodyEl.style.backgroundSize = `${hl}% 100%`;
+    const st = document.getElementById('p-stamp');
+    st.textContent = b.dossier.stamp;
+    const stP = easeOutBack(Math.max(0, (localT - 0.55) / 0.4));
+    st.style.opacity = localT > 0.55 ? '1' : '0';
+    st.style.transform = `rotate(-7deg) scale(${(1.6 - 0.6 * stP).toFixed(3)})`;
+    document.getElementById('paper-sheet').style.transform = `translateY(${((1 - easeOutCubic(localT / 0.45)) * 42).toFixed(1)}px)`;
+  }
+  else if (b.type === 'map_3d' && b.map) {
+    mapGroup.visible = true;
+    const tex = mapTextures[b.map] || mapTextures['bengaluru_real_hd_sat.jpg'];
+    if (mapMat.map !== tex) { mapMat.map = tex; mapMat.needsUpdate = true; }
+    camera.position.set(Math.sin(prog * 1.1) * 0.45, 2.25 - prog * 0.35, 4.9 - prog * 0.65);
+    camera.lookAt(0, 0, 0);
+    const pulse = 1.0 + ((t * 1.4) % 1.0) * 1.6;
+    radarRing.scale.set(pulse, pulse, 1);
+    radarRing.material.opacity = 1.0 - ((t * 1.4) % 1.0);
+
+    const mo = document.getElementById('map-overlay');
+    mo.style.display = 'block';
+    document.getElementById('map-title').textContent = b.map_title;
+    document.getElementById('map-sub').textContent = b.map_sub;
+    document.getElementById('map-card').style.transform = `translateY(${((1 - easeOutCubic(localT / 0.5)) * 35).toFixed(1)}px)`;
+  }
+  else if (b.type === 'proof_clip') {
+    const el = document.getElementById('proof-layer');
+    el.style.display = 'flex';
+    document.getElementById('pf-badge').textContent = b.badge;
+    document.getElementById('pf-speaker').textContent = b.speaker;
+    const rem = Math.max(0, b.end - t);
+    document.getElementById('pf-timer').textContent = `-00:${rem.toFixed(1).padStart(4, '0')}`;
+    document.getElementById('proof-video-img').src = getClipFramePath(b.clip_id, localT, 15);
+    for (let i = 0; i < pfBars.length; i++) {
+      const wv = 0.25 + 0.75 * Math.abs(Math.sin(t * 14 + i * 0.55));
+      pfBars[i].style.height = `${Math.max(4, Math.round(amp * wv * 34))}px`;
+    }
+  }
+
+  renderer.render(scene, camera);
+};
+window.ENGINE_READY = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+name: V12.3 Ajit Hanamakkanavar Full 16.5-Min 1080p60 Master (20 Runners)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ajit_v12_3_full/**'
+      - '.github/workflows/render_ajit_v12_3_full.yml'
+
+jobs:
+  preflight_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify V12.3 Branded Assets & 9 Devan Mattes
+        run: |
+          test -f ajit_v12_3_full/ajit_v12_3_full_16x9.html
+          test -f ajit_v12_3_full/beats_v12_3.js
+          test -f ajit_v12_3_full/voice_env_v12_3.js
+          test -f ajit_v12_3_full/vendor/three.module.min.js
+          test -f ajit_v12_3_full/audio/master_audio_v12_3.m4a
+          test "$(ls ajit_v12_3_full/devan/*_matte.png | wc -l)" -eq 9
+          test "$(ls ajit_v12_3_full/proof_clips/*.mp4 | wc -l)" -eq 8
+          echo "V12.3 Preflight Gate PASS!"
+
+  render_chunks:
+    needs: preflight_gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install native 60fps render stack & Kannada fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-knda
+          pip install --quiet playwright
+          playwright install chromium
+      - name: Render native 1080p60 chunk shard ${{ matrix.shard }}
+        run: |
+          python3 -u ajit_v12_3_full/render_shard_v12_3.py \
+            --shard ${{ matrix.shard }} \
+            --num-shards 20 \
+            --fps 60 \
+            --out-dir out_chunks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12_3_chunk_${{ matrix.shard }}
+          path: out_chunks/chunk_*.mp4
+
+  merge_qc_upload:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg & rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v12_3_chunk_*
+          path: chunks_in
+      - name: Merge 20 chunks, mux unbroken -14 LUFS master audio & run Gate 4 QC
+        run: |
+          python3 -u ajit_v12_3_full/merge_and_qc_v12_3.py \
+            --chunks-dir chunks_in \
+            --audio ajit_v12_3_full/audio/master_audio_v12_3.m4a \
+            --out-dir out_master
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12_3_full_16min_master_bundle
+          path: |
+            out_master/AJIT_HANAMAKKANAVAR_V12_3_FULL_16MIN_1080p60.mp4
+            out_master/AJIT_V12_3_FULL_16FRAME_QC_SHEET.jpg
+            out_master/v12_3_full_qc_report.json
+      - name: Upload to Google Drive (Ajit_Doc_Media/v12_3_full/)
+        env:
+          GDRIVE_RCLONE_CONF: ${{ secrets.GDRIVE_RCLONE_CONF }}
+        run: |
+          if [ -n "$GDRIVE_RCLONE_CONF" ]; then
+            mkdir -p ~/.config/rclone
+            echo "$GDRIVE_RCLONE_CONF" | base64 -d > ~/.config/rclone/rclone.conf 2>/dev/null || echo "$GDRIVE_RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            REMOTE=$(rclone listremotes | head -n 1)
+            if [ -n "$REMOTE" ]; then
+              rclone copy out_master/AJIT_HANAMAKKANAVAR_V12_3_FULL_16MIN_1080p60.mp4 "${REMOTE}Ajit_Doc_Media/v12_3_full/" --progress
+              rclone copy out_master/AJIT_V12_3_FULL_16FRAME_QC_SHEET.jpg "${REMOTE}Ajit_Doc_Media/v12_3_full/" --progress
+              rclone copy out_master/v12_3_full_qc_report.json "${REMOTE}Ajit_Doc_Media/v12_3_full/" --progress
+            fi
+          fi
